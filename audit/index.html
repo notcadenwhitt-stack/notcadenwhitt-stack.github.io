@@ -18,6 +18,7 @@ iframe{border:0;background:#fff;height:850px}
 var q=new URLSearchParams(location.search);var p=q.get('p')||'/';
 var src=p+(p.indexOf('?')<0?'?':'&')+'still=1';
 document.getElementById('p').textContent=p;
+if(q.get('desk')){document.getElementById('a').remove();document.getElementById('b').remove();var c=document.getElementById('c');c.style.width='1366px';c.title='1366';}
 var fr=[].slice.call(document.querySelectorAll('iframe'));
 fr.forEach(function(f){f.src=src});
 function by(d){fr.forEach(function(f){f.contentWindow.scrollBy(0,d)})}
