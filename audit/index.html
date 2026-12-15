@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Size check</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#888;font:14px system-ui;}
+.bar{display:flex;gap:8px;padding:6px 10px;align-items:center;}
+.bar button{font-size:13px;padding:4px 8px}
+.row{display:flex;gap:14px;padding:0 10px;align-items:flex-start}
+iframe{border:0;background:#fff;height:850px}
+#a{width:320px}#b{width:390px}#c{width:768px}
+</style></head><body>
+<div class="bar"><span id="p"></span>
+<button id="up">Up</button><button id="down">Down</button><button id="top">Top</button>
+<span>320 / 390 / 768</span><span id="ov" style="font:700 13px monospace;color:#ff0;background:#000;padding:2px 6px;max-width:900px;overflow:hidden;white-space:nowrap"></span></div>
+<div class="bar"><button data-go="/">home</button><button data-go="/about/">about</button><button data-go="/programs/">programs</button><button data-go="/programs/presentations/">programs/presentations</button><button data-go="/programs/bootcamps/">programs/bootcamps</button><button data-go="/programs/curriculum/">programs/curriculum</button><button data-go="/programs/coaching/">programs/coaching</button><button data-go="/pricing/">pricing</button><button data-go="/schools/">schools</button><button data-go="/colleges/">colleges</button><button data-go="/gallery/">gallery</button><button data-go="/resources/">resources</button><button data-go="/book/">book</button><button data-go="/contact/">contact</button><button data-go="/privacy/">privacy</button><button data-go="/nope/">nope</button></div>
+<div class="row" inert><iframe id="a" title="320" aria-hidden="true"></iframe><iframe id="b" title="390" aria-hidden="true"></iframe><iframe id="c" title="768" aria-hidden="true"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search);var p=q.get('p')||'/';
+var src=p+(p.indexOf('?')<0?'?':'&')+'still=1';
+document.getElementById('p').textContent=p;
+if(q.get('desk')){document.getElementById('a').remove();document.getElementById('b').remove();var c=document.getElementById('c');c.style.width='1366px';c.title='1366';}
+var fr=[].slice.call(document.querySelectorAll('iframe'));
+fr.forEach(function(f){f.src=src;if(q.get('y'))f.onload=function(){setTimeout(function(){f.contentWindow.scrollTo(0,+q.get('y'))},400)}});
+function by(d){fr.forEach(function(f){f.contentWindow.scrollBy(0,d)})}
+document.getElementById('down').onclick=function(){by(760)};
+document.getElementById('up').onclick=function(){by(-760)};
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){p=b.getAttribute('data-go');document.getElementById('p').textContent=p;fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()})}});
+document.getElementById('top').onclick=function(){fr.forEach(function(f){f.contentWindow.scrollTo(0,0)})};
+
+// Overflow finder: names elements wider than their frame, so a sideways scroll can be traced.
+function ov(){var out=[];fr.forEach(function(f){try{var w=f.contentWindow,d=f.contentDocument,W=d.documentElement.clientWidth;if(d.documentElement.scrollWidth<=W+1)return;var hit=[];[].forEach.call(d.querySelectorAll('body *'),function(el){var r=el.getBoundingClientRect();if(r.width&&r.right>W+1){var bad=[].some.call(el.children,function(c){return c.getBoundingClientRect().right>W+1});if(!bad)hit.push(el.tagName.toLowerCase()+(el.className&&typeof el.className=='string'?'.'+el.className.trim().split(/\s+/).join('.'):'')+'@'+Math.round(r.right))}});out.push(f.title+': '+hit.slice(0,4).join(' | '))}catch(e){}});document.getElementById('ov').textContent=out.length?'OVERFLOW '+out.join(' ;; '):'no overflow'}
+setInterval(ov,1500);
+// Auto tour: ?auto=SECONDS walks every page top to bottom, one screen per step, so no clicks are needed.
+var auto=+q.get('auto');
+if(auto){
+  var pages=['/','/about/','/programs/','/programs/presentations/','/programs/bootcamps/','/programs/curriculum/','/programs/coaching/','/pricing/','/schools/','/colleges/','/gallery/','/resources/','/book/','/contact/','/privacy/','/nope/'];
+  var i=+(q.get('from')||0),step=0;
+  var lab=document.getElementById('p');lab.style.cssText='font:700 22px system-ui;color:#fff;background:#000;padding:2px 8px';
+  function load(){step=0;p=pages[i];fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()});lab.textContent=p+'  step 0';}
+  function tick(){
+    var done=fr.every(function(f){try{var w=f.contentWindow;return w.scrollY+w.innerHeight>=w.document.documentElement.scrollHeight-4}catch(e){return true}});
+    if(step===1&&p==='/'){fr.forEach(function(f){try{var d=f.contentDocument.querySelector('.nav-mobile');if(d)d.open=false}catch(e){}})}
+    if(done){ if(p==='/'&&step===0){} i=(i+1)%pages.length;load();return;}
+    if(p==='/'&&step===0&&!window._menu){window._menu=1;fr.forEach(function(f){try{var d=f.contentDocument.querySelector('.nav-mobile');if(d)d.open=true}catch(e){}});lab.textContent=p+'  menu open';return;}
+    step++;by(760);lab.textContent=p+'  step '+step;
+  }
+  load();setInterval(tick,auto*1000);
+}
+</script></body></html>
