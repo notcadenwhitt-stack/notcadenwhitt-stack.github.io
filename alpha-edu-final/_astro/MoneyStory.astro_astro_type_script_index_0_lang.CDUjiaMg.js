@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/money-story.3KU2kfbQ.js","_astro/ScrollTrigger.CF7fWeoS.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper.C_TS3VOc.js";var t=document.querySelector(`[data-story]`);if(t?.classList.contains(`is-live`)){let n=()=>{e(async()=>{let{startStory:e}=await import(`./money-story.3KU2kfbQ.js`);return{startStory:e}},__vite__mapDeps([0,1])).then(({startStory:e})=>e(t)).catch(()=>t.classList.remove(`is-live`))};document.readyState===`complete`?n():window.addEventListener(`load`,n,{once:!0})}
