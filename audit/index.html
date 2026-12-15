@@ -11,7 +11,7 @@ iframe{border:0;background:#fff;height:850px}
 </style></head><body>
 <div class="bar"><span id="p"></span>
 <button id="up">Up</button><button id="down">Down</button><button id="top">Top</button>
-<span>320 / 390 / 768</span></div>
+<span>320 / 390 / 768</span><span id="ov" style="font:700 13px monospace;color:#ff0;background:#000;padding:2px 6px;max-width:900px;overflow:hidden;white-space:nowrap"></span></div>
 <div class="bar"><button data-go="/">home</button><button data-go="/about/">about</button><button data-go="/programs/">programs</button><button data-go="/programs/presentations/">programs/presentations</button><button data-go="/programs/bootcamps/">programs/bootcamps</button><button data-go="/programs/curriculum/">programs/curriculum</button><button data-go="/programs/coaching/">programs/coaching</button><button data-go="/pricing/">pricing</button><button data-go="/schools/">schools</button><button data-go="/colleges/">colleges</button><button data-go="/gallery/">gallery</button><button data-go="/resources/">resources</button><button data-go="/book/">book</button><button data-go="/contact/">contact</button><button data-go="/privacy/">privacy</button><button data-go="/nope/">nope</button></div>
 <div class="row" inert><iframe id="a" title="320" aria-hidden="true"></iframe><iframe id="b" title="390" aria-hidden="true"></iframe><iframe id="c" title="768" aria-hidden="true"></iframe></div>
 <script>
@@ -26,6 +26,9 @@ document.getElementById('up').onclick=function(){by(-760)};
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){p=b.getAttribute('data-go');document.getElementById('p').textContent=p;fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()})}});
 document.getElementById('top').onclick=function(){fr.forEach(function(f){f.contentWindow.scrollTo(0,0)})};
 
+// Overflow finder: names elements wider than their frame, so a sideways scroll can be traced.
+function ov(){var out=[];fr.forEach(function(f){try{var w=f.contentWindow,d=f.contentDocument,W=d.documentElement.clientWidth;if(d.documentElement.scrollWidth<=W+1)return;var hit=[];[].forEach.call(d.querySelectorAll('body *'),function(el){var r=el.getBoundingClientRect();if(r.width&&r.right>W+1){var bad=[].some.call(el.children,function(c){return c.getBoundingClientRect().right>W+1});if(!bad)hit.push(el.tagName.toLowerCase()+(el.className&&typeof el.className=='string'?'.'+el.className.trim().split(/\s+/).join('.'):'')+'@'+Math.round(r.right))}});out.push(f.title+': '+hit.slice(0,4).join(' | '))}catch(e){}});document.getElementById('ov').textContent=out.length?'OVERFLOW '+out.join(' ;; '):'no overflow'}
+setInterval(ov,1500);
 // Auto tour: ?auto=SECONDS walks every page top to bottom, one screen per step, so no clicks are needed.
 var auto=+q.get('auto');
 if(auto){
