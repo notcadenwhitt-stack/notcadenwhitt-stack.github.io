@@ -12,7 +12,7 @@ iframe{border:0;background:#fff;height:880px}
 <div class="bar"><span id="p"></span>
 <button id="up">Up</button><button id="down">Down</button><button id="top">Top</button>
 <span>320 / 390 / 768</span></div>
-<div class="row"><iframe id="a" title="320"></iframe><iframe id="b" title="390"></iframe><iframe id="c" title="768"></iframe></div>
+<div class="row"><iframe id="a" title="320" aria-hidden="true"></iframe><iframe id="b" title="390" aria-hidden="true"></iframe><iframe id="c" title="768" aria-hidden="true"></iframe></div>
 <script>
 var q=new URLSearchParams(location.search);var p=q.get('p')||'/';
 var src=p+(p.indexOf('?')<0?'?':'&')+'still=1';
