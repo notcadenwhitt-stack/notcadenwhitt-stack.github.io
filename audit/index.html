@@ -20,7 +20,7 @@ var src=p+(p.indexOf('?')<0?'?':'&')+'still=1';
 document.getElementById('p').textContent=p;
 if(q.get('desk')){document.getElementById('a').remove();document.getElementById('b').remove();var c=document.getElementById('c');c.style.width='1366px';c.title='1366';}
 var fr=[].slice.call(document.querySelectorAll('iframe'));
-fr.forEach(function(f){f.src=src});
+fr.forEach(function(f){f.src=src;if(q.get('y'))f.onload=function(){setTimeout(function(){f.contentWindow.scrollTo(0,+q.get('y'))},400)}});
 function by(d){fr.forEach(function(f){f.contentWindow.scrollBy(0,d)})}
 document.getElementById('down').onclick=function(){by(760)};
 document.getElementById('up').onclick=function(){by(-760)};
