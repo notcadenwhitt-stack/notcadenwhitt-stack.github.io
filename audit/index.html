@@ -4,14 +4,15 @@
 <style>
 body{margin:0;background:#888;font:14px system-ui;}
 .bar{display:flex;gap:8px;padding:6px 10px;align-items:center;}
-.bar button{font-size:14px;padding:6px 12px}
+.bar button{font-size:13px;padding:4px 8px}
 .row{display:flex;gap:14px;padding:0 10px;align-items:flex-start}
-iframe{border:0;background:#fff;height:880px}
+iframe{border:0;background:#fff;height:850px}
 #a{width:320px}#b{width:390px}#c{width:768px}
 </style></head><body>
 <div class="bar"><span id="p"></span>
 <button id="up">Up</button><button id="down">Down</button><button id="top">Top</button>
 <span>320 / 390 / 768</span></div>
+<div class="bar"><button data-go="/">home</button><button data-go="/about/">about</button><button data-go="/programs/">programs</button><button data-go="/programs/presentations/">programs/presentations</button><button data-go="/programs/bootcamps/">programs/bootcamps</button><button data-go="/programs/curriculum/">programs/curriculum</button><button data-go="/programs/coaching/">programs/coaching</button><button data-go="/pricing/">pricing</button><button data-go="/schools/">schools</button><button data-go="/colleges/">colleges</button><button data-go="/gallery/">gallery</button><button data-go="/resources/">resources</button><button data-go="/book/">book</button><button data-go="/contact/">contact</button><button data-go="/privacy/">privacy</button><button data-go="/nope/">nope</button></div>
 <div class="row"><iframe id="a" title="320" aria-hidden="true"></iframe><iframe id="b" title="390" aria-hidden="true"></iframe><iframe id="c" title="768" aria-hidden="true"></iframe></div>
 <script>
 var q=new URLSearchParams(location.search);var p=q.get('p')||'/';
@@ -22,5 +23,6 @@ fr.forEach(function(f){f.src=src});
 function by(d){fr.forEach(function(f){f.contentWindow.scrollBy(0,d)})}
 document.getElementById('down').onclick=function(){by(760)};
 document.getElementById('up').onclick=function(){by(-760)};
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){p=b.getAttribute('data-go');document.getElementById('p').textContent=p;fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()})}});
 document.getElementById('top').onclick=function(){fr.forEach(function(f){f.contentWindow.scrollTo(0,0)})};
 </script></body></html>
