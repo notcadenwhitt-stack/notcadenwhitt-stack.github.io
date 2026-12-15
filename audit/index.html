@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Size check</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#888;font:14px system-ui;}
+.bar{display:flex;gap:8px;padding:6px 10px;align-items:center;}
+.bar button{font-size:14px;padding:6px 12px}
+.row{display:flex;gap:14px;padding:0 10px;align-items:flex-start}
+iframe{border:0;background:#fff;height:880px}
+#a{width:320px}#b{width:390px}#c{width:768px}
+</style></head><body>
+<div class="bar"><span id="p"></span>
+<button id="up">Up</button><button id="down">Down</button><button id="top">Top</button>
+<span>320 / 390 / 768</span></div>
+<div class="row"><iframe id="a" title="320"></iframe><iframe id="b" title="390"></iframe><iframe id="c" title="768"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search);var p=q.get('p')||'/';
+var src=p+(p.indexOf('?')<0?'?':'&')+'still=1';
+document.getElementById('p').textContent=p;
+var fr=[].slice.call(document.querySelectorAll('iframe'));
+fr.forEach(function(f){f.src=src});
+function by(d){fr.forEach(function(f){f.contentWindow.scrollBy(0,d)})}
+document.getElementById('down').onclick=function(){by(760)};
+document.getElementById('up').onclick=function(){by(-760)};
+document.getElementById('top').onclick=function(){fr.forEach(function(f){f.contentWindow.scrollTo(0,0)})};
+</script></body></html>
