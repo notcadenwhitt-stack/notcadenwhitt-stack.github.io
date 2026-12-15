@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>hook frames</title>
+<style>body{margin:0;background:#111;color:#ddd;font:12px sans-serif}.g{display:flex;flex-wrap:wrap;gap:6px;padding:6px}
+.c{position:relative;overflow:hidden}.c iframe{border:0;transform:scale(.5);transform-origin:0 0;position:absolute;top:0;left:0}.c b{position:absolute;left:4px;top:4px;background:#000a;padding:1px 4px;z-index:2}</style>
+<div class="g" id="g"></div>
+<script>
+const q=new URLSearchParams(location.search);const w=+q.get('w')||1366,h=+q.get('h')||800;
+const ts=(q.get('ts')||'500,1000,1250,1500,1700,1800,2100,2700').split(',');
+const g=document.getElementById('g');
+for(const t of ts){const c=document.createElement('div');c.className='c';c.style.width=w/2+'px';c.style.height=h/2+'px';
+ c.innerHTML=`<b>${t} ms</b>`;const f=document.createElement('iframe');f.width=w;f.height=h;f.src=`./?freeze=${t}&n=${Date.now()}`;c.appendChild(f);g.appendChild(c);}
+</script>
