@@ -25,4 +25,21 @@ document.getElementById('down').onclick=function(){by(760)};
 document.getElementById('up').onclick=function(){by(-760)};
 [].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){p=b.getAttribute('data-go');document.getElementById('p').textContent=p;fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()})}});
 document.getElementById('top').onclick=function(){fr.forEach(function(f){f.contentWindow.scrollTo(0,0)})};
+
+// Auto tour: ?auto=SECONDS walks every page top to bottom, one screen per step, so no clicks are needed.
+var auto=+q.get('auto');
+if(auto){
+  var pages=['/','/about/','/programs/','/programs/presentations/','/programs/bootcamps/','/programs/curriculum/','/programs/coaching/','/pricing/','/schools/','/colleges/','/gallery/','/resources/','/book/','/contact/','/privacy/','/nope/'];
+  var i=+(q.get('from')||0),step=0;
+  var lab=document.getElementById('p');lab.style.cssText='font:700 22px system-ui;color:#fff;background:#000;padding:2px 8px';
+  function load(){step=0;p=pages[i];fr.forEach(function(f){f.src=p+'?still=1&t='+Date.now()});lab.textContent=p+'  step 0';}
+  function tick(){
+    var done=fr.every(function(f){try{var w=f.contentWindow;return w.scrollY+w.innerHeight>=w.document.documentElement.scrollHeight-4}catch(e){return true}});
+    if(step===1&&p==='/'){fr.forEach(function(f){try{var d=f.contentDocument.querySelector('.nav-mobile');if(d)d.open=false}catch(e){}})}
+    if(done){ if(p==='/'&&step===0){} i=(i+1)%pages.length;load();return;}
+    if(p==='/'&&step===0&&!window._menu){window._menu=1;fr.forEach(function(f){try{var d=f.contentDocument.querySelector('.nav-mobile');if(d)d.open=true}catch(e){}});lab.textContent=p+'  menu open';return;}
+    step++;by(760);lab.textContent=p+'  step '+step;
+  }
+  load();setInterval(tick,auto*1000);
+}
 </script></body></html>
