@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>hook test</title>
+<style>body{font:12px monospace;margin:0}iframe{border:0;display:block}pre{margin:4px}</style>
+<pre id="log">running…</pre>
+<script>
+const q=new URLSearchParams(location.search);const w=+q.get('w')||1366,h=+q.get('h')||800;
+const f=document.createElement('iframe');f.width=w;f.height=h;f.src='./?hook&t='+Date.now();document.body.prepend(f);
+const out=[];const L=document.getElementById('log');let t0;
+f.onload=()=>{t0=performance.now();
+ const win=f.contentWindow,d=f.contentDocument;
+ const tick=()=>{const v=d.querySelector('.hook-video'),hk=d.querySelector('.hook');const t=((performance.now()-t0)/1000).toFixed(1);
+  out.push(`${t}s y=${Math.round(win.scrollY)} vt=${v?v.currentTime.toFixed(2):'-'} paused=${v?v.paused:'-'} cls=${hk?hk.className.replace('hook ',''):'-'}`);
+  L.textContent=out.slice(-40).join('\n');document.title=out[out.length-1];};
+ const iv=setInterval(tick,700);
+ setTimeout(()=>win.scrollTo(0,60),3000);
+ setTimeout(()=>win.scrollTo(0,2000),6000);
+ setTimeout(()=>win.scrollTo(0,0),12000);
+ setTimeout(()=>{clearInterval(iv);tick();out.push('DONE');L.textContent=out.slice(-45).join('\n');},26000);
+};
+</script>
