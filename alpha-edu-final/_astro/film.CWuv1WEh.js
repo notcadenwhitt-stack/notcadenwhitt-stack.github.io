@@ -1,0 +1,1 @@
+var e=`https://d2ol7oe51mr4n9.cloudfront.net/user_3LeREmBsw6eEUkf9vn0wyBgXkTj`,t={src:`${e}/032f4e29-a9af-4c63-83ae-8ad73145bf06.mp4`,poster:`${e}/bee09b1b-0dae-4a51-b8ea-19b54a8065ec.jpg`,marks:{planeGone:5.317,slab:5.917,kitchen:11.234,cafe:16.851,walls:22.468,roof:28.085,front:33.702,end:39.319}};export{t};
