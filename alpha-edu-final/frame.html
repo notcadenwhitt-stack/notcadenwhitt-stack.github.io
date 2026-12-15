@@ -1,2 +1,8 @@
-<!doctype html><meta charset="utf-8"><title>Size test</title>
-<body></body><script src="frame.js"></script>
+<!doctype html><meta charset="utf-8"><title>size test</title>
+<style>body{margin:0;background:#555}.c{position:relative;overflow:hidden}.c iframe{border:0;transform-origin:0 0;position:absolute;top:0;left:0;background:#fff}</style>
+<div class="c" id="c"></div>
+<script>
+const q=new URLSearchParams(location.search);const w=+q.get('w')||2300,h=+q.get('h')||1300,u=q.get('u')||'./';
+const s=Math.min(innerWidth/w,innerHeight/h);const c=document.getElementById('c');c.style.width=w*s+'px';c.style.height=h*s+'px';
+const f=document.createElement('iframe');f.width=w;f.height=h;f.style.transform=`scale(${s})`;f.src=u;c.appendChild(f);
+</script>
