@@ -1,2 +1,6 @@
 /* Loaded only inside <noscript>: hides what can't work without scripts. */
 html .js-only { display: none; }
+/* Booking: the page now starts on the picker (no flash of the plain form while the script loads,
+   Caden, Dec 15). Without scripts the picker can't work, so show the form instead. */
+html [data-scheduler] [data-pick], html [data-write] { display: none; }
+html [data-scheduler] [data-form-pane][hidden] { display: block; }
