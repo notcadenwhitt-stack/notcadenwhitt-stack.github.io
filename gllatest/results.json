@@ -1,0 +1,130 @@
+{
+ "job": {
+  "name": "gllatest",
+  "on": "macos-latest",
+  "local": 1,
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "shot",
+    "secs": 7
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "film",
+    "secs": 7
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+   "how": "shot",
+   "window": {
+    "y": 31,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "at": [
+    0.0,
+    1.99
+   ],
+   "end": {
+    "mirror": null,
+    "cls": "",
+    "skip": false,
+    "warn": [
+     "webgl clear 255,0,0,255 err 0",
+     "2d draw THREW InvalidStateError The object is in an invalid state.",
+     "pattern {} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {} 0,0,0,0",
+     "canvas to webgl {} 0,0,0,0 err 1286",
+     "read back {} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {\"alpha\":false} 0,0,0,0",
+     "canvas to webgl {\"alpha\":false} 0,0,0,0 err 1286",
+     "read back {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 165,165,165,255 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 0,0,0,0",
+     "--",
+     "webgl clear 0,0,0,0 err 37442",
+     "2d draw THREW InvalidStateError The object is in an invalid state.",
+     "pattern {} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {} 0,0,0,0",
+     "canvas to webgl {} 0,0,0,0 err 0",
+     "read back {} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {\"alpha\":false} 0,0,0,0",
+     "canvas to webgl {\"alpha\":false} 0,0,0,0 err 0",
+     "read back {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 0,0,0,0 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 0,0,0,0",
+     "--"
+    ],
+    "y": 0,
+    "title": "gl test",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+   "how": "film",
+   "window": {
+    "y": 31,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "",
+   "end": {
+    "mirror": null,
+    "cls": "",
+    "skip": false,
+    "warn": [
+     "webgl clear 255,0,0,255 err 0",
+     "2d draw THREW InvalidStateError The object is in an invalid state.",
+     "pattern {} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {} 0,0,0,0",
+     "canvas to webgl {} 0,0,0,0 err 1286",
+     "read back {} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "canvas to canvas {\"alpha\":false} 0,0,0,0",
+     "canvas to webgl {\"alpha\":false} 0,0,0,0 err 1286",
+     "read back {\"alpha\":false} THREW InvalidStateError The object is in an invalid state.",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 165,165,165,255 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 0,0,0,0",
+     "--"
+    ],
+    "y": 0,
+    "title": "gl test",
+    "h": 640,
+    "dpr": 1,
+    "gl": "null",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  }
+ ]
+}
