@@ -23,5 +23,13 @@
     "of[c,h,n,tt,a])"
    ]
   ]
+ },
+ "count": {
+  "story/story.js": [
+   [
+    "{threshold:Array.from({length:21}",
+    "{rootMargin:'0px 0px -28% 0px',threshold:Array.from({length:21}"
+   ]
+  ]
  }
 }

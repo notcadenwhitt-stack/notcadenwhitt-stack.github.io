@@ -178,6 +178,13 @@ def spotonly(p, d, n):
     note(d, 'after-row', n, c); f = d['after-row']['extra']['frame']
     if f: M.press(f[0] + f[2] - 21 + M.OFF[0], f[1] + f[3] - 26 + M.OFF[1]); time.sleep(6); note(d, 'after-press', n, c); time.sleep(3); note(d, 'after-press-3s', n, c)
     d['x-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
+def count(p, d, n):
+    """His story's number that counts up: many small swipes past it, reading it after each one."""
+    c = "()=>{const x=document.querySelector('.j-goal .j-num'),r=x.getBoundingClientRect();return{y:Math.round(scrollY),ih:innerHeight,top:Math.round(r.top),n:x.lastElementChild.textContent}}"
+    go(PATH[p]); time.sleep(4); js("const x=document.querySelector('.j-goal');scrollTo({top:scrollY+x.getBoundingClientRect().top-innerHeight*1.15,behavior:'instant'})"); time.sleep(1.5); L = d['steps'] = []
+    for i in range(12):
+        L.append(js('return (' + c + ')()')); shot(n + '%02d' % i); swipe(.17, ms=420, hold=250); time.sleep(2)
+    print(L, flush=True)
 def live(p, d, n):
     """The published address itself, as anyone gets it: filmed from the tap."""
     L = 'https://notcadenwhitt-stack.github.io/chad-prewett/'
@@ -185,7 +192,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(live=live, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
