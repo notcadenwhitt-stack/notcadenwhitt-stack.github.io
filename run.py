@@ -90,7 +90,7 @@ def t_watch(d, n):
     c = "()=>({cls:document.querySelector('.cine').className,clock:document.querySelector('.cv-clock').textContent,say:document.querySelector('.cv-say').textContent})"
     d['play-tap'] = tap('.cv-go'); time.sleep(9); note(d, 'video', n, c); time.sleep(2); note(d, 'video-2s-later', n, c); d['moment-tap'] = tap('.cv-m button', 1); time.sleep(4); note(d, 'moment', n, c); d['row-tap'] = tap('.cv-row .cr', 2); time.sleep(7); note(d, 'swapped', n, c); podcast(d, n)
 def taps(p, d, n): go(PATH[p]); time.sleep(3); globals().get('t_' + p, menu)(d, n); d.update(js('return __probe.all()'))
-MODES = dict(tour=tour, film=film, intro=intro, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(tour=tour, film=film, intro=intro, mirrors=mirrors, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
