@@ -82,7 +82,7 @@
   .un-first figcaption{margin-top:var(--s4);color:var(--uu-ink)}
   .un-first figcaption .un-tall{font-size:1.25rem;font-weight:500;line-height:1.38;letter-spacing:-.015em;text-wrap:pretty}
   /* his line over the dark of the stands, their faces under it, all on one screen */
-  .un-say{display:block;height:calc(100svh - 4rem);min-height:36rem;max-height:48rem}
+  .un-say{display:block;height:calc(100svh - 4rem);min-height:31rem;max-height:48rem}
   .un-say img{position:absolute;inset:auto 0 0;height:min(121.9vw,86%);margin:0;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
   .un-say blockquote{position:relative;padding-top:2.25rem}
   .un-say p{font-size:min(7.4vw,2.125rem);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}

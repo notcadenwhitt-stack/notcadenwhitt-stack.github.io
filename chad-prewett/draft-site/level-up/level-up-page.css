@@ -82,7 +82,7 @@
   /* 37x: the number, the line and what he wrote, all on one screen */
   .lu-hold{min-height:calc(100svh - 4rem);padding-block:var(--s6)}
   .lu-hold .lu-in{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
-  .lu-chart{height:clamp(12rem,calc(100svh - 28rem),30rem);min-height:0}
+  .lu-chart{height:clamp(11.25rem,calc(100svh - 28rem),30rem);min-height:0}
   .lu-n{font-size:min(44vw,26svh,16rem)}
   .lu-year h2{font-size:min(calc((100vw - 2*var(--edge))/6.9),4.25rem);text-indent:0}
   .lu-words .lu-lead{margin-top:var(--s3);font-size:1.0625rem}
