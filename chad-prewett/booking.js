@@ -6,8 +6,8 @@ const LEADS_URL='https://firestore.googleapis.com/v1/projects/whittworks-portal/
 const SITE='chad-prewett',TEST=true,CAL=window.BOOKING;
 const root=document.querySelector('[data-booking]');if(!root)return;
 const $=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)],form=$('[data-form]'),write=document.querySelector('[data-write]'),status=$('[data-status]'),send=form.querySelector('[type=submit]'),page=root.closest('.bkp')||root;
-const small=matchMedia('(max-width:59.99rem)'),touch=matchMedia('(pointer:coarse)');
-const kind=()=>$('[name=bk-kind]:checked').value,event=()=>CAL.events[kind()];
+const small=matchMedia('(max-width:63.99rem)'),touch=matchMedia('(pointer:coarse)');
+const kind=()=>page.querySelector('[name=bk-kind]:checked').value,event=()=>CAL.events[kind()];
 const two=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`,date=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const long=s=>date(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).replace(/ (\d+)$/,'\u00a0$1');
 let hours='12';
@@ -39,16 +39,17 @@ function drawTimes(){
   $('[data-slots]').replaceChildren(...(days(date(day))[day]||[]).map(t=>{const b=cell('button',clock(t));b.type='button';b.setAttribute('aria-pressed',t===time);b.onclick=()=>{if(small.matches&&Date.now()-since<350)return;time=t;go('form')};return b}));  // a double tap on a day can't also pick a time
 }
 // the one place that decides what shows. step: day, time (phones only), form, message, done
+let wrote=false;  // what went out last was a message, so its "sent" screen says nothing about a call
 function show(s){
   step=s;since=Date.now();
   if(s==='time'&&!small.matches)step=s='day';
   if((s==='time'&&!day)||(s==='form'&&!time))step=s='day';
   const pick=s==='day'||s==='time',msg=s==='message',done=s==='done';
   page.dataset.at=s;root.dataset.step=pick?'pick':done?'done':'form';
-  $$('[data-pick]').forEach(p=>p.hidden=!pick);form.hidden=pick||done;$('[data-done]').hidden=!done;$('[data-kind]').hidden=write.hidden=s!=='day';
+  $$('[data-pick]').forEach(p=>p.hidden=!pick);form.hidden=pick||done;$('[data-done]').hidden=!done;page.querySelector('[data-kind]').hidden=write.hidden=s!=='day';
   const back=$('[data-back]');back.hidden=s==='day'||done;back.lastElementChild.textContent=s==='time'?'Change day':msg?'Pick a time':'Change time';
-  $('[data-title]').textContent=msg?'Send a message':event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=$('[data-note]').hidden=$('[data-until]').hidden=msg;$('[data-msg]').hidden=!msg;note.required=msg;
-  const when=$('[data-when]');when.hidden=pick||msg;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
+  const noDate=msg||(done&&wrote);$('[data-title]').textContent=noDate?(done?'Your message':'Send a message'):event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=noDate;$('[data-note]').hidden=$('[data-until]').hidden=msg;$('[data-msg]').hidden=!msg;note.required=msg;
+  const when=$('[data-when]');when.hidden=pick||noDate;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
   $$('[data-talk]').forEach(f=>f.hidden=msg||kind()!=='talk');
   if(pick)drawMonth();
   if(s==='form'||msg){say('');fields.forEach(f=>mark(f,''));send.textContent=msg?'Send message':'Send request';form.setAttribute('aria-label',msg?'Send a message':`${event().title}, ${when.textContent}`)}
@@ -77,7 +78,7 @@ function lead(){
   const f={};for(const[k,x]of Object.entries(o))if(x)f[k]={stringValue:x};return{fields:f};
 }
 function sent(){
-  const msg=step==='message',e=event(),rows=msg?[]:[['What',kind()==='talk'&&val('bk-talk')!=='Not sure yet'?`${e.length}: ${val('bk-talk')}`:`${e.length} with Chad`],['When',`${long(day)}\n${clock(time)} to ${clock(later(time,e.minutes))}, ${CAL.zone}`],['Who',`${val('first-name')} ${val('last-name')}, ${val('organization')}`]];
+  const msg=wrote=step==='message',e=event(),rows=msg?[]:[['What',kind()==='talk'&&val('bk-talk')!=='Not sure yet'?`${e.length}: ${val('bk-talk')}`:`${e.length} with Chad`],['When',`${long(day)}\n${clock(time)} to ${clock(later(time,e.minutes))}, ${CAL.zone}`],['Who',`${val('first-name')} ${val('last-name')}, ${val('organization')}`]];
   $('[data-done-title]').textContent=msg?'Message sent':'Request sent';$('[data-done-say]').textContent=msg?`We’ll email you back at ${val('email')}.`:`We’ll email ${val('email')} to lock it in.`;
   $('[data-done-rows]').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div');d.append(cell('dt',a),cell('dd',b));return d}));
   $('[data-done-rows]').hidden=$('[data-change]').hidden=msg;$('[data-new]').hidden=true;$('[data-test]').hidden=!TEST;go('done','replaceState');
@@ -92,7 +93,7 @@ form.addEventListener('submit',async e=>{
 });
 // on a phone the return key moves to the next box instead of sending half a form
 form.addEventListener('keydown',e=>{if(e.key!=='Enter'||!small.matches||e.target.tagName!=='INPUT')return;const l=[...form.querySelectorAll('input,select,textarea')].filter(x=>x.name!=='bot-field'&&!x.closest('[hidden]')),n=l[l.indexOf(e.target)+1];if(n){e.preventDefault();n.focus()}});
-$$('[name=bk-kind]').forEach(r=>r.onchange=()=>{time='';show('day')});
+page.querySelectorAll('[name=bk-kind]').forEach(r=>r.onchange=()=>{time='';show('day')});
 $('[data-prev]').onclick=()=>turn(-1);$('[data-next]').onclick=()=>turn(1);
 function turn(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);day='';drawMonth()}
 $$('[data-clock]').forEach(b=>b.onclick=()=>{hours=b.dataset.clock;$$('[data-clock]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimes()});

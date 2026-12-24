@@ -1,32 +1,38 @@
-/* Book: "Book Chad" on the header's green, with the booking card laid over it. On a computer every step fits one window */
+/* Book: "Book Chad" on the header's green, with the booking card laid over it. On a computer it has Cal.com's own size */
 .bkp{background:var(--paper)}
 .bkp-h{font-family:var(--serif);font-weight:600;line-height:1;letter-spacing:var(--track-display);color:#fff}
-@media (min-width:60rem){
-  .bkp{--cell:clamp(2.25rem,6.8svh,4.5rem);--pad:clamp(1.125rem,3svh,2rem);min-height:calc(100svh - 4.5rem);padding:min(3.4svh,2.5rem) var(--edge) min(3svh,2.5rem);background:linear-gradient(var(--pond) min(17rem,38svh),var(--paper) 0)}
-  .bkp>*{width:100%;max-width:78rem;margin-inline:auto}
+/* On a computer the card is the exact size of Cal.com's own calendar (measured Dec 24, 2026, review/book-calcom-size.md), so the real one can take
+   its place with nothing to resize: 280 + 480 + 280 = 1040 wide and 490 tall to pick, 340 + 420 = 760 wide and at least 450 tall for the form.
+   In a smaller window (1024 to 1087) Cal.com goes 240 + 480 + 240. The call and talk switch sits outside the card, because Cal.com shows one kind at a time */
+@media (min-width:64rem){
+  .bkp{--meta:240px;--times:240px;--box:960px;--ink-band:min(17rem,38svh);display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:var(--s6);min-height:max(100svh - 4.5rem,57rem);padding:clamp(.5rem,1.4svh,1.25rem) max(0px,(100% - var(--box))/2) var(--s6);background:linear-gradient(var(--pond) var(--ink-band),var(--paper) 0)}
   .bkp-pic{display:none}
-  .bkp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6)}
+  .bkp-top{align-self:center}
   .bkp-h{font-size:clamp(2.5rem,1.2rem + 4.8svh,3.75rem);white-space:nowrap}
-  .bk{grid-template-columns:16.5rem minmax(0,1fr) 14.5rem;min-height:calc(2*var(--pad) + 6*var(--cell) + 20px + 4.75rem);margin-top:min(3svh,2rem);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(8,37,43,.13)}
-  .bk:not([data-step=pick]){grid-template-columns:16.5rem minmax(0,1fr)}
-  .bk-about{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-bottom:var(--pad)}
+  .bk-kind{align-self:center;width:15rem;background:var(--pond-up)}.bk-kind label{min-height:2.5rem;color:#fff}.bk-kind label:has(:checked){color:var(--ink)}.bk-kind label:has(:focus-visible){outline-color:var(--lamp)}
+  .bk,.bk-write{grid-column:1/-1}
+  .bk{justify-self:center;box-sizing:border-box;width:var(--box);grid-template-columns:var(--meta) minmax(0,1fr) var(--times);height:490px;margin-top:clamp(.625rem,1.8svh,1.25rem);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(8,37,43,.13)}
+  .bk:not([data-step=pick]){width:660px;grid-template-columns:240px minmax(0,1fr);height:auto;min-height:450px}
+  .bk-about{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);padding-bottom:1.25rem}
   .bk-pic{position:relative;flex:1 1 9rem;min-height:9rem;background:#0c0b0d}.bk-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 3%}
   .bk-about>:not(.bk-pic){margin-inline:var(--s5)}
   .bk-info{margin-top:var(--s4)}.bk-face{display:none}
-  .bk-back{align-self:start;margin-top:var(--s2)}.bk-back:not([hidden])+.bk-info{margin-top:0}.bk-kind{margin-top:var(--s4)}.bk-title{font-size:1.4375rem}
-  .bk-times .bk-bar{gap:var(--s2)}.bk-times h3{font-size:1.0625rem}.bk-clock button{min-width:2.625rem}
-  .bk-month{padding:var(--pad) var(--s5);border-right:1px solid var(--line)}
-  .bk-times{position:relative;padding:var(--pad) var(--s5) 0}
-  .bk-slots{position:absolute;inset:calc(var(--pad) + 3.25rem) 0 0;align-content:start;padding:0 var(--s5) var(--s4);overflow-y:auto;scrollbar-width:thin}
-  .bk-form,.bk-done{padding:var(--pad) var(--s6)}
-  .bk-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.5svh,1.25rem) var(--s4)}
-  .bk-fields .field{gap:var(--s1)}.bk-fields .two{grid-column:span 2}.bk-fields .wide{grid-column:1/-1}
-  .bk-fields :is(input,select){min-height:clamp(2.5rem,5.8svh,3.25rem);padding-block:var(--s1)}.bk-fields textarea{min-height:clamp(3.25rem,9svh,9rem);padding-block:var(--s2)}
-  .bk-head{margin-bottom:var(--s3)}.bk-send .btn{min-height:3rem}
-  .bk-write{margin-top:min(1.4svh,.75rem)}
+  .bk-back{align-self:start;margin-top:var(--s2)}.bk-back:not([hidden])+.bk-info{margin-top:0}.bk-title{font-size:1.4375rem}
+  .bk-month{padding:12px 20px;border-right:1px solid var(--line)}.bk-month .bk-bar{min-height:36px}.bk-turn{width:36px;height:36px}
+  .bk-week{margin:16px 0;line-height:20px}.bk-days>*{height:auto;aspect-ratio:1}
+  .bk-times{position:relative;padding:12px 20px 0}.bk-times .bk-bar{gap:var(--s2);min-height:30px}.bk-times h3{font-size:1.0625rem}.bk-clock button{min-width:2.5rem;min-height:26px;font-size:.875rem}
+  .bk-slots{position:absolute;inset:54px 0 0;align-content:start;padding:0 20px 12px;overflow-y:auto;scrollbar-width:none}.bk-slots button{min-height:38px}
+  .bk-form,.bk-done{padding:1.5rem}
+  .bk-head{display:none}
+  .bk-fields{grid-template-columns:1fr 1fr;gap:12px 16px}.bk-fields>*{grid-column:1/-1}.bk-fields>.half{grid-column:auto}
+  .bk-fields .field{gap:4px}.bk-fields .field label{font-size:.9375rem;line-height:20px}
+  .bk-fields :is(input,select){min-height:36px;padding-block:2px;font-size:1rem}.bk-fields textarea{min-height:72px;padding-block:var(--s2);font-size:1rem}
+  .bk-send .btn{min-height:2.75rem}
+  .bk-write{margin-top:.75rem}
 }
+@media (min-width:68rem){.bkp{--meta:280px;--times:280px;--box:1040px}.bk:not([data-step=pick]){width:760px;grid-template-columns:340px minmax(0,1fr)}}
 /* phones and tablets: one step on the screen at a time. The name sits on the dark side of the photo, so the whole month fits under it */
-@media (max-width:59.99rem){
+@media (max-width:63.99rem){
   .bkp{--pic:clamp(8rem,35.5vw,15rem);display:flex;flex-direction:column;padding-bottom:var(--s8)}
   .bkp-top{position:relative;height:var(--pic);background:#0c0b0d;overflow:hidden}
   .bkp-pic{width:100%;height:100%;object-fit:cover;object-position:0 18%}
@@ -36,7 +42,7 @@
   .bk{padding-top:var(--s3);background:none}
   .bk-about{display:grid}
   .bk-facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);margin:0}.bk-facts li{font-size:.9375rem;gap:var(--s2);white-space:nowrap}
-  .bk-kind{order:-1}.bk-info{margin-top:var(--s3)}
+  .bk-kind{width:calc(100% - 2*var(--edge));max-width:calc(40rem - 2*var(--edge));margin:var(--s3) auto 0}.bk-info{margin-top:0}
   .bk-days{gap:3px}
   .bk-write{margin-top:var(--s2)}
   .bkp[data-at=day] .bk-times,.bkp[data-at=time] .bk-month{display:none}
@@ -58,4 +64,4 @@
   .bk-send .btn{flex:1 0 100%}
 }
 /* a phone held sideways: no room for the photo */
-@media (max-width:59.99rem) and (max-height:30rem){.bkp-top{height:auto;padding:var(--s4) var(--edge) 0;background:none;width:100%;max-width:40rem;margin-inline:auto}.bkp-pic{display:none}.bkp-h{position:static;display:block;height:auto;width:auto;font-size:2rem;color:inherit}}
+@media (max-width:63.99rem) and (max-height:30rem){.bkp-top{height:auto;padding:var(--s4) var(--edge) 0;background:none;width:100%;max-width:40rem;margin-inline:auto}.bkp-pic{display:none}.bkp-h{position:static;display:block;height:auto;width:auto;font-size:2rem;color:inherit}}

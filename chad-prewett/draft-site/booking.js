@@ -39,6 +39,7 @@ function drawTimes(){
   $('[data-slots]').replaceChildren(...(days(date(day))[day]||[]).map(t=>{const b=cell('button',clock(t));b.type='button';b.setAttribute('aria-pressed',t===time);b.onclick=()=>{if(small.matches&&Date.now()-since<350)return;time=t;go('form')};return b}));  // a double tap on a day can't also pick a time
 }
 // the one place that decides what shows. step: day, time (phones only), form, message, done
+let wrote=false;  // what went out last was a message, so its "sent" screen says nothing about a call
 function show(s){
   step=s;since=Date.now();
   if(s==='time'&&!small.matches)step=s='day';
@@ -47,8 +48,8 @@ function show(s){
   page.dataset.at=s;root.dataset.step=pick?'pick':done?'done':'form';
   $$('[data-pick]').forEach(p=>p.hidden=!pick);form.hidden=pick||done;$('[data-done]').hidden=!done;page.querySelector('[data-kind]').hidden=write.hidden=s!=='day';
   const back=$('[data-back]');back.hidden=s==='day'||done;back.lastElementChild.textContent=s==='time'?'Change day':msg?'Pick a time':'Change time';
-  $('[data-title]').textContent=msg?'Send a message':event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=$('[data-note]').hidden=$('[data-until]').hidden=msg;$('[data-msg]').hidden=!msg;note.required=msg;
-  const when=$('[data-when]');when.hidden=pick||msg;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
+  const noDate=msg||(done&&wrote);$('[data-title]').textContent=noDate?(done?'Your message':'Send a message'):event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=noDate;$('[data-note]').hidden=$('[data-until]').hidden=msg;$('[data-msg]').hidden=!msg;note.required=msg;
+  const when=$('[data-when]');when.hidden=pick||noDate;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
   $$('[data-talk]').forEach(f=>f.hidden=msg||kind()!=='talk');
   if(pick)drawMonth();
   if(s==='form'||msg){say('');fields.forEach(f=>mark(f,''));send.textContent=msg?'Send message':'Send request';form.setAttribute('aria-label',msg?'Send a message':`${event().title}, ${when.textContent}`)}
@@ -77,7 +78,7 @@ function lead(){
   const f={};for(const[k,x]of Object.entries(o))if(x)f[k]={stringValue:x};return{fields:f};
 }
 function sent(){
-  const msg=step==='message',e=event(),rows=msg?[]:[['What',kind()==='talk'&&val('bk-talk')!=='Not sure yet'?`${e.length}: ${val('bk-talk')}`:`${e.length} with Chad`],['When',`${long(day)}\n${clock(time)} to ${clock(later(time,e.minutes))}, ${CAL.zone}`],['Who',`${val('first-name')} ${val('last-name')}, ${val('organization')}`]];
+  const msg=wrote=step==='message',e=event(),rows=msg?[]:[['What',kind()==='talk'&&val('bk-talk')!=='Not sure yet'?`${e.length}: ${val('bk-talk')}`:`${e.length} with Chad`],['When',`${long(day)}\n${clock(time)} to ${clock(later(time,e.minutes))}, ${CAL.zone}`],['Who',`${val('first-name')} ${val('last-name')}, ${val('organization')}`]];
   $('[data-done-title]').textContent=msg?'Message sent':'Request sent';$('[data-done-say]').textContent=msg?`We’ll email you back at ${val('email')}.`:`We’ll email ${val('email')} to lock it in.`;
   $('[data-done-rows]').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div');d.append(cell('dt',a),cell('dd',b));return d}));
   $('[data-done-rows]').hidden=$('[data-change]').hidden=msg;$('[data-new]').hidden=true;$('[data-test]').hidden=!TEST;go('done','replaceState');
