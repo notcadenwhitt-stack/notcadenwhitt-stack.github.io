@@ -1,0 +1,109 @@
+{
+ "job": {
+  "name": "chrlive",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "flags": [
+   "--app=data:text/html,hi",
+   "--force-prefers-no-reduced-motion"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "shot"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+   "how": "shot",
+   "window": {
+    "height": 725,
+    "width": 1286,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1286,
+    693
+   ],
+   "at": [
+    0.0,
+    4.78,
+    5.53,
+    6.32,
+    8.48,
+    9.2,
+    10.05,
+    12.6
+   ],
+   "end": {
+    "cls": "js has-intro roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 693,
+    "mirror": "end",
+    "skip": false,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1286,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+   "how": "shot",
+   "window": {
+    "height": 705,
+    "width": 1145,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1145,
+    673
+   ],
+   "at": [
+    0.0,
+    1.65,
+    2.36,
+    3.09,
+    3.75,
+    4.47,
+    5.1,
+    5.74,
+    7.33,
+    7.96,
+    8.58,
+    9.19,
+    9.8,
+    10.45,
+    11.1,
+    11.75,
+    12.33,
+    12.9
+   ],
+   "end": {
+    "cls": "js has-intro roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 673,
+    "mirror": "end",
+    "skip": false,
+    "still": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1145,
+    "warn": null,
+    "y": 0
+   }
+  }
+ ]
+}
