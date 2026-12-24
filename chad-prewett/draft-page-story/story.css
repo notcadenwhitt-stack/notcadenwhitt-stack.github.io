@@ -52,10 +52,10 @@
 .hold .j-b,.hold .left .j-a{opacity:0;visibility:hidden}.hold .left .j-b{opacity:1;visibility:visible}
 @media (max-width:59.99rem){
   .j-mirror,.j-stop,.j-net{--say:9.5rem}
-  .say{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3) var(--s4)}.say-go{width:3.75rem;height:3.75rem}.say-tape{grid-column:1/-1;grid-row:2;height:2.5rem}.say-clock{font-size:2.25rem}
+  .say{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3) .875rem}.say-go{width:3.75rem;height:3.75rem}.say-tape{grid-column:1/-1;grid-row:2;height:2.5rem}.say-clock{font-size:2.25rem}
   .j-mirror,.j-stop{min-height:min(44rem,calc(100vh - 8rem));min-height:min(44rem,calc(100svh - 4.5rem))}
   .j-note{width:84vw;width:min(84vw,calc((100svh - 22rem)*.95));margin-bottom:3.5rem}
-  .j-stop h2{font-size:min(14vw,7rem);line-height:1}.say-t{width:auto}
+  .j-stop h2{font-size:min(14vw,7rem);line-height:1}.say-t{width:auto}.say .say-t .link{white-space:nowrap;font-size:.9375rem}
   .j-full .j-pic{object-position:9% 50%}.j-unite .j-pic{object-position:50% 50%}
   .j-hs .j-in>div+div{margin-top:var(--s7)}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
   .j-scene{grid-template-columns:minmax(0,1fr)}.j-cut,.j-a,.j-b{grid-column:1;grid-row:auto}.j-cut{-webkit-mask:none;mask:none}.j-a{padding:var(--s6) var(--edge) 0}.j-b{padding:var(--s7) var(--edge)}

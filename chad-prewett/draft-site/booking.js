@@ -45,7 +45,7 @@ function showForm(t=''){
   $('[data-detail]').hidden=false;$('[data-when]').hidden=!t;const talk=!!t&&!isCall();$('[data-plain]').hidden=!!t;$('[data-talk]').hidden=!talk;$('[data-loc]').hidden=!!t&&!talk;
   if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':`${$('[name=bk-talk]').value}. Central time.`;form.elements['event-date'].value=iso(day)}
   else{$('[data-title]').textContent='Send a message';$('[data-detail]').textContent='Tell us about your group and we’ll email you back.'}
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;root.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.elements['first-name'].focus({preventScroll:true});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;root.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));form.elements['first-name'].focus({preventScroll:true});
 }
 function showPicker(focus){
   if(time)form.elements['event-date'].value='';time='';root.dataset.step='pick';$$('[data-pick]').forEach(p=>p.hidden=false);$('[data-choices]').hidden=false;form.hidden=true;write.hidden=false;$('[data-back]').hidden=true;$('[data-when]').hidden=true;

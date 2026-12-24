@@ -242,6 +242,44 @@
 }
 @media (max-width:47.99rem){.end-in{min-height:0;padding-top:3rem}.end-links{margin-top:0;padding-top:var(--s6)}.end.no-act .end-links{padding-top:0}}
 /* end Footer, no headline */
+
+/* Accessibility (page-legal) */
+/* Keyboard outline: the dark one can't be seen on dark sections, so they get the lamp one. White strips inside dark sections go back to the dark one */
+:is(.top,.end,.h2-stage,.wheel,.lost,.sp-open,.un-open,.un-say) :focus-visible{outline-color:var(--lamp)}
+.say :focus-visible{outline-color:var(--ink)}
+/* end Accessibility */
+
+/* Legal pages and their footer links (page-legal) */
+/* The small links beside the credit, on every page. Same quiet type as the credit */
+.end .end-links ul.end-legal{display:flex;flex-wrap:wrap;gap:0 var(--s5);justify-content:flex-start}
+.end-links .end-legal a{color:var(--mist);font-size:var(--t-small);font-weight:400}
+@media (min-width:48rem){
+  .end .end-links ul.end-legal{grid-column:2;order:4;justify-content:flex-end;margin-top:var(--s4)}
+  .end .end-links p{grid-column:1}
+}
+@media (max-width:59.99rem){.end-links .end-legal li a{display:inline-flex;min-height:2.75rem;font-size:var(--t-small)}.end-links .end-legal{order:2}}
+@media (max-width:47.99rem){.end .end-links ul.end-legal{margin-bottom:calc(var(--s4)*-1)}}
+/* Privacy, terms, accessibility: the title stays beside the text on a computer, everything in one column on a phone */
+.legal{padding:clamp(2.25rem,7svh,5rem) var(--edge) clamp(4rem,11svh,7rem);background:var(--paper)}
+.legal h1{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(2.375rem,1.3rem + 2.9vw,4rem);line-height:1.02;letter-spacing:var(--track-display);text-wrap:balance}
+.legal .when{margin-top:var(--s4);color:var(--steel)}
+.legal nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-top:var(--s3)}
+.legal nav a{display:inline-block;padding-block:var(--s2)}
+.legal-t{max-width:41rem;margin-top:var(--s6)}
+.legal-t>:first-child{font-size:var(--t-lead);line-height:var(--lh-lead)}
+.legal-t p+p,.legal-t p+ul,.legal-t ul+p{margin-top:var(--s4)}
+.legal-t h2{margin:var(--s7) 0 var(--s3);font-size:var(--t-h3);line-height:var(--lh-h3);letter-spacing:var(--track-h3)}
+.legal-t ul{padding-left:1.25rem;list-style:disc}.legal-t li+li{margin-top:var(--s2)}.legal-t li::marker{color:var(--steel)}
+.legal-t b{font-weight:var(--w-strong)}
+.legal a{color:var(--barn);font-weight:var(--w-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+@media (hover:hover){.legal a:hover{color:var(--barn-deep)}}
+@media (min-width:60rem){
+  .legal{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s8)}
+  .legal>header{position:sticky;top:calc(var(--bar,4.5rem) + clamp(2.25rem,7svh,5rem));align-self:start}
+  .legal nav{display:grid;justify-items:start}
+  .legal-t{margin-top:.35rem}
+}
+/* end Legal pages */
 /* --bar: how tall the menu bar is */
 :root{--bar:4.5rem}@media (max-width:59.99rem){:root{--bar:4rem}}
 /* Book Chad is the same red button in every menu */
@@ -249,3 +287,5 @@
 @media (max-width:59.99rem){.top nav .btn{margin-top:var(--s4)}}
 /* The menu button says Menu on every page */
 @media (max-width:59.99rem){.menu{display:inline-flex;align-items:center;width:auto;height:2.75rem;padding:0 var(--s2);margin-right:calc(var(--s2)*-1);font-family:var(--sans);font-size:1rem;font-weight:var(--w-strong)}}
+/* On a phone the opening words don't drift, so they never touch the edge or the button */
+@media (max-width:59.99rem){.l1,.l2{transform:none}}

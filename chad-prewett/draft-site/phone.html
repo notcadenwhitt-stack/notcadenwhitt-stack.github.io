@@ -2,7 +2,7 @@
 <style>body{margin:0;padding:24px;background:#8b8f94;font:14px/1.4 system-ui,sans-serif;color:#111}#f{display:flex;gap:24px;align-items:flex-start}figure{margin:0;flex:none}figcaption{margin-bottom:8px}iframe{display:block;border:0;background:#fff}</style></head><body><div id="f"></div>
 <script>
 // phone.html?w=390,375&h=844&p=story/&intro=0&v=3   Only pages in this folder open here.
-const q=new URLSearchParams(location.search),P=['','story/','speaking/','level-up/','uniteus/','watch/','book/','404/'],p=(q.get('p')||'').replace(/^\/+/,'').replace(/\/*$/,m=>q.get('p')?'/':''),box=document.getElementById('f');
+const q=new URLSearchParams(location.search),P=['','story/','speaking/','level-up/','uniteus/','watch/','book/','404/','privacy/','terms/','accessibility/'],p=(q.get('p')||'').replace(/^\/+/,'').replace(/\/*$/,m=>q.get('p')?'/':''),box=document.getElementById('f');
 if(!P.includes(p==='/'?'':p))box.textContent='No such page here. Try one of: '+P.map(x=>x||'(home)').join(', ');
 else (q.get('w')||'390').split(',').map(x=>Math.min(1200,Math.max(280,parseInt(x)||390))).forEach(w=>{const h=Math.min(2000,Math.max(300,parseInt(q.get('h'))||844)),f=document.createElement('figure'),c=document.createElement('figcaption'),i=document.createElement('iframe'),u=new URL('./'+(p==='/'?'':p),location.href.split('?')[0]);
   u.searchParams.set('intro',q.get('intro')==='1'?'1':'0');if(q.get('v'))u.searchParams.set('v',q.get('v').replace(/\W/g,''));c.textContent=(p||'home')+' at '+w+' x '+h;i.width=w;i.height=h;i.title=c.textContent;i.src=u.href;f.append(c,i);box.append(f)})
