@@ -1,0 +1,192 @@
+{
+ "job": {
+  "name": "chromea",
+  "on": "macos-15",
+  "browser": "chrome",
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+    "how": "film"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "film"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "desk"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+   "how": "film",
+   "window": {
+    "height": 684,
+    "width": 1145,
+    "x": 0,
+    "y": 25
+   },
+   "inner": [
+    1145,
+    541
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "cls": "js",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 541,
+    "mirror": null,
+    "skip": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1145,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+   "how": "film",
+   "window": {
+    "height": 684,
+    "width": 1286,
+    "x": 0,
+    "y": 25
+   },
+   "inner": [
+    1286,
+    541
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "cls": "js has-intro",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 541,
+    "mirror": "end",
+    "skip": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1286,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+   "how": "shot",
+   "window": {
+    "height": 684,
+    "width": 1145,
+    "x": 0,
+    "y": 25
+   },
+   "inner": [
+    1145,
+    541
+   ],
+   "at": [
+    0.0,
+    1.82,
+    2.45,
+    3.09,
+    3.71,
+    4.35,
+    5.06,
+    5.72,
+    6.36,
+    7.88,
+    8.42,
+    8.92,
+    9.44,
+    9.97,
+    10.45,
+    10.92,
+    11.43,
+    11.95,
+    12.5
+   ],
+   "end": {
+    "cls": "js has-intro",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 541,
+    "mirror": "end",
+    "skip": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1145,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+   "how": "desk",
+   "window": {
+    "height": 684,
+    "width": 1145,
+    "x": 0,
+    "y": 25
+   },
+   "inner": [
+    1145,
+    541
+   ],
+   "at": [
+    0.0,
+    0.44,
+    0.9,
+    1.39,
+    1.75,
+    2.14,
+    2.55,
+    2.98,
+    3.42,
+    3.8,
+    4.19,
+    4.6,
+    5.12,
+    5.54,
+    5.96,
+    6.39,
+    6.89,
+    7.3,
+    7.71,
+    8.07,
+    8.49,
+    8.82,
+    9.24,
+    9.63,
+    10.04,
+    10.44,
+    10.89,
+    11.27,
+    11.64,
+    12.08,
+    12.47,
+    12.8
+   ],
+   "end": {
+    "cls": "js has-intro",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 541,
+    "mirror": "end",
+    "skip": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1145,
+    "warn": null,
+    "y": 0
+   }
+  }
+ ]
+}
