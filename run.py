@@ -207,6 +207,12 @@ def cmap(p, d, n):
         js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, 'turned-map', n, ST)
         M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(3); note(d, 'turned-back', n, ST)
     d.update(js('return __probe.all()'))
+def sect(p, d, n):
+    """Level Up's one-line section: into view, a thumb-length at a time."""
+    go(PATH[p]); time.sleep(3); js("const x=document.querySelector('.lu-what');scrollTo({top:scrollY+x.getBoundingClientRect().top-innerHeight*.95,behavior:'instant'})"); time.sleep(1)
+    for i in range(6):
+        note(d, 's%d' % i, n, "()=>{const x=document.querySelector('.lu-what'),r=x.getBoundingClientRect(),R=e=>{const q=document.createRange();q.selectNodeContents(e);return[...q.getClientRects()].map(a=>[a.left,a.right,a.height].map(Math.round))};return{top:Math.round(r.top),h:Math.round(r.height),h2:R(x.querySelector('h2')),lead:R(x.querySelector('.lu-lead')),fs:[...x.querySelectorAll('h2,.lu-lead')].map(e=>getComputedStyle(e).fontSize)}}"); swipe(.26, ms=420, hold=250); time.sleep(1.2)
+    d.update(js('return __probe.all()'))
 def count(p, d, n):
     """His story's number that counts up: many small swipes past it, reading it after each one."""
     c = "()=>{const x=document.querySelector('.j-goal .j-num'),r=x.getBoundingClientRect();return{y:Math.round(scrollY),ih:innerHeight,top:Math.round(r.top),n:x.lastElementChild.textContent}}"
@@ -221,7 +227,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
