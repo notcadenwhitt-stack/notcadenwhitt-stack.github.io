@@ -12,10 +12,10 @@ function play(t){const v=V[n];one();
   if(eng&&eng.seek){eng.seek(t);return}
   stop();const id=run,ok=()=>id===run;S.classList.add('cv-busy');
   const show=()=>{frame.hidden=false;go.hidden=true;S.classList.add('cv-ready');S.classList.remove('cv-busy');say.textContent=''};
-  if(v.k==='pando'){const f=document.createElement('iframe');f.src='https://dashboard.pandoapp.tv/embed/'+v.id;f.title=v.title;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.onload=()=>ok()&&show();frame.hidden=false;frame.append(f);eng={kill(){}};return}
-  const late=setTimeout(()=>ok()&&lost(),12000);
+  if(v.k==='pando'){const f=document.createElement('iframe');f.src='https://dashboard.pandoapp.tv/embed/'+v.id;f.title=v.title;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.setAttribute('scrolling','no');f.onload=()=>ok()&&show();frame.hidden=false;frame.append(f);eng={kill(){}};return}
+  const late=setTimeout(()=>ok()&&lost(),25000);
   yt().then(Y=>{if(!ok())return;const d=document.createElement('div');frame.hidden=false;frame.append(d);let ready=false,want=t;
-    const p=new Y.Player(d,{host:'https://www.youtube-nocookie.com',videoId:v.id,width:'100%',height:'100%',playerVars:{autoplay:1,start:Math.floor(t),playsinline:1,rel:0},events:{
+    const p=new Y.Player(d,{host:'https://www.youtube-nocookie.com',videoId:v.id,width:'100%',height:'100%',playerVars:{autoplay:1,start:Math.floor(t),playsinline:1,rel:0,origin:location.origin},events:{
       onReady(){if(!ok())return;ready=true;clearTimeout(late);show();const f=p.getIframe();f.title=v.title;if(want!==t)p.seekTo(want,true);p.playVideo();tm=setInterval(clock,250);clock();S.classList.add('cv-live')},
       onStateChange(e){if(ok()&&e.data===1){one();S.classList.add('cv-live')}},
       onError(){if(ok()){clearTimeout(late);lost()}}}});

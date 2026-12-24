@@ -1,5 +1,6 @@
 /* Watch and listen. The big screen: the video you pick swaps up into it and the others line up under it, the same move as the podcast player. */
 @font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.cine .wide,.listen.on-paper .wide{width:100%;padding-inline:var(--edge)}
 .cine{--mono:"Geist Mono",ui-monospace,Menlo,monospace;--pad:clamp(1.5rem,4.6svh,3.5rem);--row:clamp(5rem,11svh,7rem);
   --sh:calc(100svh - 4.5rem - var(--pad)*2 - var(--s5) - var(--row));padding-block:var(--pad);overflow-anchor:none}
 @media (min-width:60rem){.cine{display:grid;align-items:center;min-height:calc(100svh - 4.5rem)}}

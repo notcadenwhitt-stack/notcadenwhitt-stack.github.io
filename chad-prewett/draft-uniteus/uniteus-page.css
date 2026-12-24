@@ -11,10 +11,10 @@
 /* The opener: fills the screen under the menu. Words sit on the crowd's backs, hands and stage light stay clear above */
 .un-open{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 4.5rem);min-height:26rem;max-height:62rem;background:var(--uu-ink);color:var(--uu-off)}
 .un-pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
-.un-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,20,23,0) 34%,rgba(18,20,23,.62) 62%,rgba(18,20,23,.94) 88%),linear-gradient(250deg,rgba(18,20,23,.66),rgba(18,20,23,0) 34%)}
+.un-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,20,23,0) 26%,rgba(18,20,23,.62) 58%,rgba(18,20,23,.94) 88%),linear-gradient(250deg,rgba(18,20,23,.66),rgba(18,20,23,0) 34%)}
 .un-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
 .un-words{position:absolute;inset:auto 0 clamp(2rem,6.4svh,4.5rem)}
-.un-open h1{font-size:min(7.7vw,15svh);white-space:nowrap}
+.un-open h1{font-size:min(6.1vw,12svh);white-space:nowrap}.un-open h1 span{display:block}
 .un-open .lead{margin-top:var(--s5);max-width:41rem;text-wrap:balance}
 
 /* The first night */
@@ -25,24 +25,22 @@
 .un-first h2{margin-top:var(--s7);font-size:clamp(1.375rem,1.1rem + .85vw,1.875rem)}
 .un-first h2+p{margin-top:var(--s4);max-width:36rem}
 .un-first .link{display:inline-block;margin-top:var(--s4);padding-block:var(--s2)}
-.un-first figure img{width:100%;aspect-ratio:717/872;object-fit:cover;border-radius:var(--r)}
-.un figcaption{color:var(--uu-grey)}
+.un-first figure img{display:block;width:100%;aspect-ratio:717/872;object-fit:cover;border-radius:var(--r)}
 
-/* The campuses. This one holds under the menu while the gold fills in */
-.un-in{display:grid;align-content:center;padding-block:var(--s8)}
-.un-in .sub{margin-top:var(--s3);font-size:var(--t-lead);line-height:var(--lh-lead);color:#B9BBB8}
+/* The campuses */
+.un-nights{padding-block:clamp(3.5rem,10svh,7rem)}
+.un-nights .sub{margin-top:var(--s3);font-size:var(--t-lead);line-height:var(--lh-lead);color:#B9BBB8}
 .un-list{margin-top:var(--s5)}
-.un-list li{--p:1;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:var(--s2) var(--s6);align-items:center;height:clamp(3.5rem,9.5svh,6rem);padding-bottom:5px}
+.un-list li{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:var(--s2) var(--s6);align-items:center;height:clamp(3.5rem,9.5svh,6rem);padding-bottom:5px}
 .un-list li::before,.un-list li::after{content:"";position:absolute;left:0;bottom:0;width:100%}
 .un-list li::before{height:1px;background:#3A3D41}
-.un-list li::after{height:5px;background:var(--uu-gold);transform:scaleX(calc(var(--w)*var(--p)));transform-origin:0 50%}
+.un-list li::after{height:5px;background:var(--uu-gold);transform:scaleX(var(--w));transform-origin:0 50%}
 .un-list b{font-weight:700;font-size:clamp(1.25rem,.95rem + 1vw,1.875rem);line-height:1.1;letter-spacing:-.015em}
 .un-list span{color:#B9BBB8}
 .un-list i{text-align:right;font-style:normal;font-weight:700;font-size:clamp(1.25rem,.95rem + 1vw,1.875rem);line-height:1.1}
-@media (min-width:48rem) and (min-height:35rem) and (prefers-reduced-motion:no-preference){
-  .js .un-nights{height:calc(160svh - 4.5rem)}
-  .js .un-in{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
-}
+/* The gold draws once as the list comes in. The script adds .wait, so without it the bars are simply full */
+.un-list li::after{transition:transform 900ms var(--ease) calc(var(--i,0)*90ms)}
+.un-list.wait li::after{transform:scaleX(0);transition:none}
 
 /* The talk */
 .un-talk{padding-block:clamp(3.5rem,11svh,6.5rem)}
@@ -59,7 +57,7 @@
   .un-pic{object-position:58% 0}
   .un-open::after{background:linear-gradient(rgba(18,20,23,.5) 0,rgba(18,20,23,0) 22%,rgba(18,20,23,0) 40%,rgba(18,20,23,.72) 62%,rgba(18,20,23,.96) 86%)}
   .un-logo{left:var(--edge);right:auto;top:1.75rem}
-  .un-open h1{font-size:min(11.6vw,5rem);white-space:normal}.un-open h1 span{display:block}
+  .un-open h1{font-size:min(8.9vw,5rem);white-space:normal}
   .un-open .lead{margin-top:var(--s4)}
   .un-first .in,.un-talk .in{grid-template-columns:minmax(0,1fr)}
   .un-first figure{max-width:22.375rem}

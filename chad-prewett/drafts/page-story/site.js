@@ -21,7 +21,7 @@ function bar(end){
   const T=e=>e.getBoundingClientRect().top;
   if(busy()||y<(hero?8:240))return up(false);
   if(holds.some(e=>{const t=T(e);return Math.abs(t-H)<3||(run<0&&t<H&&t>H-260)}))return up(false);
-  if(end){if(secs.some(s=>Math.abs(T(s)-H)<48))up(false);return}
+  if(end){if(secs.some(s=>{const t=T(s)-H;return t<72&&t>-Math.max(72,innerHeight*.16)}))up(false);return}
   if(run<-12)up(true);
   else if(run>12&&secs.some(s=>{const t=T(s);return t>=0&&t<innerHeight*.5}))up(false)}
 let f=0;addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(()=>{f=0;bar()});clearTimeout(idle);idle=setTimeout(()=>bar(true),170)},{passive:true});
