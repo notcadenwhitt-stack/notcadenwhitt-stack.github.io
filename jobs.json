@@ -44,10 +44,36 @@
   "device": "normal",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
   "modes": [
+   "walk",
+   "taps"
+  ],
+  "pages": [
+   "story",
+   "book"
+  ]
+ },
+ {
+  "name": "b5booksmall",
+  "device": "small",
+  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "modes": [
+   "taps",
    "walk"
   ],
   "pages": [
-   "privacy",
+   "book",
+   "story"
+  ]
+ },
+ {
+  "name": "b5booklarge",
+  "device": "large",
+  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "modes": [
+   "taps",
+   "walk"
+  ],
+  "pages": [
    "book",
    "story"
   ]

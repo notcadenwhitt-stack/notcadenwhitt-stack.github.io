@@ -110,15 +110,20 @@ def t_home(d, n):
         if js("return document.querySelector('.top nav').classList.contains('open')"): tap('.menu', scroll=False); time.sleep(1); note(d, f'shut-{k}', n, c)
     swipe(.5); time.sleep(.7); tap('.menu', scroll=False); time.sleep(1); note(d, 'menu-right-after-a-swipe', n, c); js("if(document.querySelector('.top nav').classList.contains('open'))document.querySelector('.menu').click()"); time.sleep(1); podcast(d, n)
 def t_book(d, n):
-    menu(d, n); d['month-tap'] = tap('[data-next]'); note(d, 'next-month', n, "()=>[document.querySelector('[data-month]').textContent,document.querySelector('[data-day]').textContent]")
-    d['day-tap'] = tap('.bk-days button', 7); time.sleep(1); note(d, 'day', n, "()=>document.querySelector('[data-day]').textContent"); d['time-tap'] = tap('.bk-slots button', 1); time.sleep(1.4)
-    note(d, 'form', n, "()=>({step:document.querySelector('[data-booking]').dataset.step,focus:document.activeElement.id})")
+    """Day, time and details, the way a thumb does it. The form is never sent: the Send button is only looked at."""
+    s = "()=>({at:document.querySelector('.bkp').dataset.at,title:document.querySelector('[data-title]').textContent,month:document.querySelector('[data-month]').textContent,day:document.querySelector('[data-day]').textContent,when:document.querySelector('[data-when]').textContent,talk:[...document.querySelectorAll('[data-talk]')].map(x=>x.hidden),days:[...document.querySelectorAll('.bk-days button')].slice(0,1).map(b=>{const r=b.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}),slot:[...document.querySelectorAll('.bk-slots button')].slice(0,1).map(b=>{const r=b.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height)]}),wide:document.documentElement.scrollWidth})"
     see = "()=>{const r=document.activeElement.getBoundingClientRect(),v=visualViewport;return{focus:document.activeElement.id,top:Math.round(r.top-v.offsetTop),bottom:Math.round(r.bottom-v.offsetTop),room:Math.round(v.height),value:document.activeElement.value}}"
+    note(d, 'day', n, s); d['month-tap'] = tap('[data-next]'); time.sleep(.6); note(d, 'next-month', n, s)
+    d['day-tap'] = tap('.bk-days button', 7); time.sleep(1.2); note(d, 'time', n, s); d['24h'] = tap('[data-clock="24"]'); time.sleep(.5); note(d, 'time-24h', n, s); tap('[data-clock="12"]'); time.sleep(.5)
+    d['back-tap'] = tap('[data-back]', scroll=False); time.sleep(1); note(d, 'back-to-day', n, s)
+    d['talk-tap'] = tap('.bk-kind label', 1); time.sleep(.8); note(d, 'talk-day', n, s); tap('.bk-days button', 5); time.sleep(1.2); d['time-tap'] = tap('.bk-slots button', 1); time.sleep(1.4); note(d, 'form', n, s)
     for f in ('first', 'email', 'note'):
         d[f + '-tap'] = tap('#bk-' + f, 0, .4); time.sleep(1.4); note(d, 'keyboard-' + f, n, see)
         try: M.wda('POST', M.S[0] + '/wda/keys', {'value': list('Test')}); time.sleep(.5); note(d, 'typed-' + f, n, see)
         except RuntimeError as e: d['keys-error'] = str(e)
-    js('document.activeElement.blur()'); time.sleep(.8); js('document.querySelector(".bk-send").scrollIntoView({block:"center"})'); time.sleep(.5); note(d, 'form-end', n)
+    js('document.activeElement.blur()'); time.sleep(.8)
+    for k, q in (('form-middle', '#bk-talk'), ('form-end', '.bk-send')): js('document.querySelector(arguments[0]).scrollIntoView({block:"center"})', q); time.sleep(.5); note(d, k, n, s)
+    js('history.back()'); time.sleep(1); note(d, 'swipe-back', n, s); menu(d, n)
 def t_story(d, n):
     for i in (0, 4):
         c = "()=>{const s=document.querySelectorAll('.say')[%d];return{live:s.className,t:s.clip&&s.clip.au&&s.clip.au.currentTime,clock:s.querySelector('.say-clock').textContent}}" % i
