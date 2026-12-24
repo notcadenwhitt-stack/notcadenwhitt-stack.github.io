@@ -7,7 +7,6 @@
   .bkp-pic{display:none}
   .bkp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6)}
   .bkp-h{font-size:clamp(2.5rem,1.2rem + 4.8svh,3.75rem);white-space:nowrap}
-  .bkp-lead{font-size:1.0625rem;line-height:1.4;color:var(--mist);text-wrap:balance}
   .bk{grid-template-columns:16.5rem minmax(0,1fr) 14.5rem;min-height:calc(2*var(--pad) + 6*var(--cell) + 20px + 4.75rem);margin-top:min(3svh,2rem);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(8,37,43,.13)}
   .bk:not([data-step=pick]){grid-template-columns:16.5rem minmax(0,1fr)}
   .bk-about{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-bottom:var(--pad)}
@@ -32,7 +31,7 @@
   .bkp-top{position:relative;height:var(--pic);background:#0c0b0d;overflow:hidden}
   .bkp-pic{width:100%;height:100%;object-fit:cover;object-position:0 18%}
   .bkp-h{position:absolute;top:0;left:55%;height:100%;display:grid;align-content:center;width:min-content;font-size:clamp(2.375rem,11vw,4rem);line-height:.98}
-  .bkp-lead,.bk-pic,.bk-title,.bk-who,.bk-face{display:none}
+  .bk-pic,.bk-title,.bk-who,.bk-face{display:none}
   .bk,.bk-write{width:100%;max-width:40rem;margin-inline:auto;padding-inline:var(--edge)}
   .bk{padding-top:var(--s3);background:none}
   .bk-about{display:grid}

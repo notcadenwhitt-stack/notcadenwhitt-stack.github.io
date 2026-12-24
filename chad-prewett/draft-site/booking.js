@@ -47,7 +47,7 @@ function show(s){
   page.dataset.at=s;root.dataset.step=pick?'pick':done?'done':'form';
   $$('[data-pick]').forEach(p=>p.hidden=!pick);form.hidden=pick||done;$('[data-done]').hidden=!done;$('[data-kind]').hidden=write.hidden=s!=='day';
   const back=$('[data-back]');back.hidden=s==='day'||done;back.lastElementChild.textContent=s==='time'?'Change day':msg?'Pick a time':'Change time';
-  $('[data-title]').textContent=msg?'Send a message':event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=msg;
+  $('[data-title]').textContent=msg?'Send a message':event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=$('[data-note]').hidden=$('[data-until]').hidden=msg;$('[data-msg]').hidden=!msg;note.required=msg;
   const when=$('[data-when]');when.hidden=pick||msg;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
   $$('[data-talk]').forEach(f=>f.hidden=msg||kind()!=='talk');
   if(pick)drawMonth();
@@ -65,9 +65,9 @@ if(history.state?.bk)history.replaceState(null,'');
 small.addEventListener('change',()=>{if(step==='day'||step==='time')show(small.matches&&step==='time'?'time':'day')});
 
 function say(t,s=''){status.textContent=t;status.dataset.state=s}
-const need={'first-name':'We need a first name.','last-name':'We need a last name.',email:'We need an email so we can write back.',organization:'We need the name of your group.',audience:'Pick who it’s for.'};
-const fields=[...form.querySelectorAll('[required]')];
-const wrong=f=>{if(f.closest('[hidden]'))return'';const x=f.value.trim();if(!x)return need[f.name];if(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x))return x.includes('@')?'That email is missing the part after the @.':'That email is missing an @.';return''};
+const need={'first-name':'We need a first name.','last-name':'We need a last name.',email:'We need an email so we can write back.',organization:'We need the name of your group.',audience:'Pick who it’s for.',message:'Write your message.'};
+const note=form.elements.message,fields=[...form.querySelectorAll('[required]'),note];
+const wrong=f=>{if(f.closest('[hidden]'))return'';const x=f.value.trim();if(!x)return f===note&&step!=='message'?'':need[f.name];if(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x))return x.includes('@')?'Missing the part after the @.':'Missing an @.';return''};
 const mark=(f,t)=>{document.getElementById(f.id+'-e').textContent=t;t?f.setAttribute('aria-invalid','true'):f.removeAttribute('aria-invalid')};
 fields.forEach(f=>{['input','change'].forEach(e=>f.addEventListener(e,()=>f.hasAttribute('aria-invalid')&&mark(f,wrong(f))));f.addEventListener('blur',()=>f.value&&mark(f,wrong(f)))});
 const val=k=>String(new FormData(form).get(k)??'').trim();

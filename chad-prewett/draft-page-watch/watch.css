@@ -16,15 +16,15 @@
 @media (hover:hover){.cv-go:hover span{background:var(--barn-deep)}}
 .cv-go:active span{transform:translateY(1px)}
 .cv-side{display:flex;flex-direction:column;min-width:0}
-.cv-show{font-weight:var(--w-strong)}.cv-show span{margin-left:var(--s3);white-space:nowrap;color:var(--mist);font-weight:400}
+.cv-show{font-weight:var(--w-strong)}.cv-show span{margin-left:var(--s2);white-space:nowrap;color:var(--mist);font-weight:400}
 .cv-side h2{margin-top:var(--s2);font-size:clamp(1.625rem,.7rem + 1.55vw,2.625rem);line-height:1.08}
 .cv-side h2.long{font-size:clamp(1.375rem,.7rem + 1.1vw,2rem)}
 .cv-line{display:grid;margin-top:var(--s3)}.cv-line>*{grid-area:1/1}
 .cv-line p{color:var(--mist);line-height:1.45;text-wrap:balance;transition:opacity 240ms}
-.cv-clock{align-self:center;display:flex;align-items:baseline;gap:var(--s3);font-family:var(--mono);font-variant-numeric:tabular-nums;opacity:0;transition:opacity 240ms}
+.cv-clock{align-self:center;display:flex;align-items:baseline;gap:var(--s3);font-family:var(--mono);font-variant-numeric:tabular-nums;transition:opacity 240ms}
 .cv-clock b{font-weight:400;font-size:clamp(2.75rem,4.2vw,4rem);line-height:1;letter-spacing:-.06em}
 .cv-clock span{color:var(--mist);font-size:1rem}
-.cv-live .cv-line p{opacity:0}.cv-live .cv-clock{opacity:1}
+.cv-live .cv-line p,.cv-lost .cv-clock{opacity:0}
 .cv-m{margin-top:auto;padding-top:var(--s3)}
 .cv-m li{border-top:1px solid var(--line-pond)}
 .cv-m li>*{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:var(--s2);align-items:center;width:100%;min-height:clamp(2.375rem,5.4svh,3.25rem);padding:var(--s1) 0;border:0;background:none;color:#fff;text-align:left;font-size:1rem;line-height:1.25}
@@ -53,6 +53,8 @@
 @media (hover:hover){.on-paper .tr:hover{background:var(--paper)}.on-paper .tr:hover .tr-n{color:var(--ink)}.on-paper .tr:hover .tr-p svg{fill:#fff}
   .on-paper .on .tr:hover{background:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}}
 
+/* The moments fill the space down to the bottom of the video */
+@media (min-width:60rem){.cv-m{flex:1;display:grid;grid-auto-rows:minmax(min-content,1fr);max-height:21rem}.cv-m li>*{height:100%}}
 @media (max-width:59.99rem){
   .cine{--pad:0rem;--row:auto;padding-bottom:var(--s7)}
   .cv{grid-template-columns:minmax(0,1fr);gap:var(--s4)}

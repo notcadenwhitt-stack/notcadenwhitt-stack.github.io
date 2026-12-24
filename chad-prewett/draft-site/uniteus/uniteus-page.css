@@ -23,11 +23,14 @@
 .un{border-block:6px solid var(--uu-gold)}
 
 /* The first night */
-.un-first{padding-block:clamp(2.75rem,8svh,7rem)}
+.un-first{padding-block:clamp(2.25rem,6.4svh,7rem)}
 .un-first .in{display:grid;grid-template-columns:minmax(0,1fr) min(22.375rem,51svh);gap:var(--s7) clamp(3rem,7vw,7rem);align-items:start}
-.un-first .tell{margin-top:var(--s4);font-size:clamp(1.25rem,1rem + .75vw,1.625rem);font-weight:450;line-height:1.42;letter-spacing:-.015em;text-wrap:pretty}
+.un-when{margin-top:var(--s2);font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);line-height:1.4}
+.un-fact{margin-top:clamp(.875rem,2.8svh,2rem);padding-top:clamp(.875rem,2.8svh,2rem);border-top:1px solid rgba(18,20,23,.2);font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);line-height:1.4}
+.un-fact b{display:block;margin-bottom:.35rem;font-weight:750;font-size:clamp(3rem,min(5.4vw,9.4svh),6rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.un-left{margin-top:clamp(1.25rem,3.6svh,2.5rem);max-width:32em;font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);font-weight:550;line-height:1.4;text-wrap:balance}
 .un-first h2{font-size:clamp(1.375rem,1.1rem + .85vw,1.875rem)}
-.un-first .link{display:inline-block;margin-top:var(--s4);padding-block:var(--s2)}
+.un-first .link{display:inline-block;margin-top:var(--s2);padding-block:var(--s2)}
 .un-first figure img{display:block;width:100%;aspect-ratio:717/872;object-fit:cover;border-radius:var(--r)}
 
 /* Chad's words over the students he said them about. Fills the window under the menu, no hold */
@@ -37,7 +40,6 @@
 .un-say blockquote{padding-top:clamp(2rem,7svh,4.5rem)}
 .un-say p{max-width:27em;font-weight:600;font-size:clamp(1.5rem,min(2.75vw,5.4svh),3rem);line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
 .un-say footer{margin-top:var(--s4);font-size:1rem;color:var(--uu-off)}
-.un-say footer b{font-weight:700;color:var(--uu-gold)}
 
 .un-say .link{display:inline-block;margin-top:var(--s3);padding-block:var(--s2);color:#fff;text-decoration-color:var(--barn)}
 @media (hover:hover){.un-say .link:hover{color:var(--uu-gold)}}
@@ -46,6 +48,7 @@
 @media (max-width:59.99rem){
   .un-open{height:calc(100svh - 4rem - 6px)}
   .un-first .in{grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:var(--s6)}
+  .un-fact b{font-size:min(6.6vw,4rem)}
 }
 @media (max-width:47.99rem){
   .un-pic{object-position:58% 0}
@@ -72,10 +75,9 @@
   /* the first night: two numbers, then the two of them */
   .un-first{padding-block:2.25rem 2.5rem}
   .un-first .in{display:block}
-  .un-first h2{font-size:1.375rem}
-  .un-first .un-tall p{margin-top:var(--s3);font-size:1.0625rem;line-height:1.45;letter-spacing:-.012em;text-wrap:pretty}
-  .un-first .un-tall .un-fact{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid rgba(18,20,23,.2)}
-  .un-fact b{display:block;margin-bottom:.4rem;font-weight:750;font-size:min(13vw,3.75rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+  .un-first h2{font-size:min(6.6vw,1.875rem)}
+  .un-fact{margin-top:var(--s5);padding-top:var(--s5)}
+  .un-fact b{font-size:min(13vw,3.75rem)}
   .un-first .link{display:none}.un-first figure .link{display:inline-block;margin-top:var(--s3)}
   .un-first figure{max-width:none;margin-top:2.25rem}
   .un-first figure img{aspect-ratio:1/1.04;object-position:50% 0}
@@ -86,7 +88,7 @@
   .un-say img{position:absolute;inset:auto 0 0;height:min(121.9vw,86%);margin:0;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
   .un-say blockquote{position:relative;padding-top:2.25rem}
   .un-say p{font-size:min(7.4vw,2.125rem);line-height:1.18;letter-spacing:-.025em;text-wrap:balance}
-  .un-say footer{margin-top:var(--s3);max-width:19rem;line-height:1.45}.un-say footer b{color:inherit;font-weight:inherit}
+  .un-say footer{margin-top:var(--s3);max-width:19rem;line-height:1.45}
   .un-say .link{margin-top:var(--s2);padding-block:.75rem}
 }
 

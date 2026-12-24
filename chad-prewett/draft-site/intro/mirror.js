@@ -66,7 +66,7 @@ window.MirrorIntro=o=>{
   const s0=stage.getBoundingClientRect(),r=$('.h2-chad img').getBoundingClientRect(),[h,y]=sheet(W,H),X=(r.left-s0.left)*d,Y=(r.top-s0.top)*d,RW=r.width*d,RH=r.height*d;y.drawImage(chad,X,Y,RW,RH);y.globalCompositeOperation='destination-in';g=y.createLinearGradient(0,Y,0,Y+RH);g.addColorStop(0,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'transparent');y.fillStyle=g;y.fillRect(0,0,W,H);
   // the ink, laid at exactly this screen's sharpness
   const I=(o.ink||INK)[name],vH=Math.min(H,vh*d),m=Math.min(W/I.f[0],vH/I.f[1]),bx=W/2+(I.b[0]-I.c[0])*m,by=vH/2+(I.b[1]-I.c[1])*m,bw=I.b[2]*m,bh=I.b[3]*m;
-  const[n,z]=sheet(W,H,{alpha:false});z.drawImage(dn,bx,by,bw,bh);const[tt,q]=sheet(W,H,{alpha:false});q.fillStyle='rgb(0,255,248)';q.fillRect(0,0,W,H);q.imageSmoothingEnabled=false;q.drawImage(tm,Math.round(bx),Math.round(by),Math.round(bw),Math.round(bh));
+  const[n,z]=sheet(W,H,{alpha:false});z.fillStyle='#000';z.fillRect(0,0,W,H);z.drawImage(dn,bx,by,bw,bh);const[tt,q]=sheet(W,H,{alpha:false});q.fillStyle='rgb(0,255,248)';q.fillRect(0,0,W,H);q.imageSmoothingEnabled=false;q.drawImage(tm,Math.round(bx),Math.round(by),Math.round(bw),Math.round(bh));
   // the mirror: a black metal frame on a concrete wall, arched on a phone, with the real glass inside. It runs off the bottom of the screen
   const[a,w]=sheet(W,H,{alpha:false}),tall=name==='tall',u=Math.min(vw,vh)*d,mg=Math.max(9*d,.026*u),fw=Math.max(4.5*d,.0115*u),gw=ph.width-320,mir=sheet(640,640),half=mir[1];
   for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){half.setTransform(i?-1:1,0,0,j?-1:1,i*640,j*640);half.drawImage(ph,gw,0,320,320,0,0,320,320)}

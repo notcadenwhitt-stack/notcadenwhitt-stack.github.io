@@ -41,7 +41,7 @@ function move(change,from){const old=where(),h=box.offsetHeight,bg=from!=null&&n
 function open(i){if(i===n){live||play();return}
   stop();move(()=>{n=i;e=E[i];pos=shown=e.start;
   const im=q('.dk-art img'),nu=rows[i].querySelector('img').cloneNode();nu.loading='eager';nu.decoding='sync';im.replaceWith(nu); // the row's own picture, already loaded, so the wrong cover never shows
-  q('.dk-show').firstChild.data=e.show+' ';q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
+  q('.dk-show').firstChild.data=e.show+' ';q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.start>60?'Chad comes on at '+fmt(e.start):'';q('.dk-clock span').textContent='of '+fmt(e.len);
   const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
   rows.forEach((r,k)=>r.parentNode.classList.toggle('open',k===i));list.classList.add('on');wrap.hidden=false;q('.dk-spot').hidden=!!e.audio;marks();size()},i);
   q('.dk-play').focus({preventScroll:true});play()}

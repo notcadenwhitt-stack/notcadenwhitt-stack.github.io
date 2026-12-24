@@ -28,6 +28,7 @@
 .bk-slots button{min-height:2.75rem;padding:0 var(--s1);border:1px solid var(--line-field);border-radius:var(--r);background:#fff;font-size:1rem;font-weight:var(--w-strong);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
 .bk-slots button:is(:active,[aria-pressed=true]){border-color:var(--pond);background:var(--pond);color:#fff}
 @media (hover:hover){.bk-days button:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 2px var(--ink)}.bk-slots button:not([aria-pressed=true]):hover{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.bk-turn:not(:disabled):hover{background:var(--glass)}.bk-back:hover{text-decoration:underline;text-underline-offset:.28em}}
+.bk-until{font-size:var(--t-small)}.bk-send .bk-until{flex:0 1 auto;font-weight:400}
 .bk-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s4);margin-bottom:var(--s4)}.bk-head p{font-size:var(--t-small)}
 .bk-form:focus,.bk-done h2{outline:0}
 .bk-fields{display:grid;gap:var(--s4)}.bk-fields .field{padding:0;max-width:none}

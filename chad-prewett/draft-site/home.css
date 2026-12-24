@@ -95,8 +95,7 @@
 .lu-say{display:flex;gap:0 .26em;font-family:"Anton",Impact,sans-serif;font-size:min(calc((100vw - 2*var(--edge))/13.2),14svh);line-height:1.14;text-transform:uppercase;white-space:nowrap}
 .lu-say span{display:block;overflow:hidden}
 .lu-say b{display:block;font-weight:400;padding-right:.04em;background:linear-gradient(160deg,#fff 0,#d2d2d9 34%,#8d8d97 74.5%,#efeff4 86%,#e9e9ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lu-foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--s6);margin-top:min(1.9svh,1.25rem);font-family:"Inter",Arial,sans-serif}
-.lu-what{font-size:clamp(1.1875rem,1.76vw,1.625rem);line-height:1.35;font-weight:500;text-wrap:balance}
+.lu-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s6);margin-top:min(1.9svh,1.25rem);font-family:"Inter",Arial,sans-serif}
 .lu-when{padding-left:var(--s5);border-left:2px solid var(--lu-orange);font-size:1rem;line-height:1.45}
 .lu-when b{display:block;font:600 1.0625rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .lu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 var(--s5);border-radius:var(--r);background:linear-gradient(180deg,#fff,#c9c9d1);color:#121214;font:600 1rem/1 "Oswald",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform var(--quick) var(--ease),filter var(--quick) var(--ease)}
@@ -126,7 +125,6 @@
   .lu-logo{align-self:end;height:min(25svh,50vw);margin-bottom:.5rem}
   .lu-say{display:block;font-size:min(calc((100vw - 2*var(--edge))/4.9),9svh);line-height:1.12}
   .lu-foot{grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-top:var(--s2)}
-  .lu-what{font-size:min(1.125rem,4.6vw);line-height:1.4;text-wrap:pretty}
   .lu-btn{min-height:3.5rem;margin-top:var(--s1)}
 }
 @media (min-width:40rem) and (max-width:59.99rem){.lu-photo img{object-position:50% 22%}.lu-btn{justify-self:start;padding-inline:var(--s6)}}
@@ -242,3 +240,6 @@
   .feed .fb-all{justify-self:start;min-height:2.75rem;padding:0;background:none;color:var(--barn);font-weight:var(--w-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
 }
 @media (max-width:47.99rem){.wh-foot p{text-wrap:balance}}
+/* after the copy cuts: the Bruce Pearl words sit together, and the quote takes the room */
+@media (min-width:60rem){.br-t{align-content:center;gap:5svh;padding-top:3svh}.br-t blockquote p{font-size:min(.9rem + 1.6vw,5svh,2.875rem)}}
+.uu-when{display:inline-block}

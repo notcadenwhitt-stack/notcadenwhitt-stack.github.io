@@ -6,7 +6,9 @@ let n=0,eng=null,run=0,tm=0,moves=[];
 let api;const yt=()=>api||(api=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok(YT);const was=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{was&&was();ok(YT)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;s.remove();no()};document.head.append(s)}));
 const clock=()=>{if(!eng||!eng.now)return;const t=eng.now(),d=eng.len();q('.cv-clock b').textContent=fmt(t);q('.cv-clock span').textContent=d?'of '+fmt(d):'';let k=-1;V[n].m.forEach(([s],i)=>{if(t>=s-1)k=i});[...mom.children].forEach((l,i)=>{const b=l.firstElementChild;b.classList.toggle('now',i===k);i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})};
 const one=()=>document.dispatchEvent(new CustomEvent('oneplays',{detail:S}));
-function stop(){run++;clearInterval(tm);if(eng)eng.kill();eng=null;frame.replaceChildren();frame.hidden=true;go.hidden=false;S.classList.remove('cv-live','cv-busy','cv-ready','cv-lost');say.textContent='';mom.querySelectorAll('.now').forEach(b=>{b.classList.remove('now');b.removeAttribute('aria-current')})}
+// Not playing: the clock shows how long the video is
+const rest=()=>{q('.cv-clock b').textContent=V[n].len?fmt(V[n].len):'';q('.cv-clock span').textContent=''};
+function stop(){run++;clearInterval(tm);if(eng)eng.kill();eng=null;frame.replaceChildren();frame.hidden=true;go.hidden=false;S.classList.remove('cv-live','cv-busy','cv-ready','cv-lost');say.textContent='';rest();mom.querySelectorAll('.now').forEach(b=>{b.classList.remove('now');b.removeAttribute('aria-current')})}
 function lost(){stop();S.classList.add('cv-lost');const a=document.createElement('a');a.className='link';a.href=V[n].url;a.textContent='Watch it on '+V[n].site;say.append('It won’t play here. ',a)}
 function play(t){const v=V[n];one();
   if(eng&&eng.seek){eng.seek(t);return}
@@ -29,7 +31,7 @@ function pick(i){if(i===n)return;stop();const old=where();moves.forEach(a=>a.can
   const v=V[i];n=i;const nu=cards[i].querySelector('img').cloneNode();nu.decoding='sync';q('.cv-pic').replaceChildren(nu);
   q('.cv-show').firstChild.data=v.show;q('.cv-show span').textContent=v.when;{const h=q('.cv-side h2');h.textContent=v.title;h.className=v.title.length>40?'long':''}q('.cv-line p').textContent=v.line;
   mom.replaceChildren(...v.m.map(([t,l])=>{const x=document.createElement('li'),b=document.createElement(v.k==='pando'?'p':'button'),c=document.createElement('b'),s=document.createElement('span');if(v.k!=='pando'){b.type='button';b.dataset.t=t}c.textContent=fmt(t);s.textContent=l;b.append(c,s);x.append(b);return x}));
-  go.href=v.url;go.setAttribute('aria-label','Play '+v.title);li.forEach((l,k)=>l.classList.toggle('cur',k===i));
+  rest();go.href=v.url;go.setAttribute('aria-label','Play '+v.title);li.forEach((l,k)=>l.classList.toggle('cur',k===i));
   if(!RM){const now=where(),P=parts();for(const k in P){const a=old[k],b=now[k];if(!a)continue;const up=k.slice(1)==i;P[k].style.zIndex=up?3:1;const m=P[k].animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.25,.8,.25,1)'});m.onfinish=()=>P[k].style.zIndex='';moves.push(m)}
     ['.cv-show','.cv-line','.cv-m'].forEach(s=>moves.push(q(s).animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],520)))}
   const top=q('.cv-screen').getBoundingClientRect(),bar=document.querySelector('.top').offsetHeight;if(top.top<bar||top.bottom>innerHeight)scrollBy({top:top.top-bar-(innerWidth<960?0:16),behavior:RM?'instant':'smooth'});
