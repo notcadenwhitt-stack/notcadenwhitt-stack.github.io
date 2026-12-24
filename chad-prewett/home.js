@@ -1,5 +1,5 @@
 /* Home, below the hero. Effects by name:
-   bar: slides in once the hero has gone.  roll: the talk list turns to the one Chad points at.  lift: the Level Up photo opens to full screen.  play: a podcast player loads only when pressed. */
+   bar: slides in once the hero has gone.  roll: the talk list turns to the one Chad points at.  lift: the Level Up photo opens to full screen. */
 (()=>{
 const D=document,R=D.documentElement,q=s=>D.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:60rem)');
 const top=q('.top'),hero=q('.hero2'),nav=q('.top nav'),wheel=q('.wheel'),stage=q('.wh-stage'),box=q('.wh-list'),li=[...D.querySelectorAll('.wh-list li')],N=li.length,lift=q('.lift'),pic=q('.lift-in');
@@ -22,5 +22,4 @@ function scroll(){
   if(!still){const s=lit.getBoundingClientRect(),g=(innerHeight*.86-s.top)/(innerHeight*.5)*words.length;words.forEach((w,i)=>w.style.setProperty('--w',Math.min(1,Math.max(0,g-i)).toFixed(2)));const r=lift.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const o=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));lift.style.setProperty('--o',(o*o*(3-2*o)).toFixed(4))}}}
 let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;scroll()})},{passive:true});
 addEventListener('resize',layout);layout();scroll();D.fonts&&D.fonts.ready.then(layout);
-D.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const f=D.createElement('iframe');f.src=b.dataset.embed;f.height=b.dataset.h;f.allow='autoplay; clipboard-write; encrypted-media; fullscreen';f.title=b.closest('.ep').querySelector('h3').textContent+' player';b.closest('.ep').classList.add('playing');b.replaceWith(f);f.focus()}));
 })();

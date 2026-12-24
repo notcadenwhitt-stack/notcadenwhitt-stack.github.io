@@ -1,0 +1,52 @@
+/* The podcast player. The time tape is drawn from the real place in the episode. It is a ruler, not a waveform: nothing here pretends to be the sound. */
+document.querySelectorAll('.listen').forEach(S=>{
+const q=s=>S.querySelector(s),E=JSON.parse(q('.dk-data').textContent),deck=q('.deck'),tape=q('.dk-tape'),cv=tape.firstElementChild,cx=cv.getContext('2d'),say=q('.dk-say'),map=q('.dk-map'),rate=q('.dk-rate'),rows=[...S.querySelectorAll('.queue a')],base=q('.dk-art img').src.replace(/[^/]+$/,''),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fmt=t=>{t=Math.max(0,t);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60|0).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+let n=0,e=E[0],pos=e.start,want=false,live=false,speed=1,eng=null,raf=0,shown=pos;
+const css=k=>getComputedStyle(S).getPropertyValue(k).trim(),INK={hi:'#fff',mid:css('--mist'),low:'#48666B',red:css('--barn'),lamp:css('--lamp')};
+// Two ways to play: the show's own audio file, or Spotify's player with Spotify's own controls
+function fileEngine(){const a=new Audio();a.preload='metadata';a.src=e.audio;a.playbackRate=speed;const me=e;let first=true;
+  a.onplaying=()=>state(true);a.onpause=()=>{if(me===e)state(false)};a.onwaiting=()=>note('Loading');a.onended=()=>state(false);a.onerror=()=>fail();
+  return{play(){if(first){a.currentTime=pos;first=false}const p=a.play();p&&p.catch(x=>{if(x.name!=='AbortError')fail()})},pause(){a.pause()},seek(t){first=false;a.currentTime=t},rate(r){a.playbackRate=r},now:()=>first?pos:a.currentTime,kill(){a.onpause=a.onerror=null;a.pause();a.removeAttribute('src');a.load()}}}
+let api;const spotApi=()=>api||(api=new Promise((ok,no)=>{window.onSpotifyIframeApiReady=ok;const s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.onerror=no;document.head.append(s)}));
+function spotEngine(){const box=q('.dk-spot');box.hidden=false;const slot=document.createElement('div');box.replaceChildren(slot);let c,dead=false,at=pos,stamp=0,run=false,begun=false,todo=null;
+  spotApi().then(A=>{if(!dead)A.createController(slot,{uri:'spotify:episode:'+e.spotify,width:'100%',height:80},k=>{c=k;c.addListener('ready',()=>{if(todo){const f=todo;todo=null;f()}});
+    c.addListener('playback_update',v=>{if(dead)return;const d=v.data;if(!d.duration)return;if(begun||!d.isPaused){at=d.position/1e3;stamp=performance.now()}run=!d.isPaused&&!d.isBuffering;if(run)begun=true;d.isBuffering?note('Loading'):state(run)})})}).catch(()=>!dead&&fail());
+  const go=f=>c?f():(todo=f,note('Loading'));
+  return{play(){go(()=>{begun?c.resume():(c.play(),at>2&&setTimeout(()=>c.seek(Math.round(at)),900))})},pause(){c&&c.pause();state(false)},seek(t){at=t;stamp=performance.now();if(begun)c.seek(Math.round(t))},rate(){},now:()=>run?at+(performance.now()-stamp)/1e3:at,kill(){dead=true;try{c&&c.destroy()}catch(_){}box.replaceChildren();box.hidden=true}}}
+function note(t){say.textContent=t}
+function fail(){want=false;state(false);note('It won’t play here.');deck.classList.add('lost')}
+function state(p){live=p;deck.classList.toggle('live',p);q('.dk-play').setAttribute('aria-label',p?'Pause':'Play');rows.forEach((r,i)=>r.classList.toggle('live',p&&i===n));note('');if(p)tick();
+  if(p&&'mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Chad Prewett on '+e.show,artwork:[{src:base+e.art}]});const M=navigator.mediaSession;M.setActionHandler('play',play);M.setActionHandler('pause',pause);M.setActionHandler('seekbackward',()=>jump(pos-15));M.setActionHandler('seekforward',()=>jump(pos+30))}}
+function play(){want=true;deck.classList.remove('lost');if(!eng)eng=e.audio?fileEngine():spotEngine();note('Loading');eng.play()}
+function pause(){want=false;eng&&eng.pause()}
+function jump(t){pos=Math.min(e.len-1,Math.max(0,t));eng&&eng.seek(pos);glide()}
+function load(i,go){if(i===n&&eng){live?pause():play();return}eng&&eng.kill();eng=null;live=false;n=i;e=E[i];pos=e.start;deck.classList.remove('live','lost');
+  const im=q('.dk-art img'),nu=im.cloneNode();nu.src=base+e.art;im.replaceWith(nu);
+  q('.dk-show').firstChild.data=e.show;q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
+  const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
+  if(!RM){const t=q('.dk-t');t.classList.remove('swap');t.offsetWidth;t.classList.add('swap')}marks();rows.forEach((r,j)=>{r.classList.toggle('on',j===n);r.classList.remove('live');j===n?r.setAttribute('aria-current','true'):r.removeAttribute('aria-current')});shown=pos;paint();if(go)play()}
+// The whole episode in one bar, with a button at each chapter
+function marks(){map.querySelectorAll('button').forEach(b=>b.remove());e.ch.forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.style.left=t/e.len*100+'%';b.setAttribute('aria-label',l+', '+fmt(t));b.dataset.l=fmt(t)+'  '+l;if(t/e.len>.55)b.className='r';b.onclick=v=>{v.stopPropagation();jump(t);if(!live)play()};map.append(b)})}
+map.addEventListener('click',v=>{const r=map.getBoundingClientRect();jump((v.clientX-r.left)/r.width*e.len)});
+// The tape: one line a second, taller at 5, 15 and 60. The red line is now.
+let W=0,H=0;const PX=()=>W<700?7:10;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=tape.clientWidth;H=tape.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);paint()}
+function paint(){const px=PX(),mid=Math.round(W*(W<700?.28:.3)),t=shown,y=H-1;cx.clearRect(0,0,W,H);cx.textBaseline='top';
+  const from=Math.max(0,Math.ceil(t-mid/px)),to=Math.min(e.len|0,t+(W-mid)/px+1),talk=e.start;
+  for(let s=from;s<=to;s++){const x=Math.round(mid+(s-t)*px)+.5,h=s%60===0?H*.56:s%15===0?H*.36:s%5===0?H*.23:H*.12;cx.strokeStyle=s<=t?INK.hi:s<talk?INK.low:s%5===0?INK.mid:'#6F8D91';cx.lineWidth=s%60===0?1.5:1;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y-h);cx.stroke();
+    if(s%60===0||s%30===0&&W>=700){cx.fillStyle=s<=t?INK.hi:'#8FA9AC';cx.font='500 13px "Geist Mono",monospace';cx.fillText(fmt(s),x+7,s%60===0?y-H*.56:y-H*.36-16)}}
+  e.ch.forEach(([s,l],i)=>{const x=mid+(s-t)*px,nx=e.ch[i+1]?mid+(e.ch[i+1][0]-t)*px:1e9;if(x>W||nx<0)return;const lx=Math.max(16,x);cx.fillStyle=INK.lamp;if(x>=0)cx.fillRect(Math.round(x),0,2,H);cx.font='600 15px "Libre Franklin",sans-serif';const w=cx.measureText(l).width;if(nx-lx>w+24)cx.fillText(l,lx+(x>=0?10:0),10)});
+  cx.fillStyle=INK.red;cx.fillRect(mid-1,0,3,H);
+  const C=q('.dk-clock');C.firstElementChild.innerHTML=fmt(t).replaceAll(':','<u>:</u>');C.children[1].textContent='.'+(Math.max(0,t)*10%10|0);q('.dk-fill').style.transform='scaleX('+t/e.len+')';tape.setAttribute('aria-valuenow',t|0);tape.setAttribute('aria-valuetext',fmt(t))}
+function tick(){cancelAnimationFrame(raf);const f=()=>{if(eng)pos=Math.min(e.len,eng.now());shown+=Math.abs(pos-shown)<.6||RM?pos-shown:(pos-shown)*.16;paint();if(live||Math.abs(pos-shown)>.02)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function glide(){tick()}
+let drag=null;tape.addEventListener('pointerdown',v=>{drag={x:v.clientX,t:shown};tape.setPointerCapture(v.pointerId);tape.classList.add('drag')});
+tape.addEventListener('pointermove',v=>{if(!drag)return;cancelAnimationFrame(raf);shown=pos=Math.min(e.len-1,Math.max(0,drag.t-(v.clientX-drag.x)/PX()));paint()});
+const drop=v=>{if(!drag)return;const moved=Math.abs(v.clientX-drag.x)>4,r=tape.getBoundingClientRect(),mid=W*(W<700?.28:.3);const t=moved?pos:drag.t+(v.clientX-r.left-mid)/PX();drag=null;tape.classList.remove('drag');v.type==='pointerup'?jump(t):jump(pos)};tape.addEventListener('pointerup',drop);tape.addEventListener('pointercancel',drop);
+tape.addEventListener('keydown',v=>{const k={ArrowLeft:-5,ArrowRight:5,PageDown:-60,PageUp:60}[v.key];if(k){v.preventDefault();jump(pos+k)}else if(v.key==='Home'){v.preventDefault();jump(0)}});
+q('.dk-play').onclick=()=>live||want&&!deck.classList.contains('lost')?pause():play();
+S.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>jump(pos+ +b.dataset.skip));
+rate.onclick=()=>{speed=speed===1?1.25:speed===1.25?1.5:speed===1.5?2:1;rate.textContent=speed+'x';rate.setAttribute('aria-label','Speed, '+speed+' times');eng&&eng.rate(speed)};
+rows.forEach((r,i)=>{r.setAttribute('role','button');r.onclick=v=>{v.preventDefault();load(i,true)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
+new ResizeObserver(size).observe(tape);load(0,false);document.fonts&&document.fonts.ready.then(paint)});
