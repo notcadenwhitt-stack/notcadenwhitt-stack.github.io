@@ -1,7 +1,7 @@
 /* The events section. The names are real text; each goes from grey to white as its dot comes on. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=dcf7ed93';
+import * as M from './campus-core.js?v=d50e5fd0';
 const {N,DONE,lit,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='80e3e4',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
@@ -37,6 +37,10 @@ export function start(sec){
   cv.addEventListener('pointerdown',e=>{from=[e.clientX];slid=false});
   cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){over=true;hover(e)}else if(from&&(slid||Math.abs(e.clientX-from[0])>6)){slid=true;kept=false;hush=-1;hover(e)}});
   cv.addEventListener('pointerup',e=>{if(slid&&e.pointerType!=='mouse')up(true);from=null});
+  // once a finger has started sideways the page holds still, or Safari takes the slide for a scroll as soon as the thumb drifts. A finger that starts up or down scrolls as always
+  let first=null,side=false;
+  cv.addEventListener('touchstart',e=>{const f=e.touches[0];first=[f.clientX,f.clientY];side=false},{passive:true});
+  cv.addEventListener('touchmove',e=>{const f=e.touches[0],x=Math.abs(f.clientX-first[0]),y=Math.abs(f.clientY-first[1]);if(e.touches.length<2&&x>6&&x>y)side=true;if(side&&e.cancelable)e.preventDefault()},{passive:false});
   cv.addEventListener('pointercancel',()=>{if(slid)up(true);from=null;slid=false});
   cv.addEventListener('click',e=>{if(slid&&e.pointerType!=='mouse'){slid=false;return}const r=cv.getBoundingClientRect();click(M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,-1,t))});
   cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=false;hush=-1;b.hint=-1;go();if(!kept&&open)wait=setTimeout(down,140)});
