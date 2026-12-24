@@ -21,21 +21,32 @@ function state(p){live=p;deck.classList.toggle('live',p);q('.dk-play').setAttrib
 function play(){want=true;deck.classList.remove('lost');if(!eng)eng=e.audio?fileEngine():spotEngine();note('Loading');eng.play()}
 function pause(){want=false;eng&&eng.pause()}
 function jump(t){pos=Math.min(e.len-1,Math.max(0,t));eng&&eng.seek(pos);glide()}
-// Pick an episode: its row opens into the player, right where it was. Close puts the row back.
+// Pick an episode: it grows into the player and the others shrink into a line under it. Pick another and they trade places. Close puts the list back.
+// Every cover, title and length slides from where it was to where it is going, so you can follow each one.
+document.documentElement.style.overflowAnchor='none'; // the page must not shift itself while the parts move
+const list=q('.tracks'),box=list.parentNode,parts=()=>{const P={},put=(k,x)=>{if(x&&x.offsetWidth)P[k]=x};
+  rows.forEach((r,i)=>{if(i===n)return;put('a'+i,r.querySelector('.tr-a'));put('t'+i,r.querySelector('.tr-t'));put('n'+i,r.querySelector('.tr-n'));put('p'+i,r.querySelector('.tr-p'));put('s'+i,r.querySelector('.tr-s'))});
+  if(n>=0){put('a'+n,q('.dk-art'));put('t'+n,q('.dk-t h3'))}return P};
+const where=()=>{const M={},P=parts();for(const k in P){const r=P[k].getBoundingClientRect();M[k]={x:r.left,y:r.top+scrollY,w:r.width/(k[0]==='a'?1:P[k].offsetWidth||1)*(k[0]==='a'?1:parseFloat(getComputedStyle(P[k]).fontSize))}}return M};
+let moves=[];
+function move(change,from){const old=where(),h=box.offsetHeight,bg=from!=null&&n<0?rows[from].getBoundingClientRect():null,by=scrollY;moves.forEach(a=>a.cancel());moves=[];change();
+  if(!RM){const now=where(),P=parts(),T={duration:520,easing:'cubic-bezier(.25,.8,.25,1)'},go=(x,f,o)=>{const a=x.animate(f,{...T,...o});moves.push(a)};
+    for(const k in P){const a=old[k],b=now[k];if(a&&(k[0]==='a'||k[0]==='t'||k[0]==='n'))go(P[k],[{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w})`},{transform:'none'}]);else go(P[k],[{opacity:0},{opacity:0,offset:.3},{opacity:1}],{easing:'linear'})}
+    go(box,[{height:h+'px'},{height:box.offsetHeight+'px'}]);
+    if(n>=0){const d=deck.getBoundingClientRect();if(bg)go(q('.dk-bg'),[{inset:`${bg.top+by-d.top-scrollY}px 0 ${d.bottom+scrollY-bg.bottom-by}px 0`},{inset:'0px'}]);
+      for(const s of bg?['.dk-show','.dk-line','.dk-clock','.dk-tape','.dk-bar','.dk-x']:['.dk-show','.dk-line','.dk-clock'])go(q(s),[{opacity:0},{opacity:0,offset:.3},{opacity:1}],{easing:'linear'})}}
+  const lo=bar()+16,b=box.getBoundingClientRect(),w=n>=0?wrap.getBoundingClientRect():b,end=n>=0?list.getBoundingClientRect().bottom:b.bottom,room=innerHeight-16;
+  let d=0;if(n>=0){const top=w.top,bot=top+wrap.offsetHeight+list.offsetHeight+16;d=bot-top>room-lo||top<lo?top-lo:bot>room?Math.min(bot-room,top-lo):0}else if(b.top<lo-200)d=b.top-lo;
+  if(Math.abs(d)>1)scrollBy({top:d,behavior:RM?'instant':'smooth'})}
 function open(i){if(i===n){live||play();return}
-  const row=rows[i],at=row.getBoundingClientRect().top,h=row.offsetHeight;stop();n=i;e=E[i];pos=shown=e.start;
+  stop();move(()=>{n=i;e=E[i];pos=shown=e.start;
   const im=q('.dk-art img'),nu=im.cloneNode();nu.src=base+e.art;im.replaceWith(nu);
   q('.dk-show').firstChild.data=e.show;q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
   const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
-  row.parentNode.classList.add('open');row.after(wrap);wrap.hidden=false;marks();size();
-  scrollBy({top:wrap.getBoundingClientRect().top-at,behavior:'instant'}); // a player that closed above must not shift the page
-  if(!RM)wrap.animate([{height:h+'px',opacity:.2},{height:wrap.offsetHeight+'px',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
-  q('.dk-play').focus({preventScroll:true});play();
-  const see=()=>{if(n!==i)return;const r=deck.getBoundingClientRect(),lo=bar()+12,over=Math.min(r.bottom-innerHeight+12,r.top-lo),d=r.top<lo?r.top-lo:over>0?over:0;if(Math.abs(d)>1)scrollBy({top:d,behavior:RM?'instant':'smooth'})};RM?see():setTimeout(see,430)}
-function stop(){cancelAnimationFrame(raf);want=false;live=false;if(eng)eng.kill();eng=null;note('');deck.classList.remove('live','lost');q('.dk-play').setAttribute('aria-label','Play');if(n>=0)rows[n].parentNode.classList.remove('open');wrap.hidden=true}
-function close(){if(n<0)return;const row=rows[n],li=row.parentNode,h=wrap.offsetHeight;stop();n=-1;
-  if(!RM)li.animate([{height:h+'px'},{height:row.offsetHeight+'px'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
-  row.focus({preventScroll:true});const y=row.getBoundingClientRect().top;if(y<bar()||y>innerHeight-row.offsetHeight)scrollBy({top:y-bar()-24,behavior:RM?'instant':'smooth'})}
+  rows.forEach((r,k)=>r.parentNode.classList.toggle('open',k===i));list.classList.add('on');wrap.hidden=false;q('.dk-spot').hidden=!!e.audio;marks();size()},i);
+  q('.dk-play').focus({preventScroll:true});play()}
+function stop(){cancelAnimationFrame(raf);want=false;live=false;if(eng)eng.kill();eng=null;note('');deck.classList.remove('live','lost');q('.dk-play').setAttribute('aria-label','Play');}
+function close(){if(n<0)return;const row=rows[n];stop();move(()=>{n=-1;wrap.hidden=true;list.classList.remove('on');rows.forEach(r=>r.parentNode.classList.remove('open'))});row.focus({preventScroll:true})}
 // The whole episode in one bar, with a button at each chapter
 function marks(){map.querySelectorAll('button').forEach(b=>b.remove());e.ch.forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.style.left=t/e.len*100+'%';b.setAttribute('aria-label',l+', '+fmt(t));b.dataset.l=fmt(t)+'  '+l;if(t/e.len>.55)b.className='r';b.onclick=v=>{v.stopPropagation();jump(t);if(!live)play()};map.append(b)})}
 map.addEventListener('click',v=>{const r=map.getBoundingClientRect();jump((v.clientX-r.left)/r.width*e.len)});

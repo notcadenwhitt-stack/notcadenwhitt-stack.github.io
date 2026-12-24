@@ -5,8 +5,13 @@
 .home .top{position:absolute;inset:0 0 auto;background:none}
 .top .wrap{max-width:none}
 /* Past the hero the same bar as every other page slides in */
-.home .top.on{position:fixed;background:var(--pond);animation:bar 320ms var(--ease)}
-@keyframes bar{from{transform:translateY(-100%)}}
+.home .top.on{position:fixed;background:var(--pond)}
+/* The bar never jumps. It slides up when you scroll up and slides back down when a section lands under it (site.js) */
+.top{transition:transform 280ms cubic-bezier(.3,.1,.2,1)}
+.top.up{transform:translateY(-101%)}
+.home .top:not(.on){transition:none}.home .top.back{animation:barback 260ms ease-out}
+@keyframes barback{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.top{transition:opacity 200ms}.top.up{transform:none;opacity:0;pointer-events:none}}
 .hero2{position:relative;height:150svh;background:var(--pond)}
 .h2-stage{--p:0;--mx:0;--my:0;position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;color:#fff}
 .h2-crowd,.h2-crowd>*{position:absolute;inset:0;width:100%;height:100%}

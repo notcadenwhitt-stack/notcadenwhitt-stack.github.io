@@ -5,3 +5,26 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 $$('.rise').forEach(e=>io.observe(e));
 // Load the rest of the photos once the page is up, so nothing is blank further down.
 addEventListener('load',()=>setTimeout(()=>$$('img[loading=lazy]').forEach(i=>i.loading='eager'),400));
+// The menu bar. Scrolling up slides it away. It slides back down as a section lands under it, and stays while that section holds.
+(()=>{
+const top=$('.top');if(!top)return;const hero=$('.hero2'),secs=$$('main>section'),wide=matchMedia('(min-width:60rem)');
+let last=scrollY,run=0,holds=[],idle=0,off=0;
+const find=()=>{holds=$$('main>section>*').filter(e=>e.offsetHeight>innerHeight*.6&&!e.closest('.hero2')&&getComputedStyle(e).position==='sticky')};
+const up=o=>top.classList.toggle('up',o);
+const busy=()=>nav.classList.contains('open')||(top.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'));
+const inHero=()=>hero&&hero.getBoundingClientRect().bottom>=(wide.matches?innerHeight*.5:8);
+function bar(end){
+  const y=scrollY,d=y-last,H=top.offsetHeight;last=y;if(d*run<0)run=0;run+=d;
+  if(hero){const on=top.classList.contains('on');
+    if(inHero()){if(on&&!off){up(true);off=setTimeout(()=>{off=0;if(!inHero())return bar();top.classList.remove('on','up');if(scrollY<H){top.classList.add('back');setTimeout(()=>top.classList.remove('back'),300)}},360)}return}
+    if(!on){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');top.style.transition='none';top.classList.add('up','on');top.getBoundingClientRect();top.style.transition=''}}
+  const T=e=>e.getBoundingClientRect().top;
+  if(busy()||y<(hero?8:240))return up(false);
+  if(holds.some(e=>{const t=T(e);return Math.abs(t-H)<3||(run<0&&t<H&&t>H-260)}))return up(false);
+  if(end){if(secs.some(s=>Math.abs(T(s)-H)<48))up(false);return}
+  if(run<-12)up(true);
+  else if(run>12&&secs.some(s=>{const t=T(s);return t>=0&&t<innerHeight*.5}))up(false)}
+let f=0;addEventListener('scroll',()=>{if(!f)f=requestAnimationFrame(()=>{f=0;bar()});clearTimeout(idle);idle=setTimeout(()=>bar(true),170)},{passive:true});
+top.addEventListener('focusin',()=>busy()&&!inHero()&&up(false));
+addEventListener('resize',()=>{find();bar()});addEventListener('load',()=>{find();bar()});find();bar();
+})();
