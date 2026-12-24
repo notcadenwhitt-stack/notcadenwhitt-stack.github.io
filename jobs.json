@@ -1,17 +1,5 @@
 [
  {
-  "name": "countsmall",
-  "device": "small",
-  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
-  "modes": [
-   "count"
-  ],
-  "pages": [
-   "story:1",
-   "story:2"
-  ]
- },
- {
   "name": "countsmallfix",
   "device": "small",
   "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
@@ -23,18 +11,6 @@
    "story:2"
   ],
   "fix": "count"
- },
- {
-  "name": "countnormal",
-  "device": "normal",
-  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
-  "modes": [
-   "count"
-  ],
-  "pages": [
-   "story:1",
-   "story:2"
-  ]
  },
  {
   "name": "countnormalfix",

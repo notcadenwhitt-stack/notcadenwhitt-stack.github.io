@@ -25,7 +25,7 @@
   ]
  },
  "count": {
-  "story/story.js": [
+  "story.js": [
    [
     "{threshold:Array.from({length:21}",
     "{rootMargin:'0px 0px -28% 0px',threshold:Array.from({length:21}"
