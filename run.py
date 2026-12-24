@@ -167,7 +167,10 @@ def player(p, d, n):
         note(d, 'spotify-later', n, c)
     if o is not None: d['back-tap'] = tap('.tr', o, .7); time.sleep(6); note(d, 'switched-file', n, c)
     d['close-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
-MODES = dict(player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def menus(p, d, n):
+    """The strip behind the clock and the menu: at the top, open, and after a swipe."""
+    go(PATH[p]); time.sleep(3); note(d, 'top', n); menu(d, n); swipe(.46); swipe(.46); time.sleep(1); note(d, 'down', n); swipe(.3, False); time.sleep(1); d['menu-tap-down'] = tap('.menu', scroll=False); time.sleep(1); note(d, 'menu-down', n)
+MODES = dict(menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
