@@ -25,7 +25,7 @@ def film(p, d, n):
 def ends(p, d, n):
     """First screen, middle with the bars tucked away, and the very end."""
     go(PATH[p]); time.sleep(3); note(d, 'first', n); swipe(.46); time.sleep(1); note(d, 'middle', n); js('scrollTo(0,1e6)'); time.sleep(1.5); note(d, 'end', n); print('   first paint', js('return performance.getEntriesByType("paint").map(e=>Math.round(e.startTime))'), flush=True)
-def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror'),warn:window.__warn||[],failed:performance.getEntriesByType('resource').filter(e=>e.responseStatus>=400||(e.responseEnd===0)).map(e=>e.name.split('/').pop())})")
+def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror'),late:__probe.gaps.slice(-14).map(g=>[g[0]-Math.round(performance.timeOrigin),g[1]]),warn:window.__warn||[],failed:performance.getEntriesByType('resource').filter(e=>e.responseStatus>=400||(e.responseEnd===0)).map(e=>e.name.split('/').pop())})")
 def intro(p, d, n):
     for k, q in (('plays', 'intro=1&a'), ('skip', 'intro=1&b'), ('swipe', 'intro=1&c'), ('nogl', 'intro=1&nogl=1')):
         go('__blank'); time.sleep(.8)
