@@ -1,26 +1,41 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
-   A still map of the lower 48 in fine lines. 32 lights come on once, in the order the names are set. Earlier versions: ../map-long/, ../map-calm/ */
-import {land,lines,colleges} from './data.js?v=3c29c50b';
+   The country as small dots. 32 bigger ones, the colleges, come on once in the order the names are set. One is always picked: a ring holds it, and the dots near it catch light. */
+import {loose,dots,colleges} from './data.js?v=0b9ee9f7';
 export {colleges};
 export const N=colleges.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,CX=colleges.map(c=>c[2]),CY=colleges.map(c=>c[3]);
-const trace=(c,rs,close)=>{for(const r of rs){let x=r[0]/5,y=r[1]/5;c.moveTo(x,y);for(let i=2;i<r.length;i+=2){x+=r[i]/5;y+=r[i+1]/5;c.lineTo(x,y)}if(close)c.closePath()}};
-/* when each light comes on, in seconds. Auburn is alone for a moment, then they gather pace and ease off */
+/* the photo of a college, and the two that have none yet */
+const NONE=['South Carolina','South Florida'];
+export const photo=i=>NONE.includes(colleges[i][0])?'':colleges[i][0].toLowerCase().replace('&','').replaceAll(' ','-')+'.webp';
+/* when each college comes on, in seconds. Auburn is alone for a moment, then they gather pace and ease off */
 export const WHEN=colleges.map((_,i)=>i?.75+2.75*(u=>.45*u+.55*smooth(u))((i-1)/(N-2)):.15),DONE=WHEN[N-1]+.7;
 export const lit=t=>{let n=0;while(n<N&&WHEN[n]<=t)n++;return n};
-function glow(canvas,stops,s=256){const g=canvas(s,s),c=g.getContext('2d'),r=c.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);for(const [a,b] of stops)r.addColorStop(a,b);c.fillStyle=r;c.fillRect(0,0,s,s);return g}
-export const sprites=canvas=>({haze:glow(canvas,[[0,'rgba(195,161,88,1)'],[.2,'rgba(195,161,88,.56)'],[.45,'rgba(170,132,62,.2)'],[.72,'rgba(140,104,44,.05)'],[1,'rgba(140,104,44,0)']]),
-  halo:glow(canvas,[[0,'rgba(255,232,180,1)'],[.14,'rgba(240,204,128,.6)'],[.36,'rgba(195,161,88,.2)'],[.66,'rgba(195,161,88,.04)'],[1,'rgba(195,161,88,0)']]),
-  core:glow(canvas,[[0,'#fff'],[.44,'#fff8e6'],[.64,'rgba(255,238,200,.7)'],[1,'rgba(255,230,170,0)']],64)});
-/* s: {w,h,dpr, z,x,y (the framing: px per map unit, and where the map's corner sits), t (seconds), pick, light} */
-export function draw(c,G,s){
-  const {w,h,dpr,z,x:ox,y:oy,t,pick,light}=s,on=WHEN.map(a=>smooth((t-a)/.6)),X=k=>ox+CX[k]*z,Y=k=>oy+CY[k]*z;
-  c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#121417';c.fillRect(0,0,w+2,h+2);
-  c.save();c.translate(ox,oy);c.scale(z,z);c.lineJoin='round';c.lineWidth=.8/z;c.strokeStyle='rgba(242,242,238,.1)';c.beginPath();trace(c,lines);c.stroke();c.lineWidth=1/z;c.strokeStyle='rgba(242,242,238,.22)';c.beginPath();trace(c,land,true);c.stroke();c.restore();
-  c.globalCompositeOperation='lighter';
-  for(let k=0;k<N;k++)if(on[k]){const r=74*z;c.globalAlpha=on[k]*.23;c.drawImage(G.haze,X(k)-r,Y(k)-r,r*2,r*2)}
-  for(let k=0;k<N;k++)if(on[k]){const p=pick===k?1:0,q=clamp((t-WHEN[k])/1.3),f=q<1?Math.sin(q*Math.PI)*.5:0,r=light*(8.5+5*f+7*p),e=light*(1.75+.5*f+.9*p);
-    c.globalAlpha=on[k]*(.72+.28*p+.2*f);c.drawImage(G.halo,X(k)-r,Y(k)-r,r*2,r*2);c.globalAlpha=on[k];c.drawImage(G.core,X(k)-e*1.6,Y(k)-e*1.6,e*3.2,e*3.2)}
-  c.globalCompositeOperation='source-over';c.globalAlpha=1}
-/* the country, centered in a box, with b px of room around it for the glow */
-export function frame(w,h,b){const z=Math.min((w-2*b)/960,(h-2*b)/580);return {z,x:w/2-487*z,y:h/2-311*z,light:Math.max(.95,Math.min(1.3,z*1.75))}}
+/* dots: place, how warm (near a college), which college is nearest, and a size of its own */
+const n=dots.length/4,X=new Float32Array(n),Y=new Float32Array(n),W=new Float32Array(n),B=new Uint8Array(n),S=new Float32Array(n);
+{const v=[...dots].map(c=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.indexOf(c));
+for(let i=0;i<n;i++){X[i]=(v[i*4]*64+v[i*4+1])/4;Y[i]=(v[i*4+2]*64+v[i*4+3])/4;let d=1e9;for(let k=0;k<N;k++){const e=Math.hypot(X[i]-CX[k],Y[i]-CY[k]);if(e<d){d=e;B[i]=k}}W[i]=1/(1+(d/26)**2);S[i]=(i*.618034)%1}}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=c=>`rgb(${c.map(Math.round)})`,GREY=[116,105,82],GOLD=[195,161,88],PALE=[255,240,206];
+const SHADE=[...Array(12)].map((_,i)=>rgb(mix(GREY,GOLD,i/11))),HOT=[...Array(12)].map((_,i)=>rgb(mix(GOLD,PALE,i/11)));
+/* v: {w,h,dpr,z,x,y,k} the view: px per map unit, where the map's corner sits, k = dot size */
+export function base(c,v,t){
+  c.setTransform(v.dpr,0,0,v.dpr,0,0);c.globalAlpha=1;c.fillStyle='#121417';c.fillRect(0,0,v.w+2,v.h+2);
+  const m=v.z<.45?loose:n,bin=SHADE.map(()=>[]);for(let i=0;i<m;i++)bin[Math.round(11*W[i]*smooth((t-WHEN[B[i]])/.7))].push(i);
+  bin.forEach((b,j)=>{c.fillStyle=SHADE[j];c.beginPath();for(const i of b){const r=v.k*(.62+.4*S[i]+.25*j/11),x=v.x+X[i]*v.z,y=v.y+Y[i]*v.z;c.moveTo(x+r,y);c.arc(x,y,r,0,TAU)}c.fill()});
+  c.fillStyle='#F2F2EE';for(let k=0;k<N;k++){const a=(t-WHEN[k])/.5;if(a<=0)continue;const r=v.k*2.5*(a<1?1+.7*Math.sin(a*3.14):1);c.globalAlpha=smooth(a*2);c.beginPath();c.arc(v.x+CX[k]*v.z,v.y+CY[k]*v.z,r,0,TAU);c.fill()}c.globalAlpha=1}
+/* the picked college. f: {x,y} where the ring is now, in map units (it springs), i = which, a = how visible, from = a point on the photo's edge in px, or null */
+export function pick(c,v,f){
+  if(f.a<=0)return;const x=v.x+f.x*v.z,y=v.y+f.y*v.z,R=62,m=v.z<.45?loose:n,bin=HOT.map(()=>[]);
+  for(let i=0;i<m;i++){const dx=X[i]-f.x,dy=Y[i]-f.y;if(dx>R||dx<-R||dy>R||dy<-R)continue;const e=smooth(1-Math.hypot(dx,dy)/R)*f.a;if(e>.04)bin[Math.min(11,e*12|0)].push(i)}
+  bin.forEach((b,j)=>{if(!b.length)return;c.fillStyle=HOT[j];c.beginPath();for(const i of b){const r=v.k*(.9+1.15*(j+.5)/12),p=v.x+X[i]*v.z,q=v.y+Y[i]*v.z;c.moveTo(p+r,q);c.arc(p,q,r,0,TAU)}c.fill()});
+  c.globalAlpha=f.a;const r=v.k*7.5;
+  if(f.from){const d=Math.hypot(x-f.from[0],y-f.from[1]);if(d>r+6){c.strokeStyle='#C3A158';c.lineWidth=1.25;c.beginPath();c.moveTo(...f.from);c.lineTo(x-(x-f.from[0])/d*r,y-(y-f.from[1])/d*r);c.stroke()}}
+  c.fillStyle='#121417';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.strokeStyle='#C3A158';c.lineWidth=1.75;c.stroke();
+  c.fillStyle='#fff';c.beginPath();c.arc(v.x+CX[f.i]*v.z,v.y+CY[f.i]*v.z,v.k*3.2,0,TAU);c.fill();c.globalAlpha=1}
+/* the country, centered in a box, with b px of room around it */
+export function frame(w,h,b){const z=Math.min((w-2*b)/960,(h-2*b)/580);return {z,x:w/2-487*z,y:h/2-311*z,k:clamp(.62+z*.75,.85,1.5)}}
+/* the closest college to a point in map units. It holds on to the one it has until another is clearly closer, so it never flickers between two */
+export function closest(x,y,now,t=99){let b=now,d=1e9;for(let k=0;k<N;k++){if(WHEN[k]>t)continue;const e=Math.hypot(CX[k]-x,CY[k]-y)*(k===now?.8:1)-(k===now?3:0);if(e<d){d=e;b=k}}return b}
+/* the ring's spring: quick, with one small bounce */
+export function spring(f,tx,ty,dt){for(let s=dt;s>0;s-=.008){const h=Math.min(s,.008);f.vx+=((tx-f.x)*260-f.vx*19)*h;f.vy+=((ty-f.y)*260-f.vy*19)*h;f.x+=f.vx*h;f.y+=f.vy*h}
+  const still=Math.abs(tx-f.x)+Math.abs(ty-f.y)+Math.abs(f.vx)+Math.abs(f.vy)<.3;if(still){f.x=tx;f.y=ty;f.vx=f.vy=0}return !still}
+export const around=(x,y,n)=>colleges.map((_,k)=>[Math.hypot(CX[k]-x,CY[k]-y),k]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);

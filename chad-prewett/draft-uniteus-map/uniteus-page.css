@@ -107,8 +107,8 @@ body{background:#121417}
 }
 @media (max-width:37.49rem){.un-open::before{height:26px}}
 
-/* The campus section: 32 names, big, and a small still map whose lights come on with them, once. (Caden, Dec 24, on the calm map: "hard to get the actual college names".)
-   Without script: the title and the names, all white. With it: .live. Earlier versions: map-long/, map-calm/ */
+/* The campus section: 32 names, big, and the country in dots. The map holds on to the closest college and shows its photo. (Caden, Dec 24: the dots instead of the glow, "locks to the closest college and like bounces to the next one".)
+   Without script: the title and the names, all white. With it: .live. Earlier versions: map-long/, map-calm/, map-names/ */
 .um{position:relative;overflow:hidden;background:var(--uu-ink);color:var(--uu-off)}
 .um-stage{padding:1.625rem var(--edge) 2.5rem;--b:28px}
 .um-side,.um ol{position:relative;container-type:inline-size}
@@ -120,6 +120,13 @@ body{background:#121417}
 .um small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .um.live .um-map{display:block;position:relative;aspect-ratio:960/580;margin-top:1rem}
 .um canvas{position:absolute;left:calc(-1*var(--b));top:calc(-1*var(--b));width:calc(100% + 2*var(--b));height:calc(100% + 2*var(--b));opacity:0;transition:opacity .6s}.um.ready canvas{opacity:1}
+.um canvas{touch-action:pan-y pinch-zoom;cursor:pointer}
+.um-card{position:absolute;left:0;top:0;width:41%;aspect-ratio:5/4;border-radius:6px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .5s}.um[data-go] .um-card{opacity:1}
+.um-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 0s .22s,transform 0s .22s,visibility 0s .22s}.um-card[data-wait] img:not([data-on]){transition:opacity .12s,visibility 0s .12s}
+.um-card img[data-on]{opacity:1;visibility:visible;transform:none;z-index:1;transition:opacity .2s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.um-card::after{content:"";position:absolute;inset:60% 0 0;z-index:2;background:linear-gradient(rgba(18,20,23,0),rgba(18,20,23,.82));transition:opacity .2s}.um-card[data-none]::after{opacity:0}
+.um-card b{position:absolute;left:0;bottom:0;z-index:3;padding:.4rem .55rem;font-size:.8125rem;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}.um-card[data-none] b{background:var(--uu-ink)}
+.um li button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}.um li button:focus-visible{outline:2px solid var(--uu-gold);outline-offset:.12em;border-radius:2px}
 .um.live ol{margin-top:.75rem}
 .um.live li{color:#8B8C89}.um.live li[data-lit]{color:var(--uu-off)}.um.live li[data-on]{color:var(--uu-gold);transition-duration:.2s}
 /* wider than a phone: the map on the left, the names on the right, one screen */
@@ -127,6 +134,7 @@ body{background:#121417}
   .um-stage{display:grid;--fs:clamp(1.125rem,min(2.15vw,(100svh - var(--bar,4.5rem) - 5.5rem)/20.3),2.75rem);grid-template-columns:minmax(0,1fr) calc(16.8*var(--fs));column-gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:2.75rem;min-height:min(calc(100svh - var(--bar,4.5rem)),62rem)}
   .um ol,.um.live ol{margin:0}
   .um li{line-height:1.45}
+  .um-card b{padding:.7rem .85rem;font-size:clamp(.9375rem,1.65vw,1.5rem)}
   .um.live .um-map{margin-top:clamp(1.25rem,4svh,2.5rem)}
 }
-@media (prefers-reduced-motion:reduce){.um *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.um *,.um-card::after{transition:none!important}.um-card img{transform:none}}
