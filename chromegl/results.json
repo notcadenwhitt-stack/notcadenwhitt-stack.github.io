@@ -1,0 +1,108 @@
+{
+ "job": {
+  "name": "chromegl",
+  "on": "macos-15",
+  "browser": "chrome",
+  "local": 1,
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "shot",
+    "secs": 6
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+   "how": "shot",
+   "window": {
+    "height": 684,
+    "width": 1145,
+    "x": 0,
+    "y": 25
+   },
+   "inner": [
+    1145,
+    541
+   ],
+   "at": [
+    0.0,
+    1.28,
+    2.28,
+    2.61,
+    2.93,
+    3.25,
+    3.62,
+    4.01,
+    4.39,
+    4.73,
+    5.07,
+    5.36,
+    5.74
+   ],
+   "end": {
+    "cls": "",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 541,
+    "mirror": null,
+    "skip": false,
+    "title": "gl test",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1145,
+    "warn": [
+     "webgl clear 255,0,0,255 err 0",
+     "2d draw 165,165,165,255",
+     "pattern {} 0,0,0,0",
+     "canvas to canvas {} 165,165,165,255",
+     "canvas to webgl {} 165,165,165,255 err 0",
+     "read back {} 165,165,165,255",
+     "pattern {\"alpha\":false} 0,0,0,0",
+     "canvas to canvas {\"alpha\":false} 165,165,165,255",
+     "canvas to webgl {\"alpha\":false} 165,165,165,255 err 0",
+     "read back {\"alpha\":false} 165,165,165,255",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 165,165,165,255 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 255,0,0,255",
+     "--",
+     "webgl clear 255,0,0,255 err 0",
+     "2d draw 165,165,165,255",
+     "pattern {} 0,0,0,0",
+     "canvas to canvas {} 165,165,165,255",
+     "canvas to webgl {} 165,165,165,255 err 0",
+     "read back {} 165,165,165,255",
+     "pattern {\"alpha\":false} 0,0,0,0",
+     "canvas to canvas {\"alpha\":false} 165,165,165,255",
+     "canvas to webgl {\"alpha\":false} 165,165,165,255 err 0",
+     "read back {\"alpha\":false} 165,165,165,255",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 165,165,165,255 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 255,0,0,255",
+     "--",
+     "webgl clear 255,0,0,255 err 0",
+     "2d draw 165,165,165,255",
+     "pattern {} 0,0,0,0",
+     "canvas to canvas {} 165,165,165,255",
+     "canvas to webgl {} 165,165,165,255 err 0",
+     "read back {} 165,165,165,255",
+     "pattern {\"alpha\":false} 0,0,0,0",
+     "canvas to canvas {\"alpha\":false} 165,165,165,255",
+     "canvas to webgl {\"alpha\":false} 165,165,165,255 err 0",
+     "read back {\"alpha\":false} 165,165,165,255",
+     "pattern {\"willReadFrequently\":true} 0,0,0,0",
+     "canvas to canvas {\"willReadFrequently\":true} 165,165,165,255",
+     "canvas to webgl {\"willReadFrequently\":true} 165,165,165,255 err 0",
+     "read back {\"willReadFrequently\":true} 165,165,165,255",
+     "webgl canvas to 2d 255,0,0,255",
+     "--"
+    ],
+    "y": 0
+   }
+  }
+ ]
+}
