@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>
+window.__e=[];addEventListener('error',function(e){__e.push(e.message)});addEventListener('unhandledrejection',function(e){__e.push(String(e.reason))});
+(function(){var c=console.error;console.error=function(){__e.push([].join.call(arguments,' '));c.apply(console,arguments)}})();
+window.__calls=0;(function(f){window.fetch=function(){__calls++;return f.apply(this,arguments)}})(window.fetch);
+if(/[?&]rm=1/.test(location.search)){var m=window.matchMedia.bind(window);window.matchMedia=function(q){return /reduced-motion:\s*reduce/.test(q)?{matches:true,addEventListener:function(){}}:m(q)};
+addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){if(r.media&&/reduced-motion/.test(r.media.mediaText))r.media.mediaText='all'})}catch(e){}})})}
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero with rotating phrase</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  
+  :root{
+    --bg:#fafaf8;          
+    --surface:#ffffff;
+    --ink:#1d2125;
+    --muted:#5f666d;
+    --line:#e3e5e2;
+    --action:#23282d;      
+    --action-ink:#ffffff;
+    --accent:#3d6b57;      
+    --accent-soft:#e8efea;
+    --radius:6px;          
+    --font-head:"Gelasio", Georgia, serif;
+    --font-body:"Figtree", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.1;letter-spacing:-0.01em;margin:0}
+  .btn{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--action);background:var(--action);color:var(--action-ink);font:600 16px/1 var(--font-body);padding:14px 20px;border-radius:var(--radius);cursor:pointer;text-decoration:none;transition:transform .15s ease, opacity .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--action)}
+  .eyebrow{font:600 13px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  .hero{position:relative;margin:12px;min-height:min(88vh,760px);border-radius:var(--radius);overflow:hidden;display:flex;align-items:flex-end;color:#fff;
+    background:var(--hero-img, linear-gradient(135deg,#55635a 0%,#2c3530 100%)) center/cover no-repeat}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,14,.72) 0%,rgba(12,16,14,.35) 55%,rgba(12,16,14,.1) 100%)}
+  .hero-inner{position:relative;padding:clamp(28px,6vw,72px);max-width:760px}
+  .rating{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:22px;opacity:.95}
+  .stars{color:#f2c14e;letter-spacing:2px}
+  .hero h1{font-size:clamp(38px,6.4vw,76px)} 
+  
+  .rotator{display:grid;overflow:hidden;padding-bottom:.18em;margin-bottom:-.18em}
+  .rotator span{grid-area:1/1;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s,visibility 0s}
+  .rotator span.out{transform:translateY(-100%);opacity:0;visibility:hidden;transition-delay:0s,0s,.55s}
+  .rotator span.in{transform:translateY(100%);opacity:0;visibility:hidden;transition:none}
+  .hero p{font-size:clamp(17px,1.6vw,20px);max-width:520px;margin:20px 0 28px;color:rgba(255,255,255,.88)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .btn{background:#fff;color:var(--action);border-color:#fff}
+  .hero .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  @media (max-width:640px){.hero{margin:8px;min-height:82vh}.actions .btn{flex:1 1 100%;justify-content:center}}
+</style></head><body>
+<section class="hero" aria-label="Intro">
+  <div class="hero-inner">
+    <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span><strong>4.9</strong> from 120 Google reviews</span></div>
+    <h1>A backyard made for
+      <span class="rotator" data-phrases="Sunday cookouts.|the kids.|quiet mornings."><span>Sunday cookouts.</span></span>
+    </h1>
+    <p>We design and build the whole yard, from the first sketch to the last plant going in. Most jobs start within three weeks.</p>
+    <div class="actions">
+      <a class="btn" href="#quote">Get a free quote</a>
+      <a class="btn ghost" href="#work">See our work</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var r=document.querySelector('.rotator'); if(!r) return;
+  var words=r.dataset.phrases.split('|'), i=0, paused=false;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||words.length<2) return;
+  r.innerHTML='';
+  var spans=words.map(function(w,n){ var s=document.createElement('span'); s.textContent=w; if(n){ s.className='in'; s.setAttribute('aria-hidden','true'); } r.appendChild(s); return s; });
+  var head=r.closest('h1'), hero=r.closest('section');
+  head.addEventListener('mouseenter',function(){paused=true}); head.addEventListener('mouseleave',function(){paused=false});
+  hero.addEventListener('focusin',function(){paused=true}); hero.addEventListener('focusout',function(){paused=false});
+  setInterval(function(){
+    if(paused||document.hidden) return;
+    var cur=spans[i]; i=(i+1)%spans.length; var nx=spans[i];
+    nx.className='in'; void nx.offsetWidth; nx.className=''; cur.className='out';
+  },2800);
+})();
+</script>
+</body></html>

@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><script>
+window.__e=[];addEventListener('error',function(e){__e.push(e.message)});addEventListener('unhandledrejection',function(e){__e.push(String(e.reason))});
+(function(){var c=console.error;console.error=function(){__e.push([].join.call(arguments,' '));c.apply(console,arguments)}})();
+window.__calls=0;(function(f){window.fetch=function(){__calls++;return f.apply(this,arguments)}})(window.fetch);
+if(/[?&]rm=1/.test(location.search)){var m=window.matchMedia.bind(window);window.matchMedia=function(q){return /reduced-motion:\s*reduce/.test(q)?{matches:true,addEventListener:function(){}}:m(q)};
+addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){if(r.media&&/reduced-motion/.test(r.media.mediaText))r.media.mediaText='all'})}catch(e){}})})}
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews block</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  
+  :root{
+    --bg:#fafaf8;          
+    --surface:#ffffff;
+    --ink:#1d2125;
+    --muted:#5f666d;
+    --line:#e3e5e2;
+    --action:#23282d;      
+    --action-ink:#ffffff;
+    --accent:#3d6b57;      
+    --accent-soft:#e8efea;
+    --radius:6px;          
+    --font-head:"Gelasio", Georgia, serif;
+    --font-body:"Figtree", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.1;letter-spacing:-0.01em;margin:0}
+  .btn{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--action);background:var(--action);color:var(--action-ink);font:600 16px/1 var(--font-body);padding:14px 20px;border-radius:var(--radius);cursor:pointer;text-decoration:none;transition:transform .15s ease, opacity .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--action)}
+  .eyebrow{font:600 13px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  section{padding:80px 0}
+  .top{display:grid;grid-template-columns:320px 1fr;gap:24px}
+  .score{background:var(--accent);color:#fff;border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+  .score .big{font:600 72px/1 var(--font-head)}
+  .score .stars{color:#f2c14e;letter-spacing:3px;font-size:20px}
+  .score p{margin:0;opacity:.9}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;gap:20px;min-height:280px}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .quote{font:400 clamp(20px,2.4vw,26px)/1.4 var(--font-head);margin:0;transition:opacity .25s}
+  .who{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:15px}
+  .who b{color:var(--ink)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+  .controls{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .pager{display:flex;gap:6px}
+  
+  .pager button{width:28px;height:44px;border:0;background:linear-gradient(var(--line),var(--line)) center/100% 6px no-repeat;padding:0;cursor:pointer;transition:width .2s}
+  .pager button[aria-current="true"]{background-image:linear-gradient(var(--action),var(--action));width:44px}
+  .arrows{display:flex;gap:8px}
+  .arrows button{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);cursor:pointer;font-size:18px;color:var(--ink)}
+  .arrows button:hover{border-color:var(--action)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .stat .n{font:600 40px/1 var(--font-head);font-variant-numeric:tabular-nums}
+  .stat .l{color:var(--muted);margin-top:8px;font-size:15px}
+  @media (max-width:860px){.top{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<section><div class="wrap">
+  <div class="eyebrow">Reviews</div>
+  <h2 style="font-size:clamp(30px,4vw,44px);margin:10px 0 28px">Neighbors say it best.</h2>
+  <div class="top">
+    <div class="score">
+      <div><div class="big">4.9</div><div class="stars" aria-hidden="true">★★★★★</div></div>
+      <p>From 120+ Google reviews across Pike County.</p>
+    </div>
+    <div class="card" id="card" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Customer reviews">
+      <p class="quote" id="quote" aria-live="polite"></p>
+      <div class="who"><span class="avatar" id="avatar" aria-hidden="true"></span><span><b id="name"></b><br><span id="place"></span></span></div>
+      <div class="controls">
+        <div class="pager" id="pager"></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous review">&larr;</button><button type="button" id="next" aria-label="Next review">&rarr;</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" data-to="350" data-suffix="+">0</div><div class="l">Jobs finished</div></div>
+    <div class="stat"><div class="n" data-to="12">0</div><div class="l">Years in business</div></div>
+    <div class="stat"><div class="n" data-to="98" data-suffix="%">0</div><div class="l">On time</div></div>
+    <div class="stat"><div class="n" data-to="2" data-suffix=" days">0</div><div class="l">To get a quote</div></div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var REVIEWS=[
+    {q:"They showed up when they said they would and the price never changed. The patio looks better than the drawing.",n:"Jordan M.",p:"Troy, AL"},
+    {q:"Clear quote, tidy crew, and they texted photos every evening. Easy to recommend.",n:"Alicia R.",p:"Brundidge, AL"},
+    {q:"Second job with them. Same crew, same care. We will call again for the fence.",n:"Marcus T.",p:"Troy, AL"}
+  ];
+  var i=0, swap=0, quote=document.getElementById('quote'), pager=document.getElementById('pager');
+  REVIEWS.forEach(function(r,k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Review '+(k+1)); b.onclick=function(){show(k)}; pager.appendChild(b); });
+  function show(k){
+    i=(k+REVIEWS.length)%REVIEWS.length; var r=REVIEWS[i];
+    quote.style.opacity=0;
+    clearTimeout(swap); swap=setTimeout(function(){ quote.textContent='“'+r.q+'”'; document.getElementById('name').textContent=r.n; document.getElementById('place').textContent=r.p; document.getElementById('avatar').textContent=r.n.charAt(0); quote.style.opacity=1; },150);
+    [].forEach.call(pager.children,function(b,k2){b.setAttribute('aria-current',k2===i?'true':'false')});
+  }
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('card').addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){show(i-1)} if(e.key==='ArrowRight'){show(i+1)} });
+  show(0);
+
+  var nums=document.querySelectorAll('.stat .n');
+  function finish(el){ el.textContent=Number(el.dataset.to).toLocaleString('en-US')+(el.dataset.suffix||''); }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){ nums.forEach(finish); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(e){
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    var el=e.target, to=Number(el.dataset.to), t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1200), v=Math.round(to*(1-Math.pow(1-p,3)));
+      el.textContent=v.toLocaleString('en-US')+(el.dataset.suffix||''); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); },{threshold:.5});
+  nums.forEach(function(n){io.observe(n)});
+})();
+</script>
+</body></html>
