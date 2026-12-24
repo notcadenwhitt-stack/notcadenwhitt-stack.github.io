@@ -317,3 +317,18 @@ body{background:var(--pond)}main{background:var(--paper);isolation:isolate}
 .hero2{padding-bottom:var(--tail)}
 .h2-crowd picture{display:contents}.h2-crowd img,.end-crowd img{position:absolute;inset:0;width:100%;height:100%}.end-crowd picture{display:contents}
 @media (max-width:59.99rem) and (min-height:30.01rem){@supports (height:100lvh){:root{--tail:calc(100lvh - 100svh + 4rem)}}}
+/* Footer on a phone: three even rows of links with no hole, Facebook and X side by side, and the small print in one group under a line */
+@media (max-width:47.99rem){
+  .end-in{padding-top:2.5rem}
+  .end .end-links{gap:0;padding-top:var(--s5)}.end.no-act .end-links{padding-top:0}
+  .end .end-links ul:not(.end-legal) li a{min-height:2.75rem}
+  .end .end-links ul:not(.end-legal) li{grid-column:auto}
+  .end .end-links ul:not(.end-legal) li:nth-child(6),.end .end-links ul:not(.end-legal) li:nth-child(7){grid-area:3/2}
+  .end .end-links ul:not(.end-legal) li:nth-child(7){justify-self:start}
+  .end .end-links ul:not(.end-legal) li:nth-child(6){position:relative;justify-self:start;margin-left:5.75rem}
+  .end .end-links ul:not(.end-legal) li:nth-child(6)::before{content:"";position:absolute;left:0;top:50%;height:1.125rem;margin-top:-.5625rem;border-left:1px solid rgba(255,255,255,.4)}
+  .end .end-links ul:not(.end-legal) li:nth-child(6) a{justify-content:center;min-width:2.75rem}
+  .end .end-links ul.end-legal{margin:var(--s4) 0 0;padding-top:var(--s2);border-top:1px solid rgba(255,255,255,.18)}
+  .end .end-links p{line-height:1}.end .end-links p a{display:inline-flex;align-items:center;min-height:2.25rem;padding:0}
+}
+@media (max-width:22.49rem){.end .end-links ul:not(.end-legal) li a{font-size:1rem}.end .end-links ul:not(.end-legal) li:nth-child(6){margin-left:5rem}}
