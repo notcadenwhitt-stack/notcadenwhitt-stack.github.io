@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Bubble test</title><style>body{margin:0;background:#777;font:16px/1.4 monospace}iframe{border:0;background:#fff;display:block}pre{margin:8px;white-space:pre-wrap;color:#fff}</style><pre id="o">running</pre><script type="module">
+// test.html?n=60&dpr=2&w=1130&h=640&seed=1 : moves, sweeps, clicks, keys, leaving, scrolling and resizing at random, then checks that the circle on the canvas rests on the event whose name is showing
+const q=new URLSearchParams(location.search),n=+q.get('n')||60,dpr=+q.get('dpr')||0,W=+q.get('w')||1130,H=+q.get('h')||640,o=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const v=await (await fetch('./?x='+Date.now())).text().then(t=>t.match(/uniteus-page\.js\?v=(\w+)/)[1]),M=await import('./map/campus-core.js?v='+v);
+let s=+q.get('seed')||1;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,pick=a=>a[rnd()*a.length|0];
+const f=document.createElement('iframe');f.width=W;f.height=H;f.src='./?t='+Date.now();document.body.append(f);await new Promise(r=>f.onload=r);
+const w=f.contentWindow,d=f.contentDocument;if(dpr)Object.defineProperty(w,'devicePixelRatio',{get:()=>dpr,configurable:true});d.documentElement.style.scrollBehavior='auto';
+const sec=d.querySelector('.um'),top=()=>w.scrollTo(0,sec.getBoundingClientRect().top+w.scrollY-72);top();while(!sec.classList.contains('ready')){await wait(50);top()}
+f.width=W-2;await wait(+q.get('early')?120:200);top();const cv=d.querySelector('.um-map canvas'),map=d.querySelector('.um-map');if(!+q.get('early'))await wait(5200);
+let x=300,y=200,over=false;const ev=(t,X,Y)=>cv.dispatchEvent(new w.PointerEvent(t,{bubbles:true,pointerType:'mouse',clientX:X,clientY:Y})),R=()=>cv.getBoundingClientRect();
+const ops={async sweep(){const r=R(),a=r.left+rnd()*r.width,b=r.top+rnd()*r.height,m=1+(rnd()*14|0);for(let i=1;i<=m;i++){ev('pointermove',x+(a-x)*i/m,y+(b-y)*i/m);if(rnd()<.6)await wait(rnd()*16)}x=a;y=b},async click(){ev('pointermove',x,y);ev('pointerdown',x,y);ev('pointerup',x,y);cv.dispatchEvent(new w.MouseEvent('click',{bubbles:true,clientX:x,clientY:y}))},
+  async key(){const k=pick(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);(d.activeElement||d.body).dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,cancelable:true,key:k}))},async esc(){d.body.dispatchEvent(new w.KeyboardEvent('keydown',{bubbles:true,key:'Escape'}))},async leave(){ev('pointerleave',x,y);await wait(pick([0,60,139,141,200]))},
+  async size(){f.width=W-(rnd()*160|0);await wait(30);top()},async scroll(){w.scrollBy(0,(rnd()-.5)*80);await wait(20)},async name(){pick([...d.querySelectorAll('.um li button')]).click()},async shut(){d.querySelector('.um-shut').click()}};
+const bag=['sweep','sweep','sweep','sweep','click','click','key','key','esc','leave','size','scroll','name','shut'];let bad=0,log=[];
+for(let j=0;j<n;j++){const did=[];for(let i=1+(rnd()*9|0);i--;){const k=pick(bag);did.push(k);await ops[k]();if(rnd()<.4)await wait(rnd()*120)}top();await wait(900);
+  const open=sec.hasAttribute('data-open'),kept=sec.hasAttribute('data-kept'),li=[...d.querySelectorAll('.um li')].findIndex(l=>l.hasAttribute('data-on')),i=open?M.events.findIndex(e=>e[0]===d.querySelector('.um-name').textContent):li,D=cv.width/cv.offsetWidth,F=M.frame(cv.offsetWidth,cv.offsetHeight,28);
+  const X=F.x+M.events[i][3]*F.z,Y=F.y+M.events[i][4]*F.z,c=cv.getContext('2d'),r0=F.k*(kept?8.5:7.6);let hit=0;for(let a=0;a<16;a++){let g=0;for(let e=-1.2;e<=1.2;e+=.4){const p=c.getImageData(Math.round((X+Math.cos(a/2.546)*(r0+e))*D),Math.round((Y+Math.sin(a/2.546)*(r0+e))*D),1,1).data;g=Math.max(g,p[0]-p[2])}if(g>78)hit++}
+  const ok=hit>=13&&i===li;if(!ok){bad++;log.push(`#${j} ${M.events[i][0]} / list ${M.events[li]?.[0]} ring ${hit}/16 open ${open} kept ${kept} after ${did.join(' ')}`)}
+  o.textContent=`build ${v}, ${D.toFixed(2)} px to the point, ${j+1} of ${n} runs, ${bad} wrong\n${log.slice(0,12).join('\n')}`}
+o.textContent=(bad?'FAIL ':'PASS ')+o.textContent+'\nDONE';</script>

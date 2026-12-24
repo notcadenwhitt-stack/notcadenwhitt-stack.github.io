@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    The country as small dots, thick where people live, with the state lines. The events are the big white dots; they come on once, in the order the names are set. One is always held, by a gold bubble that stretches and bounces from dot to dot. */
-import {total,loose,dots,land,lines,events} from './data.js?v=1650dacf';
+import {total,loose,dots,land,lines,events} from './data.js?v=c77cda46';
 export {total,events};
 export const N=events.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,INK='#121417',CX=events.map(e=>e[3]),CY=events.map(e=>e[4]);
@@ -24,14 +24,15 @@ export function base(c,v,t){
 const disc=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
 /* the bubble. b: a spring() body, plus i = the event it holds, a = how visible, lock = 0..1 clicked, hint = another event under the mouse, or -1 */
 export function bubble(c,v,b){
-  if(b.a<=0)return;const x=v.x+b.x*v.z,y=v.y+b.y*v.z,R=52,m=v.z<.45?loose:n,bin=HOT.map(()=>[]),px=v.x+CX[b.i]*v.z,py=v.y+CY[b.i]*v.z,L=b.lock;
+  if(b.a<=0)return;c.setTransform(v.dpr,0,0,v.dpr,0,0); // its own scale, like base(): sharp screens draw at 2 or 3 px to the point
+  const x=v.x+b.x*v.z,y=v.y+b.y*v.z,R=52,m=v.z<.45?loose:n,bin=HOT.map(()=>[]),px=v.x+CX[b.i]*v.z,py=v.y+CY[b.i]*v.z,L=b.lock;
   for(let i=0;i<m;i++){const dx=X[i]-b.x,dy=Y[i]-b.y;if(dx>R||dx<-R||dy>R||dy<-R)continue;const e=smooth(1-Math.hypot(dx,dy)/R)*b.a;if(e>.05)bin[Math.min(9,e*10|0)].push(i)}
   bin.forEach((q,j)=>{if(!q.length)return;c.fillStyle=HOT[j];c.beginPath();for(const i of q){const r=v.k*(.95+.95*(j+.5)/10),p=v.x+X[i]*v.z,o=v.y+Y[i]*v.z;c.moveTo(p+r,o);c.arc(p,o,r,0,TAU)}c.fill()});
   if(b.hint>=0){const hx=v.x+CX[b.hint]*v.z,hy=v.y+CY[b.hint]*v.z;c.strokeStyle='#F2F2EE';c.lineWidth=1.5;c.beginPath();c.arc(hx,hy,v.k*5.6,0,TAU);c.stroke();disc(c,hx,hy,v.k*3.3,'#fff')}
   // clicked: a light behind it
   if(L>0){const r=v.k*30,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,196,84,.62)');g.addColorStop(.3,'rgba(240,176,66,.24)');g.addColorStop(1,'rgba(240,176,66,0)');c.globalAlpha=L*b.a;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
   c.globalAlpha=b.a;const r=v.k*(7.6+.9*L);
-  c.save();c.translate(x,y);c.rotate(b.dir);c.scale(b.s,1/b.s);c.beginPath();c.arc(0,0,r,0,TAU);c.restore();
+  c.beginPath();c.ellipse(x,y,r*b.s,r/b.s,b.dir,0,TAU);
   c.fillStyle=INK;c.fill();c.fillStyle=`rgba(${L>.01?'255,190,70':'195,161,88'},${.16+.2*L})`;c.fill();c.strokeStyle=L>.5?'#FFC75A':'#C3A158';c.lineWidth=1.75+.5*L;c.stroke();
   disc(c,px,py,v.k*(3.3+1.1*L),L>.5?'#FFC75A':'#fff');c.globalAlpha=1}
 /* the country, centered in a box, with b px of room around it */
@@ -45,7 +46,7 @@ export function toward(i,ux,uy){for(const wide of [1,2.6]){let b=-1,d=1e9;for(le
 export const around=(i,m)=>events.map((_,k)=>[Math.hypot(CX[k]-CX[i],CY[k]-CY[i]),k]).sort((a,b)=>a[0]-b[0]).slice(0,m).map(a=>a[1]);
 /* the bubble's body: it springs to its dot with one small bounce, long and thin while it's fast, squashed for a blink when it lands */
 export const body=()=>({x:CX[0],y:CY[0],vx:0,vy:0,s:1,vs:0,dir:0,i:0,a:0,lock:0,hint:-1});
-export function spring(b,dt){const tx=CX[b.i],ty=CY[b.i];for(let s=dt;s>0;s-=.008){const h=Math.min(s,.008);b.vx+=((tx-b.x)*230-b.vx*20)*h;b.vy+=((ty-b.y)*230-b.vy*20)*h;b.x+=b.vx*h;b.y+=b.vy*h;
-    const v=Math.hypot(b.vx,b.vy);if(v>60)b.dir=Math.atan2(b.vy,b.vx);b.vs+=((1+Math.min(.4,v/1500)-b.s)*620-b.vs*17)*h;b.s=clamp(b.s+b.vs*h,.72,1.7)}
+export function spring(b,dt){if(!Number.isFinite(b.x+b.y+b.vx+b.vy+b.s+b.vs))rest(b);const tx=CX[b.i],ty=CY[b.i];for(let s=dt;s>0;s-=.008){const h=Math.min(s,.008);b.vx+=((tx-b.x)*420-b.vx*27)*h;b.vy+=((ty-b.y)*420-b.vy*27)*h;b.x+=b.vx*h;b.y+=b.vy*h;
+    const v=Math.hypot(b.vx,b.vy);if(v>60)b.dir=Math.atan2(b.vy,b.vx);b.vs+=((1+Math.min(.4,v/2100)-b.s)*620-b.vs*17)*h;b.s=clamp(b.s+b.vs*h,.72,1.7)}
   const still=Math.abs(tx-b.x)+Math.abs(ty-b.y)<.05&&Math.abs(b.vx)+Math.abs(b.vy)<.5&&Math.abs(b.s-1)+Math.abs(b.vs)<.01;if(still)rest(b);return !still}
 export function rest(b){b.x=CX[b.i];b.y=CY[b.i];b.vx=b.vy=b.vs=0;b.s=1}
