@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=9f8155">
 <link rel="manifest" href="site.webmanifest?v=77137d">
 <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tokens.css?v=0fdc31"><link rel="stylesheet" href="base.css?v=8139cf"><link rel="stylesheet" href="site.css?v=58f4b4"><link rel="stylesheet" href="home.css?v=716362"><link rel="stylesheet" href="player.css?v=f23b6d">
+<link rel="stylesheet" href="tokens.css?v=0fdc31"><link rel="stylesheet" href="base.css?v=8139cf"><link rel="stylesheet" href="site.css?v=58f4b4"><link rel="stylesheet" href="home.css?v=3536af"><link rel="stylesheet" href="player.css?v=f23b6d">
 <script>document.documentElement.classList.add('js')</script></head>
 <body class="home">
 <!-- The mirror: opening. Goes right after <body> on the home page only. -->
@@ -19,13 +19,13 @@ let gl;try{gl=document.createElement('canvas').getContext('webgl',{failIfMajorPe
 const no=!gl||q.has('frame')||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)||location.hash.length>1;gl&&(gl=gl.getExtension('WEBGL_lose_context'))&&gl.loseContext();
 window.MIRROR=q.get('intro')==='1'||(q.get('intro')!=='0'&&!no&&!seen);if(MIRROR)R.classList.add('has-intro','mi-on')})()</script>
 <style>.mi-on,.mi-on body{background:#0B2329}</style>
-<link rel="stylesheet" href="intro/mirror.css?v=e4766a">
+<link rel="stylesheet" href="intro/mirror.css?v=a2fd0e">
 <div class="mi-cover" id="mirror" hidden><button class="mi-skip" type="button" aria-label="Skip the opening">Skip</button></div>
 <script>if(MIRROR)document.getElementById('mirror').hidden=false</script>
-<script src="intro/mirror.js?v=21de82"></script>
+<script src="intro/mirror.js?v=f96f13"></script>
 <script>(()=>{const el=document.getElementById('mirror'),R=document.documentElement;if(!MIRROR||!window.MirrorIntro){R.classList.remove('has-intro','mi-on');return el.remove()}el.hidden=false;
 const seen=()=>{try{sessionStorage.setItem('mirror-seen',1)}catch(e){}},off=[],on=(t,e,f,o)=>{t.addEventListener(e,f,o);off.push(()=>t.removeEventListener(e,f,o))};
-const m=window.MIRROR_RUN=MirrorIntro({cover:el,base:{wide:'intro/ink-wide.webp?v=cbd204',wideTime:'intro/ink-wide-time.webp?v=c89af8',tall:'intro/ink-tall.webp?v=dfb90c',tallTime:'intro/ink-tall-time.webp?v=8dd045',wideGlass:'intro/glass-wide.webp?v=15336b',tallGlass:'intro/glass-tall.webp?v=6843a3'},onplay:seen,ondone(how){R.dataset.mirror=how;if(/[?&]intro=1/.test(location.search))document.title='Chad Prewett (opening: '+how+')';if(how==='end'||how==='skip')seen();off.forEach(f=>f())}});
+const m=window.MIRROR_RUN=MirrorIntro({cover:el,trim:'gold',base:{ink:'intro/ink-square.webp?v=1610f5',time:'intro/ink-square-time.webp?v=d06e88',glass:'intro/glass-square.webp?v=1ecd47'},onplay:seen,ondone(how){R.dataset.mirror=how;if(/[?&]intro=1/.test(location.search))document.title='Chad Prewett (opening: '+how+')';if(how==='end'||how==='skip')seen();off.forEach(f=>f())}});
 on(el,'click',m.skip);on(window,'wheel',m.skip,{passive:true});on(window,'touchmove',m.skip,{passive:true});on(window,'scroll',()=>scrollY>8&&m.skip(),{passive:true});
 on(window,'keydown',e=>{if(['Escape',' ','Enter','ArrowDown','PageDown','End'].includes(e.key)){if(e.key===' '||e.key==='Enter')e.preventDefault();m.skip()}});
 on(window,'pointermove',e=>{if(R.classList.contains('mi-on'))e.stopImmediatePropagation()});   // the hero leans toward the mouse; hold that until it has landed
@@ -46,7 +46,7 @@ const h=new URLSearchParams(location.search).get('mirror'),go=()=>{if(document.h
 <div class="br-t"><blockquote><p>“Everyone knows what a great man you are, but few knew how great a basketball mind you have.”</p><footer><b>Bruce Pearl</b> to Chad in 2025</footer></blockquote>
 <div><p class="lead">Chad coached with Pearl at Auburn for 11 seasons.</p><a class="link" href="story/">Read his story</a></div></div></div></section>
 
-<section class="wheel" id="talks"><div class="wh-stage"><div class="wh-bg"><img srcset="img/wall-m.jpg?v=f5eed3 1400w, img/wall.jpg?v=0991db 3036w" sizes="(max-width:600px) 460px, 2400px" src="img/wall.jpg?v=0991db" alt="Chad on stage in a dark quarter zip, pointing across the room" width="3036" height="1382" loading="lazy"></div>
+<section class="wheel" id="talks"><div class="wh-stage"><div class="wh-bg"><img srcset="img/wall-m.jpg?v=b6123f 1400w, img/wall.jpg?v=b7a66a 3036w" sizes="(max-width:600px) 460px, 2400px" src="img/wall.jpg?v=b7a66a" alt="Chad on stage in a dark quarter zip, pointing across the room" width="3036" height="1382" loading="lazy"></div>
 <h2 class="wh-h">Chad’s five talks</h2>
 <ol class="wh-list">
 <li><h3>Know your why</h3><a class="wh-go" href="speaking/#know-your-why" aria-label="Know your why, on the Speaking page"></a></li>
