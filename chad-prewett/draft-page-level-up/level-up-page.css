@@ -50,13 +50,7 @@
   .lu-go .lu-hold{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
 }
 
-/* Chad there: his color photo fills the window under the menu. The stage behind him is black, so the photo runs into black on the left and the words sit there, clear of him */
-.lu-chad{overflow:hidden;background:#040405;color:#fff;height:calc(100svh - 4.5rem);min-height:28rem;max-height:66rem}
-.lu-him{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:50% 4%}
-.lu-chad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040405 18%,rgba(4,4,5,.82) 32%,rgba(4,4,5,.3) 44%,rgba(4,4,5,0) 52%)}
-.lu-chad .lu-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2.5rem,9svh,6rem)}
-.lu-chad h2{font-size:min(8.4vw,17svh,9rem);line-height:1.08}
-
+/* The group photo. The light grey sets it off from the dark 37x above and the footer below */
 .lu-men{background:#dededf;color:#121214;padding-block:clamp(2.5rem,8svh,6rem)}
 .lu-men img{width:100%;height:min(64vw,calc(100svh - 4.5rem - 2*clamp(2.5rem,8svh,6rem) - 2.25rem));min-height:22rem;object-fit:cover;object-position:50% 12%;border-radius:var(--r)}
 .lu-men figcaption{color:#4b4b54}
@@ -83,25 +77,17 @@
   .lu-n{font-size:min(44vw,26svh,16rem)}
   .lu-year h2{font-size:min(calc((100vw - 2*var(--edge))/6.9),4.25rem);text-indent:0}
   .lu-words .lu-lead{margin-top:var(--s3);font-size:1.0625rem}
-  /* Chad fills the screen */
-  .lu-chad{height:calc(100svh - 4rem)}
-  .lu-him{width:100%;object-position:50% 0}
-  .lu-chad::after{background:linear-gradient(0deg,#040405 1rem,rgba(4,4,5,.8) 7.5rem,rgba(4,4,5,0) 16rem)}
-  .lu-chad .lu-in{padding-bottom:var(--s6)}
-  .lu-chad h2{font-size:min(17vw,13svh,8rem)}
-  /* The men, edge to edge */
-  .lu-men{padding-block:0 var(--s5)}
-  .lu-men .lu-in{padding-inline:0}
-  .lu-men img{height:auto;min-height:0;max-height:calc(100svh - 8rem);border-radius:0}
-  .lu-men figcaption{padding-inline:var(--edge)}
+  /* The men, framed in the light grey. Edge to edge, the photo's dark wall ran into the dark 37x above it */
+  .lu-men{padding-block:var(--edge) var(--s5)}
+  .lu-men img{height:auto;min-height:0;max-height:calc(100svh - 8rem)}
 }
 @media (max-width:22.4rem){.lu-date h2{font-size:1.1875rem}.lu-date p{font-size:.875rem}.lu-btn{padding:0 var(--s3);letter-spacing:0}}
 /* Phone held sideways: words left, him on the right, as on a laptop */
 @media (max-width:59.99rem) and (max-height:31.25rem) and (orientation:landscape){
-  .lu-open,.lu-chad{height:calc(100svh - 4rem);min-height:16rem}
-  .lu-room,.lu-him{position:absolute;width:60%;height:100%}
-  .lu-room,.lu-him{object-position:50% 0}
-  .lu-open::after,.lu-chad::after{inset:0;height:auto;background:linear-gradient(90deg,var(--lu-black) 40%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 68%)}
+  .lu-open{height:calc(100svh - 4rem);min-height:16rem}
+  .lu-room{position:absolute;width:60%;height:100%}
+  .lu-room{object-position:50% 0}
+  .lu-open::after{inset:0;height:auto;background:linear-gradient(90deg,var(--lu-black) 40%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 68%)}
   .lu-open .lu-in{height:100%}
   .lu-copy{width:52vw}
   .lu-logo{height:min(38svh,8rem)}
@@ -110,8 +96,6 @@
   .lu-chart{height:calc(100svh - 11rem);min-height:10rem}
   .lu-n{font-size:min(20vw,40svh)}
   .lu-year h2{font-size:min(4.6vw,3rem)}
-  .lu-chad .lu-in{padding-bottom:var(--s6)}
-  .lu-chad h2{font-size:min(8vw,19svh)}
 }
 
 /* Caden: an orange bar under the menu, so the green and the grey don't touch. It sits inside the menu's own height, so nothing below moves and it slides away and back with the menu.
