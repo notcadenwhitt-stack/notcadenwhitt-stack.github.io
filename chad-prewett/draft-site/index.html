@@ -19,13 +19,13 @@ let gl;try{gl=document.createElement('canvas').getContext('webgl',{failIfMajorPe
 const no=!gl||q.has('frame')||matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)||location.hash.length>1;gl&&(gl=gl.getExtension('WEBGL_lose_context'))&&gl.loseContext();
 window.MIRROR=q.get('intro')==='1'||(q.get('intro')!=='0'&&!no&&!seen);if(MIRROR)R.classList.add('has-intro','mi-on')})()</script>
 <style>.mi-on,.mi-on body{background:#0B2329}</style>
-<link rel="stylesheet" href="intro/mirror.css?v=a2fd0e">
+<link rel="stylesheet" href="intro/mirror.css?v=835f5d">
 <div class="mi-cover" id="mirror" hidden><button class="mi-skip" type="button" aria-label="Skip the opening">Skip</button></div>
 <script>if(MIRROR)document.getElementById('mirror').hidden=false</script>
-<script src="intro/mirror.js?v=4635d3"></script>
+<script src="intro/mirror.js?v=6c572c"></script>
 <script>(()=>{const el=document.getElementById('mirror'),R=document.documentElement;if(!MIRROR||!window.MirrorIntro){R.classList.remove('has-intro','mi-on');return el.remove()}el.hidden=false;
 const seen=()=>{try{sessionStorage.setItem('mirror-seen',1)}catch(e){}},off=[],on=(t,e,f,o)=>{t.addEventListener(e,f,o);off.push(()=>t.removeEventListener(e,f,o))};
-const m=window.MIRROR_RUN=MirrorIntro({cover:el,base:{wide:'intro/ink-wide.webp?v=d40008',wideTime:'intro/ink-wide-time.webp?v=4ae960',tall:'intro/ink-tall.webp?v=7d109c',tallTime:'intro/ink-tall-time.webp?v=706dc1'},onplay:seen,ondone(how){R.dataset.mirror=how;if(/[?&]intro=1/.test(location.search))document.title='Chad Prewett (opening: '+how+')';if(how==='end'||how==='skip')seen();off.forEach(f=>f())}});
+const m=window.MIRROR_RUN=MirrorIntro({cover:el,base:{wide:'intro/ink-wide.webp?v=cbd204',wideTime:'intro/ink-wide-time.webp?v=c89af8',tall:'intro/ink-tall.webp?v=dfb90c',tallTime:'intro/ink-tall-time.webp?v=8dd045',wideGlass:'intro/glass-wide.webp?v=8ce27f',tallGlass:'intro/glass-tall.webp?v=6843a3'},onplay:seen,ondone(how){R.dataset.mirror=how;if(/[?&]intro=1/.test(location.search))document.title='Chad Prewett (opening: '+how+')';if(how==='end'||how==='skip')seen();off.forEach(f=>f())}});
 on(el,'click',m.skip);on(window,'wheel',m.skip,{passive:true});on(window,'touchmove',m.skip,{passive:true});on(window,'scroll',()=>scrollY>8&&m.skip(),{passive:true});
 on(window,'keydown',e=>{if(['Escape',' ','Enter','ArrowDown','PageDown','End'].includes(e.key)){if(e.key===' '||e.key==='Enter')e.preventDefault();m.skip()}});
 on(window,'pointermove',e=>{if(R.classList.contains('mi-on'))e.stopImmediatePropagation()});   // the hero leans toward the mouse; hold that until it has landed
