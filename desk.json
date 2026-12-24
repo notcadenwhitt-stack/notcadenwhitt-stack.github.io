@@ -1,60 +1,57 @@
 [
  {
-  "name": "chromea",
-  "on": "macos-15",
-  "browser": "chrome",
-  "plays": [
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "shot"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "desk"
-   }
-  ]
- },
- {
-  "name": "chromeb",
+  "name": "chrhome",
   "on": "macos-latest",
   "browser": "chrome",
+  "flags": [
+   "--app=data:text/html,hi",
+   "--force-prefers-no-reduced-motion"
+  ],
   "plays": [
    {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
     "how": "film"
    },
    {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+    "how": "desk"
+   },
+   {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "film"
+   }
+  ]
+ },
+ {
+  "name": "chrstory",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "flags": [
+   "--app=data:text/html,hi",
+   "--force-prefers-no-reduced-motion"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
     "how": "film"
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "shot"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
     "how": "desk"
    }
   ]
  },
  {
-  "name": "chromegl",
+  "name": "safstory",
   "on": "macos-15",
-  "browser": "chrome",
-  "local": 1,
   "plays": [
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "shot",
-    "secs": 6
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+    "how": "film"
    }
   ]
  }

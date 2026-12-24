@@ -24,7 +24,7 @@ for(const [K,ns] of [[CanvasRenderingContext2D,['drawImage','createPattern','get
     threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Q, directory='site')).serve_forever, daemon=True).start()
 W, H = JOB.get('w', 1145), JOB.get('h', 640)
 LOOK = """const c=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}),e=c&&c.getExtension('WEBGL_debug_renderer_info');
-return{warn:window.__w,mirror:document.documentElement.dataset.mirror,title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
+return{still:matchMedia('(prefers-reduced-motion:reduce)').matches,warn:window.__w,mirror:document.documentElement.dataset.mirror,title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
 for n, p in enumerate(JOB['plays']):
     d = {'url': p['url'], 'how': p['how']}; R['plays'].append(d); name = f"{JOB['name']}-{n + 1}-{p['how']}"
     try:
