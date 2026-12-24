@@ -1,12 +1,29 @@
 [
 {
-"name": "moving",
-"device": "normal",
+"name": "trysmall",
+"device": "small",
+"try": 1,
 "modes": [
-"intro"
+"ends"
 ],
 "pages": [
-"home"
+"homenogl",
+"speaking",
+"home",
+"uniteus"
+]
+},
+{
+"name": "tryside",
+"device": "normal",
+"side": 1,
+"try": 1,
+"modes": [
+"tour"
+],
+"pages": [
+"speaking",
+"uniteus"
 ]
 }
 ]

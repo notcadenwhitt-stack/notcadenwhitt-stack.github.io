@@ -2,7 +2,7 @@ import json, sys, time, traceback
 import phone as M
 from phone import js, go, shot, swipe, tap, Film, sim, SIM
 JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try'))
-PATH = dict(home='?intro=0', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
+PATH = dict(home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
 def tour(p, d, n, q=''):
@@ -21,7 +21,7 @@ def film(p, d, n):
     d.update(js('return __probe.all()'))
 def ends(p, d, n):
     """First screen, middle with the bars tucked away, and the very end."""
-    go(PATH[p]); time.sleep(3); note(d, 'first', n); swipe(.46); time.sleep(1); note(d, 'middle', n); js('scrollTo(0,1e6)'); time.sleep(1.5); note(d, 'end', n)
+    go(PATH[p]); time.sleep(3); note(d, 'first', n); swipe(.46); time.sleep(1); note(d, 'middle', n); js('scrollTo(0,1e6)'); time.sleep(1.5); note(d, 'end', n); print('   first paint', js('return performance.getEntriesByType("paint").map(e=>Math.round(e.startTime))'), flush=True)
 def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror')})")
 def intro(p, d, n):
     for k, q in (('plays', 'intro=1&a'), ('skip', 'intro=1&b'), ('swipe', 'intro=1&c'), ('nogl', 'intro=1&nogl=1')):
