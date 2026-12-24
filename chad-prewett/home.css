@@ -52,7 +52,7 @@
   .wh-list h3{font-size:min(3.5vw,8.2svh,5rem)}
   .roll .wheel{height:calc(var(--hh) + 5*46svh);--hh:calc(100svh - 4.5rem)}
   .roll .wh-stage{position:sticky;top:4.5rem;height:var(--h)}
-  .roll .wh-list{position:absolute;left:var(--edge);margin:0;top:16svh;bottom:21svh;padding:0;overflow:hidden}
+  .roll .wh-list{position:absolute;left:var(--edge);margin:0;top:15svh;bottom:19.5svh;padding:0;overflow:hidden}
   .roll .wh-list li{position:absolute;inset:0 0 auto;margin:0;transform:translateY(var(--y,0));transition:transform 620ms var(--ease),opacity 260ms var(--ease)}
   .roll .wh-list .past,.roll .wh-list .off{opacity:0;pointer-events:none}
   .roll .wh-list h3{color:rgba(255,255,255,.62);transition:color 420ms var(--ease);cursor:pointer}

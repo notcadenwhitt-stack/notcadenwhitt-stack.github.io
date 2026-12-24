@@ -1,0 +1,68 @@
+/* The UniteUS page, in UniteUS's own colors and type. The menu and the ending stay Chad's.
+   Colors were read off uniteusmovement.com. Logo and type are the same files the home section uses (part-uniteus/brand/). */
+@font-face{font-family:"Unite";src:url(fonts/mona-sans-wide.woff2) format("woff2");font-weight:300 800;font-display:swap}
+.un{--uu-ink:#121417;--uu-off:#F2F2EE;--uu-gold:#C3A158;--uu-grey:#55585A;font-family:"Unite",var(--sans);font-weight:400;letter-spacing:-.01em;color:var(--uu-ink)}
+.un h1,.un h2{font-family:"Unite",var(--sans);font-weight:750;line-height:1;letter-spacing:-.012em;text-transform:uppercase}
+.un h2{font-size:clamp(1.625rem,1.1rem + 2.15vw,3.25rem);line-height:1.04}
+.un .in{width:100%;max-width:calc(var(--max) + 2*var(--edge));margin-inline:auto;padding-inline:var(--edge)}
+.un-off{background:var(--uu-off)}
+.un-ink{background:var(--uu-ink);color:var(--uu-off)}
+
+/* The opener: fills the screen under the menu. Words sit on the crowd's backs, hands and stage light stay clear above */
+.un-open{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 4.5rem);min-height:26rem;max-height:62rem;background:var(--uu-ink);color:var(--uu-off)}
+.un-pic{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.un-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,20,23,0) 34%,rgba(18,20,23,.62) 62%,rgba(18,20,23,.94) 88%),linear-gradient(250deg,rgba(18,20,23,.66),rgba(18,20,23,0) 34%)}
+.un-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
+.un-words{position:absolute;inset:auto 0 clamp(2rem,6.4svh,4.5rem)}
+.un-open h1{font-size:min(7.7vw,6.9rem);white-space:nowrap}
+.un-open .lead{margin-top:var(--s5);max-width:37rem;text-wrap:balance}
+
+/* The first night */
+.un-first{padding-block:clamp(3.5rem,10svh,7rem)}
+.un-first .in{display:grid;grid-template-columns:minmax(0,1fr) 22.375rem;gap:var(--s7) clamp(3rem,7vw,7rem);align-items:start}
+.un-first .tell{font-size:clamp(1.375rem,1rem + 1.15vw,2rem);font-weight:500;line-height:1.34;letter-spacing:-.018em;text-wrap:pretty}
+.un-first .tell+.tell{margin-top:var(--s5)}
+.un-first h2{margin-top:var(--s7);font-size:clamp(1.375rem,1.1rem + .85vw,1.875rem)}
+.un-first h2+p{margin-top:var(--s4);max-width:36rem}
+.un-first .link{display:inline-block;margin-top:var(--s4);padding-block:var(--s2)}
+.un-first figure img{width:100%;aspect-ratio:717/872;object-fit:cover;border-radius:var(--r)}
+.un figcaption{color:var(--uu-grey)}
+
+/* The campuses. This one holds under the menu while the gold fills in */
+.un-in{display:grid;align-content:center;padding-block:var(--s8)}
+.un-in .sub{margin-top:var(--s3);font-size:var(--t-lead);line-height:var(--lh-lead);color:#B9BBB8}
+.un-list{margin-top:var(--s5)}
+.un-list li{--p:1;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:var(--s2) var(--s6);align-items:center;height:clamp(3.75rem,10.4svh,6rem);padding-bottom:5px}
+.un-list li::before,.un-list li::after{content:"";position:absolute;left:0;bottom:0;width:100%}
+.un-list li::before{height:1px;background:#3A3D41}
+.un-list li::after{height:5px;background:var(--uu-gold);transform:scaleX(calc(var(--w)*var(--p)));transform-origin:0 50%}
+.un-list b{font-weight:700;font-size:clamp(1.25rem,.95rem + 1vw,1.875rem);line-height:1.1;letter-spacing:-.015em}
+.un-list span{color:#B9BBB8}
+.un-list i{text-align:right;font-style:normal;font-weight:700;font-size:clamp(1.25rem,.95rem + 1vw,1.875rem);line-height:1.1;font-variant-numeric:tabular-nums}
+@media (min-width:48rem) and (min-height:35rem) and (prefers-reduced-motion:no-preference){
+  .js .un-nights{height:calc(160svh - 4.5rem)}
+  .js .un-in{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
+}
+
+/* The talk */
+.un-talk{padding-block:clamp(3.5rem,11svh,6.5rem)}
+.un-talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5) var(--s8);align-items:start}
+.un-talk p{font-size:var(--t-lead);line-height:var(--lh-lead);text-wrap:pretty}
+.un-talk .link{display:inline-block;margin-top:var(--s4);padding-block:var(--s2)}
+.un .link{font-weight:600}
+
+@media (max-width:59.99rem){
+  .un-open{height:calc(100svh - 4rem)}
+  .un-first .in{grid-template-columns:minmax(0,1fr) minmax(0,18rem);gap:var(--s6)}
+}
+@media (max-width:47.99rem){
+  .un-pic{object-position:58% 0}
+  .un-open::after{background:linear-gradient(rgba(18,20,23,.5) 0,rgba(18,20,23,0) 22%,rgba(18,20,23,0) 40%,rgba(18,20,23,.72) 62%,rgba(18,20,23,.96) 86%)}
+  .un-logo{left:var(--edge);right:auto;top:1.75rem}
+  .un-open h1{font-size:min(11.6vw,5rem);white-space:normal}.un-open h1 span{display:block}
+  .un-open .lead{margin-top:var(--s4)}
+  .un-first .in,.un-talk .in{grid-template-columns:minmax(0,1fr)}
+  .un-first figure{max-width:22.375rem}
+  .un-list li{grid-template-columns:minmax(0,1fr) auto;align-content:center;height:auto;gap:var(--s1) var(--s4);padding-block:var(--s4) calc(var(--s4) + 5px)}
+  .un-list span{grid-row:2;font-size:1rem}.un-list i{grid-row:1/3;grid-column:2}
+}

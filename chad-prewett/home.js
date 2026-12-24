@@ -9,7 +9,7 @@ li.slice(0,3).forEach(l=>{const c=l.cloneNode(true);c.setAttribute('aria-hidden'
 // the lit sentence, one word at a time
 const lit=q('.lit');lit.setAttribute('aria-label',lit.textContent);lit.innerHTML=lit.textContent.split(' ').map(w=>`<i aria-hidden="true">${w}</i>`).join(' ');const words=[...lit.children];
 const layout=()=>{const roll=matchMedia('(min-width:60rem) and (min-aspect-ratio:3/2)').matches&&innerHeight>=560;R.classList.toggle('roll',roll);if(!roll){li.forEach(l=>{l.classList.remove('at','past','off');l.style.removeProperty('--y')});at=-1;return}at=-1;turn()};
-function place(){const b=box.getBoundingClientRect(),H=li.map(l=>l.firstElementChild.offsetHeight),P=li[at].offsetHeight-H[at],gap=innerHeight*.045;
+function place(){const b=box.getBoundingClientRect(),H=li.map(l=>l.firstElementChild.offsetHeight),P=li[at].offsetHeight-H[at],gap=innerHeight*.036;
   let y=0;li[at].style.setProperty('--y',y+'px');
   let u=y;for(let i=at-1;i>=0;i--){u-=H[i]+gap;li[i].style.setProperty('--y',u+'px')}
   let d=y+H[at]+P+gap*1.4;for(let i=at+1;i<li.length;i++){li[i].style.setProperty('--y',d+'px');li[i].classList.toggle('off',d+H[i]>b.height);d+=H[i]+gap}li[at].classList.remove('off')}
