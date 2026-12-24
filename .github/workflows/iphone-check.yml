@@ -32,11 +32,23 @@ jobs:
         run: sw_vers; sysctl -n hw.ncpu; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
       - name: Start the iPhone
         run: python3 sim.py boot "${{ matrix.job.device }}" & sleep 1
+      - id: kept
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/ap
+            ~/.appium
+            wda
+          key: appium-3-a
       - name: Get Appium
         run: |
-          npm i -g appium@3 --silent
-          appium driver install xcuitest
-          appium driver run xcuitest download-wda-sim --outdir="$PWD/wda" --platform=ios || true
+          if [ ! -x ~/ap/node_modules/.bin/appium ]; then
+            mkdir -p ~/ap && npm i --prefix ~/ap appium@3 --silent --no-audit --no-fund
+            PATH=~/ap/node_modules/.bin:$PATH
+            appium driver install xcuitest
+            appium driver run xcuitest download-wda-sim --outdir="$PWD/wda" --platform=ios || true
+          fi
+          PATH=~/ap/node_modules/.bin:$PATH
           ls wda || true
           nohup appium --port 4723 --log appium.log --log-level info > /dev/null 2>&1 &
       - name: Test
@@ -49,3 +61,24 @@ jobs:
           name: ${{ matrix.job.name }}
           path: out
           retention-days: 7
+  collect:
+    needs: safari
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Make everything small and put it on the results branch
+        run: |
+          rm -rf res && mkdir res
+          find all -name '*.jpg' -print0 | xargs -0 -P4 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=iw*0.5:-2" -q:v 4 "$o/$(basename "$1")"' _ {}
+          find all -name '*.mp4' -print0 | xargs -0 -P2 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=480:-2,fps=20" -an -c:v libx264 -crf 29 -preset fast "$o/$(basename "$1")"' _ {}
+          for f in all/*/results.json; do mkdir -p "res/$(basename "$(dirname "$f")")"; cp "$f" "res/$(basename "$(dirname "$f")")/"; done
+          du -sh res; cd res; git init -q -b out; git add -A
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "iPhone check results"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results

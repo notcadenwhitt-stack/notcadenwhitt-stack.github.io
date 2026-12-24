@@ -1,1 +1,134 @@
-[{"name":"spike","device":"normal","modes":["tour"],"pages":["home","book"]}]
+[
+{
+"name": "small",
+"device": "small",
+"modes": [
+"tour"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "normal",
+"device": "normal",
+"modes": [
+"tour"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "large",
+"device": "large",
+"modes": [
+"tour"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "taps",
+"device": "normal",
+"modes": [
+"taps"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "moving",
+"device": "normal",
+"modes": [
+"intro"
+],
+"pages": [
+"home"
+]
+},
+{
+"name": "film",
+"device": "normal",
+"modes": [
+"film"
+],
+"pages": [
+"home",
+"story",
+"level-up",
+"uniteus",
+"speaking"
+]
+},
+{
+"name": "sideways",
+"device": "normal",
+"modes": [
+"side"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "slow",
+"device": "normal",
+"modes": [
+"slow"
+],
+"pages": [
+"home",
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch"
+]
+},
+{
+"name": "still",
+"device": "normal",
+"modes": [
+"still"
+],
+"pages": [
+"home",
+"story",
+"level-up"
+]
+}
+]
