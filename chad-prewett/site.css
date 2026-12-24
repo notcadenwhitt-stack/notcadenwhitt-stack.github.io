@@ -1,0 +1,52 @@
+/* Page layouts for the site. Parts are in base.css, values in tokens.css. */
+.two-col{display:grid;grid-template-columns:5fr 7fr;gap:var(--s7) var(--s9);align-items:center}
+.two-col.flip{grid-template-columns:7fr 5fr}
+.head{max-width:44rem;margin-bottom:var(--s7)}
+.head .lead,.stack>.lead{margin-top:var(--s5)}
+.stack>*+*{margin-top:var(--s5)}
+.stack>h2+*{margin-top:var(--s5)}
+.stack>.link{display:inline-block}
+.stack p{max-width:var(--measure)}
+.portrait{aspect-ratio:4/5}.wide-photo{aspect-ratio:3/2}
+.said{padding-left:var(--s5);border-left:3px solid var(--ink)}
+.on-pond .said{border-color:var(--mist)}
+
+/* mirror tool */
+.mirror-tool{display:grid;grid-template-columns:5fr 6fr;gap:var(--s7) var(--s9);align-items:center}
+.mirror-tool .mirror{min-height:36rem;text-align:left}
+.mirror-tool .field{max-width:30rem;margin-top:var(--s6)}
+.mirror-tool .wipe{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:baseline;margin-top:var(--s3)}
+
+/* questions */
+.asks{border-top:1px solid var(--line-pond)}
+.asks details{border-bottom:1px solid var(--line-pond)}
+.asks summary{display:grid;grid-template-columns:1fr auto;gap:var(--s5);align-items:center;padding-block:var(--s5);font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(1.5rem,1.1rem + 1.7vw,2.5rem);line-height:1.12;letter-spacing:-.018em;cursor:pointer;list-style:none;text-wrap:balance}
+.asks summary::-webkit-details-marker{display:none}
+.asks summary::after{content:"";width:1.25rem;height:1.25rem;background:linear-gradient(var(--lamp),var(--lamp)) center/100% 2px no-repeat,linear-gradient(var(--lamp),var(--lamp)) center/2px 100% no-repeat}
+.asks details[open] summary::after{background:linear-gradient(var(--lamp),var(--lamp)) center/100% 2px no-repeat}
+.asks .a{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5) var(--s8);align-items:center;padding-bottom:var(--s7)}
+.asks .a .hand{transform:rotate(-2deg)}
+@media (hover:hover){.asks summary:hover{color:var(--mist)}}
+
+/* pond band with the crowd */
+.band{position:relative;isolation:isolate;overflow:hidden;background:var(--pond);color:#fff}
+.band>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,37,43,.96) 0,rgba(8,37,43,.9) 44%,rgba(8,37,43,.42) 100%)}
+.band .stack{max-width:38rem}
+
+.talks a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s2) var(--s6);align-items:baseline}
+.watch li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s6);align-items:center;padding-block:var(--s5);border-bottom:1px solid var(--line)}
+.watch{border-top:1px solid var(--line)}
+.watch h3{font-size:1.375rem}
+.praise{display:grid;grid-template-columns:7fr 5fr;gap:var(--s7) var(--s9);align-items:start}
+.praise>.quote p{font-size:clamp(1.75rem,1.2rem + 2.2vw,3rem);line-height:1.16;letter-spacing:-.02em}
+.praise .side{display:grid;gap:var(--s7)}
+.foot{background:var(--pond);color:#fff;padding-block:var(--s8) var(--s6)}
+.foot .wrap{display:grid;grid-template-columns:1fr auto auto;gap:var(--s6) var(--s9);align-items:start}
+.foot .name{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);line-height:1}
+.foot ul{display:grid;gap:var(--s2)}
+.foot li a{display:inline-block;padding-block:var(--s2);color:#fff;text-decoration:none}
+@media (hover:hover){.foot li a:hover{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.35em}}
+.foot .small{grid-column:1/-1;padding-top:var(--s5);border-top:1px solid var(--line-pond);color:var(--mist)}
+@media (max-width:59.99rem){.two-col,.two-col.flip,.mirror-tool,.praise,.asks .a{grid-template-columns:minmax(0,1fr)}.mirror-tool .mirror{min-height:24rem}.portrait{aspect-ratio:4/3.6}.two-col.flip>:last-child{order:-1}}
+@media (max-width:47.99rem){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}.watch li{grid-template-columns:1fr}.band::before{background:rgba(8,37,43,.86)}}

@@ -1,0 +1,58 @@
+/* Chad Prewett design tokens. The site and the design page both read this one file. */
+@font-face{font-family:"Besley";src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Covered By Your Grace";src:url(fonts/covered-by-your-grace.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* Color: the five */
+  --pond:#08252B;      /* dark sections, header, footer */
+  --barn:#C43D28;      /* anything you press, and marker handwriting */
+  --lamp:#F3D08A;      /* small lights on pond: keyboard ring, open marks */
+  --glass:#EAF1F0;     /* the mirror, quiet sections */
+  --paper:#FBFCFB;     /* page */
+  /* Color: working shades of those five */
+  --ink:#12211F;       /* text on paper and glass */
+  --steel:#4F6265;     /* second text on paper and glass */
+  --mist:#C9D8D8;      /* second text on pond */
+  --barn-deep:#A5301E; /* barn, pressed or hovered */
+  --marker:var(--barn);       /* handwriting on glass and paper */
+  --marker-pond:#E4604A;     /* handwriting on pond, brightened to read */
+  --pond-up:#12363D;   /* cards on pond */
+  --line:#CBD8D7;      /* hairlines on paper and glass */
+  --line-field:#6E8285;/* form field borders */
+  --line-pond:#2A4B51; /* hairlines on pond */
+
+  /* Type */
+  --serif:"Besley",Rockwell,Georgia,serif;
+  --sans:"Libre Franklin",Arial,sans-serif;
+  --hand:"Covered By Your Grace","Segoe Print",cursive;
+  --t-display:clamp(2.875rem,1.55rem + 5.2vw,6rem);  /* 46 phone, 93 laptop */
+  --t-hero:min(4.5rem,calc((100vw - 2*var(--edge))/9.1)); /* two lines, never wraps: 39 phone */
+  --t-hero-wide:min(4.5rem,calc((54vw - var(--edge) - 2rem)/9.1)); /* 70 laptop */
+  --t-h2:clamp(2.125rem,1.62rem + 2.1vw,3.5rem);     /* 34 phone, 55 laptop */
+  --t-h3:clamp(1.5rem,1.38rem + .5vw,1.875rem);      /* 24 phone, 29 laptop */
+  --t-lead:clamp(1.1875rem,1.14rem + .2vw,1.3125rem);/* 19 phone, 21 laptop */
+  --t-body:clamp(1.0625rem,1.04rem + .1vw,1.125rem); /* 17 phone, 18 laptop */
+  --t-small:.9375rem;                                /* 15 */
+  --t-hand:clamp(1.875rem,1.6rem + 1.1vw,2.75rem);   /* 30 phone, 41 laptop */
+  --lh-display:.98; --lh-h2:1.06; --lh-h3:1.18; --lh-lead:1.5; --lh-body:1.6; --lh-hand:1.12;
+  --w-head:700; --w-body:400; --w-strong:650;
+  --track-display:-.03em; --track-h2:-.022em; --track-h3:-.012em;
+
+  /* Space: everything is one of these */
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem;
+  --s6:2rem; --s7:3rem; --s8:4rem; --s9:6rem; --s10:8rem;
+  --section:clamp(4rem,2.6rem + 5.6vw,8rem);         /* 64 phone, 118 laptop */
+  --edge:clamp(1.25rem,-.35rem + 6.4vw,5rem);        /* 20 phone, 80 laptop */
+  --gutter:clamp(1rem,.7rem + 1.2vw,1.5rem);
+  --max:77.5rem;                                     /* 1240 */
+  --measure:36rem;                                   /* longest text line */
+
+  /* Corners, lines, the bevel */
+  --r:6px;
+  --bevel-gap:10px;
+  --bevel:rgba(255,255,255,.62);
+
+  /* Motion */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --quick:160ms; --settle:520ms; --write:1100ms;
+}
