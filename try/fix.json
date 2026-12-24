@@ -67,5 +67,31 @@
     "  let down=null,from=[0,0],slide=false;\n  // a finger that starts sideways holds the page still until it lifts, so a crooked slide keeps following\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];from=[q.clientX,q.clientY];slide=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-from[0]),b=Math.abs(q.clientY-from[1]);if(a>6&&a>b)slide=true;if(slide&&e.cancelable)e.preventDefault()},{passive:false});\n"
    ]
   ]
+ },
+ "dots": {
+  "uniteus-page.css": [
+   [
+    "@media (min-width:43.75rem){\n  .um-stage{display:grid",
+    "@media (min-width:43.75rem),(min-width:35rem) and (orientation:landscape){\n  .um-stage{display:grid"
+   ],
+   [
+    "padding:.4rem .55rem;font-size:.8125rem;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}.um-card",
+    "padding:.4rem .55rem;font-size:min(.8125rem,9.4cqw);font-weight:750;line-height:1.05;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase}.um-card"
+   ],
+   [
+    "  .um-card b{padding:.7rem .85rem;font-size:clamp(.9375rem,1.65vw,1.5rem)}",
+    "  .um-card b{padding:min(.7rem,5cqw) min(.85rem,6cqw);font-size:min(clamp(.9375rem,1.65vw,1.5rem),9.4cqw)}"
+   ],
+   [
+    ".um-card{position:absolute;",
+    ".um-card{container-type:inline-size;position:absolute;"
+   ]
+  ],
+  "campus-map.js": [
+   [
+    "  let down=null;\n",
+    "  let down=null,from=[0,0],slide=false;\n  // a finger that starts sideways holds the page still until it lifts, so a crooked slide keeps following\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];from=[q.clientX,q.clientY];slide=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-from[0]),b=Math.abs(q.clientY-from[1]);if(a>6&&a>b)slide=true;if(slide&&e.cancelable)e.preventDefault()},{passive:false});\n"
+   ]
+  ]
  }
 }
