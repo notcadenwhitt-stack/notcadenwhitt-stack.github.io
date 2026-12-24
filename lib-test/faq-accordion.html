@@ -42,8 +42,12 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font:600 18px/1.35 var(--font-body)}
   summary::-webkit-details-marker{display:none}
   summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius)}
-  summary .ic{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:var(--radius);display:grid;place-items:center;transition:transform .25s, background .25s}
-  details[open] summary .ic{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
+  summary .ic{flex:none;width:32px;height:32px;border:1px solid var(--line);border-radius:var(--radius);position:relative;transition:background .25s,border-color .25s}
+  
+  summary .ic::before,summary .ic::after{content:"";position:absolute;left:9px;top:14px;width:12px;height:2px;background:currentColor;transition:transform .25s}
+  summary .ic::after{transform:rotate(90deg)}
+  details[open] summary .ic::after{transform:none}
+  details[open] summary .ic{background:var(--accent);border-color:var(--accent);color:#fff}
   details .a{padding:0 48px 20px 0;color:var(--muted)}
   details[open] .a{animation:drop .25s ease}
   @keyframes drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -52,11 +56,11 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
 <section><div class="wrap faq">
   <div class="intro"><div class="eyebrow">Questions</div><h2>Before we visit.</h2><p>Still wondering about something? Just call or text us.</p><a class="btn" href="#quote">Get a free quote</a></div>
   <div class="list">
-    <details open><summary>How much does a typical job cost?<span class="ic" aria-hidden="true">+</span></summary><div class="a">Most of our jobs land between $3,000 and $15,000. The price guide above gets you close, and the free visit gets you an exact number.</div></details>
-    <details><summary>How soon can you start?<span class="ic" aria-hidden="true">+</span></summary><div class="a">Usually within three weeks of saying yes. Small repairs often fit in the same week.</div></details>
-    <details><summary>Are you licensed and insured?<span class="ic" aria-hidden="true">+</span></summary><div class="a">Yes, both. We are happy to send proof before we start.</div></details>
-    <details><summary>Do I need to be home while you work?<span class="ic" aria-hidden="true">+</span></summary><div class="a">Only for the first walk-through. After that we text you photos at the end of each day.</div></details>
-    <details><summary>What happens to the mess?<span class="ic" aria-hidden="true">+</span></summary><div class="a">We haul it all away and clean up every day. You will not be living in a job site.</div></details>
+    <details open><summary>How much does a typical job cost?<span class="ic" aria-hidden="true"></span></summary><div class="a">Most of our jobs land between $3,000 and $15,000. The price guide above gets you close, and the free visit gets you an exact number.</div></details>
+    <details><summary>How soon can you start?<span class="ic" aria-hidden="true"></span></summary><div class="a">Usually within three weeks of saying yes. Small repairs often fit in the same week.</div></details>
+    <details><summary>Are you licensed and insured?<span class="ic" aria-hidden="true"></span></summary><div class="a">Yes, both. We are happy to send proof before we start.</div></details>
+    <details><summary>Do I need to be home while you work?<span class="ic" aria-hidden="true"></span></summary><div class="a">Only for the first walk-through. After that we text you photos at the end of each day.</div></details>
+    <details><summary>What happens to the mess?<span class="ic" aria-hidden="true"></span></summary><div class="a">We haul it all away and clean up every day. You will not be living in a job site.</div></details>
   </div>
 </div></section>
 </body></html>
