@@ -1,38 +1,16 @@
 [
  {
-  "name": "lusmall",
-  "device": "small",
-  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
-  "modes": [
-   "walk"
-  ],
-  "pages": [
-   "level-up",
-   "level-up:2"
-  ]
- },
- {
-  "name": "lunormal",
+  "name": "spotorder",
   "device": "normal",
-  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
+  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
-   "walk"
+   "spotonly"
   ],
   "pages": [
-   "level-up",
-   "level-up:2"
-  ]
- },
- {
-  "name": "lularge",
-  "device": "large",
-  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
-  "modes": [
-   "walk"
-  ],
-  "pages": [
-   "level-up",
-   "level-up:2"
+   "watch",
+   "home",
+   "watch:2",
+   "home:2"
   ]
  }
 ]
