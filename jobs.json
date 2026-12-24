@@ -1,44 +1,26 @@
 [
  {
-  "name": "mnsmall",
-  "device": "small",
-  "ref": "d5fad8db81c2e8f9323e45195f89cfae81e0ad42",
-  "modes": [
-   "menus"
-  ],
-  "pages": [
-   "level-up",
-   "uniteus",
-   "home",
-   "speaking"
-  ]
- },
- {
-  "name": "mnnormal",
+  "name": "spotnormal",
   "device": "normal",
   "ref": "d5fad8db81c2e8f9323e45195f89cfae81e0ad42",
   "modes": [
-   "menus"
+   "spotonly"
   ],
   "pages": [
-   "level-up",
-   "uniteus",
    "home",
-   "speaking"
+   "watch"
   ]
  },
  {
-  "name": "mnlarge",
-  "device": "large",
+  "name": "spotsmall",
+  "device": "small",
   "ref": "d5fad8db81c2e8f9323e45195f89cfae81e0ad42",
   "modes": [
-   "menus"
+   "spotonly"
   ],
   "pages": [
-   "level-up",
-   "uniteus",
    "home",
-   "speaking"
+   "watch"
   ]
  }
 ]

@@ -170,7 +170,15 @@ def player(p, d, n):
 def menus(p, d, n):
     """The strip behind the clock and the menu: at the top, open, and after a swipe."""
     go(PATH[p]); time.sleep(3); note(d, 'top', n); menu(d, n); swipe(.46); swipe(.46); time.sleep(1); note(d, 'down', n); swipe(.3, False); time.sleep(1); d['menu-tap-down'] = tap('.menu', scroll=False); time.sleep(1); note(d, 'menu-down', n)
-MODES = dict(menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def spotonly(p, d, n):
+    """A Spotify episode: one tap on the row, then, if it waits, one tap on Spotify's own play button."""
+    c = "()=>{const f=document.querySelector('.dk-spot iframe');return{cls:document.querySelector('.deck').className,say:document.querySelector('.dk-say').textContent,clock:document.querySelector('.dk-clock b').textContent,frame:f?(r=>[r.left,r.top,r.width,r.height].map(Math.round))(f.getBoundingClientRect()):null}}"
+    go(PATH[p]); time.sleep(3); b = js("return JSON.parse(document.querySelector('.dk-data').textContent).findIndex(e=>!e.audio)")
+    with Film(n + 'spotify'): d['row-tap'] = tap('.tr', b); time.sleep(12)
+    note(d, 'after-row', n, c); f = d['after-row']['extra']['frame']
+    if f: M.press(f[0] + f[2] - 21 + M.OFF[0], f[1] + f[3] - 26 + M.OFF[1]); time.sleep(6); note(d, 'after-press', n, c); time.sleep(3); note(d, 'after-press-3s', n, c)
+    d['x-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
+MODES = dict(spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
