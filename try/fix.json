@@ -31,5 +31,19 @@
     "{rootMargin:'0px 0px -28% 0px',threshold:Array.from({length:21}"
    ]
   ]
+ },
+ "map": {
+  "uniteus-page.css": [
+   [
+    ".um[data-names=list] button{",
+    "@media (max-width:24.4rem){.um[data-names=list] .um-stage ol{grid-template-columns:7.1rem 6rem 1fr}}\n.um[data-names=list] button{"
+   ]
+  ],
+  "campus-map.js": [
+   [
+    "(w<1000&&h>w*.8)",
+    "(w<1000&&innerHeight>w*.8)"
+   ]
+  ]
  }
 }

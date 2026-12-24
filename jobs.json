@@ -1,38 +1,29 @@
 [
  {
-  "name": "lussmall",
+  "name": "mapfix",
   "device": "small",
   "ref": "98c697786b0c5d21ed9b51628ff8798f8f92b9bd",
   "site": "site/chad-prewett",
   "modes": [
-   "sect"
+   "cmap"
   ],
   "pages": [
-   "level-up"
-  ]
+   "map"
+  ],
+  "fix": "map"
  },
  {
-  "name": "lusnormal",
-  "device": "normal",
+  "name": "mapsideagain",
+  "device": "small",
+  "side": true,
   "ref": "98c697786b0c5d21ed9b51628ff8798f8f92b9bd",
   "site": "site/chad-prewett",
   "modes": [
-   "sect"
+   "cmap"
   ],
   "pages": [
-   "level-up"
-  ]
- },
- {
-  "name": "luslarge",
-  "device": "large",
-  "ref": "98c697786b0c5d21ed9b51628ff8798f8f92b9bd",
-  "site": "site/chad-prewett",
-  "modes": [
-   "sect"
+   "map"
   ],
-  "pages": [
-   "level-up"
-  ]
+  "fix": "map"
  }
 ]
