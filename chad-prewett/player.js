@@ -1,8 +1,8 @@
 /* The podcast player. The time tape is drawn from the real place in the episode. It is a ruler, not a waveform: nothing here pretends to be the sound. */
 document.querySelectorAll('.listen').forEach(S=>{
-const q=s=>S.querySelector(s),E=JSON.parse(q('.dk-data').textContent),deck=q('.deck'),tape=q('.dk-tape'),cv=tape.firstElementChild,cx=cv.getContext('2d'),say=q('.dk-say'),map=q('.dk-map'),rate=q('.dk-rate'),rows=[...S.querySelectorAll('.queue a')],base=q('.dk-art img').src.replace(/[^/]+$/,''),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const q=s=>S.querySelector(s),E=JSON.parse(q('.dk-data').textContent),deck=q('.deck'),tape=q('.dk-tape'),cv=tape.firstElementChild,cx=cv.getContext('2d'),say=q('.dk-say'),map=q('.dk-map'),rate=q('.dk-rate'),rows=[...S.querySelectorAll('.tr')],wrap=q('.dk-wrap'),bar=()=>document.querySelector('.top').offsetHeight,base=q('.dk-art img').src.replace(/[^/]+$/,''),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmt=t=>{t=Math.max(0,t);const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60|0).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
-let n=0,e=E[0],pos=e.start,want=false,live=false,speed=1,eng=null,raf=0,shown=pos;
+let n=-1,e=E[0],pos=e.start,want=false,live=false,speed=1,eng=null,raf=0,shown=pos;
 const css=k=>getComputedStyle(S).getPropertyValue(k).trim(),INK={hi:'#fff',mid:css('--mist'),low:'#48666B',red:css('--barn'),lamp:css('--lamp')};
 // Two ways to play: the show's own audio file, or Spotify's player with Spotify's own controls
 function fileEngine(){const a=new Audio();a.preload='metadata';a.src=e.audio;a.playbackRate=speed;const me=e;let first=true;
@@ -16,16 +16,26 @@ function spotEngine(){const box=q('.dk-spot');box.hidden=false;const slot=docume
   return{play(){go(()=>{begun?c.resume():(c.play(),at>2&&setTimeout(()=>c.seek(Math.round(at)),900))})},pause(){c&&c.pause();state(false)},seek(t){at=t;stamp=performance.now();if(begun)c.seek(Math.round(t))},rate(){},now:()=>run?at+(performance.now()-stamp)/1e3:at,kill(){dead=true;try{c&&c.destroy()}catch(_){}box.replaceChildren();box.hidden=true}}}
 function note(t){say.textContent=t}
 function fail(){want=false;state(false);note('It won’t play here.');deck.classList.add('lost')}
-function state(p){live=p;deck.classList.toggle('live',p);q('.dk-play').setAttribute('aria-label',p?'Pause':'Play');rows.forEach((r,i)=>r.classList.toggle('live',p&&i===n));note('');if(p)tick();
+function state(p){live=p;deck.classList.toggle('live',p);q('.dk-play').setAttribute('aria-label',p?'Pause':'Play');note('');if(p)tick();
   if(p&&'mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Chad Prewett on '+e.show,artwork:[{src:base+e.art}]});const M=navigator.mediaSession;M.setActionHandler('play',play);M.setActionHandler('pause',pause);M.setActionHandler('seekbackward',()=>jump(pos-15));M.setActionHandler('seekforward',()=>jump(pos+30))}}
 function play(){want=true;deck.classList.remove('lost');if(!eng)eng=e.audio?fileEngine():spotEngine();note('Loading');eng.play()}
 function pause(){want=false;eng&&eng.pause()}
 function jump(t){pos=Math.min(e.len-1,Math.max(0,t));eng&&eng.seek(pos);glide()}
-function load(i,go){if(i===n&&eng){live?pause():play();return}eng&&eng.kill();eng=null;live=false;n=i;e=E[i];pos=e.start;deck.classList.remove('live','lost');
+// Pick an episode: its row opens into the player, right where it was. Close puts the row back.
+function open(i){if(i===n){live||play();return}
+  const row=rows[i],at=row.getBoundingClientRect().top,h=row.offsetHeight;stop();n=i;e=E[i];pos=shown=e.start;
   const im=q('.dk-art img'),nu=im.cloneNode();nu.src=base+e.art;im.replaceWith(nu);
   q('.dk-show').firstChild.data=e.show;q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
   const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
-  if(!RM){const t=q('.dk-t');t.classList.remove('swap');t.offsetWidth;t.classList.add('swap')}marks();rows.forEach((r,j)=>{r.classList.toggle('on',j===n);r.classList.remove('live');j===n?r.setAttribute('aria-current','true'):r.removeAttribute('aria-current')});shown=pos;paint();if(go)play()}
+  row.parentNode.classList.add('open');row.after(wrap);wrap.hidden=false;marks();size();
+  scrollBy({top:wrap.getBoundingClientRect().top-at,behavior:'instant'}); // a player that closed above must not shift the page
+  if(!RM)wrap.animate([{height:h+'px',opacity:.2},{height:wrap.offsetHeight+'px',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+  q('.dk-play').focus({preventScroll:true});play();
+  const see=()=>{if(n!==i)return;const r=deck.getBoundingClientRect(),lo=bar()+12,over=Math.min(r.bottom-innerHeight+12,r.top-lo),d=r.top<lo?r.top-lo:over>0?over:0;if(Math.abs(d)>1)scrollBy({top:d,behavior:RM?'instant':'smooth'})};RM?see():setTimeout(see,430)}
+function stop(){cancelAnimationFrame(raf);want=false;live=false;if(eng)eng.kill();eng=null;note('');deck.classList.remove('live','lost');q('.dk-play').setAttribute('aria-label','Play');if(n>=0)rows[n].parentNode.classList.remove('open');wrap.hidden=true}
+function close(){if(n<0)return;const row=rows[n],li=row.parentNode,h=wrap.offsetHeight;stop();n=-1;
+  if(!RM)li.animate([{height:h+'px'},{height:row.offsetHeight+'px'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'});
+  row.focus({preventScroll:true});const y=row.getBoundingClientRect().top;if(y<bar()||y>innerHeight-row.offsetHeight)scrollBy({top:y-bar()-24,behavior:RM?'instant':'smooth'})}
 // The whole episode in one bar, with a button at each chapter
 function marks(){map.querySelectorAll('button').forEach(b=>b.remove());e.ch.forEach(([t,l])=>{const b=document.createElement('button');b.type='button';b.style.left=t/e.len*100+'%';b.setAttribute('aria-label',l+', '+fmt(t));b.dataset.l=fmt(t)+'  '+l;if(t/e.len>.55)b.className='r';b.onclick=v=>{v.stopPropagation();jump(t);if(!live)play()};map.append(b)})}
 map.addEventListener('click',v=>{const r=map.getBoundingClientRect();jump((v.clientX-r.left)/r.width*e.len)});
@@ -48,5 +58,6 @@ tape.addEventListener('keydown',v=>{const k={ArrowLeft:-5,ArrowRight:5,PageDown:
 q('.dk-play').onclick=()=>live||want&&!deck.classList.contains('lost')?pause():play();
 S.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>jump(pos+ +b.dataset.skip));
 rate.onclick=()=>{speed=speed===1?1.25:speed===1.25?1.5:speed===1.5?2:1;rate.textContent=speed+'x';rate.setAttribute('aria-label','Speed, '+speed+' times');eng&&eng.rate(speed)};
-rows.forEach((r,i)=>{r.setAttribute('role','button');r.onclick=v=>{v.preventDefault();load(i,true)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
-new ResizeObserver(size).observe(tape);load(0,false);document.fonts&&document.fonts.ready.then(paint)});
+rows.forEach((r,i)=>{r.setAttribute('role','button');r.setAttribute('aria-label','Play '+E[i].title+', '+E[i].show);r.onclick=v=>{v.preventDefault();open(i)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
+q('.dk-x').onclick=close;deck.addEventListener('keydown',v=>{if(v.key==='Escape')close()});
+new ResizeObserver(()=>{if(n>=0)size()}).observe(tape)});
