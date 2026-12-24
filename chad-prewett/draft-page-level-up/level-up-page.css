@@ -16,7 +16,7 @@
 
 /* The opener: Chad and the room, with the date bar sitting under it on the first screen */
 .lu-open{overflow:hidden;background:var(--lu-black);height:calc(100svh - 4.5rem - var(--lu-bar));min-height:27rem;max-height:62rem}
-.lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 22%}
+.lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 30%}
 .lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.9) 32%,rgba(5,5,6,.42) 50%,rgba(5,5,6,0) 64%)}
 .lu-open .lu-in{position:relative;z-index:1;height:100%;display:grid;align-items:center}
 .lu-copy{width:min(46vw,46rem)}
