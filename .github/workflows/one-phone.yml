@@ -18,7 +18,7 @@ jobs:
         run: sw_vers; sysctl -n hw.ncpu; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ fromJSON(inputs.job).ref || 'main' }}
           path: site
           sparse-checkout: chad-prewett/draft-site
       - name: Get the thumb (WebDriverAgent)

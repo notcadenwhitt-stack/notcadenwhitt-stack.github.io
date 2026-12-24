@@ -1,72 +1,10 @@
 {
  "": {},
- "decode": {
-  "mirror.js": [
+ "arena": {
+  "home.js": [
    [
-    "if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');",
-    "await Promise.race([Promise.all(got.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,1500))]);if(state!=='wait')return;if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');"
-   ]
-  ]
- },
- "fresh": {
-  "mirror.js": [
-   [
-    "if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');",
-    "const own=await Promise.race([Promise.all([crowd,chad].map(async i=>{const c=new Image;c.src=i.currentSrc||i.src;await c.decode();return c})),new Promise(r=>setTimeout(r,1500))]).catch(()=>null);if(state!=='wait')return;S0=own;if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');"
-   ],
-   [
-    "let gl,cv,S,",
-    "let S0,gl,cv,S,"
-   ],
-   [
-    "x.drawImage(crowd,",
-    "x.drawImage(S0?S0[0]:crowd,"
-   ],
-   [
-    "y.drawImage(chad,",
-    "y.drawImage(S0?S0[1]:chad,"
-   ]
-  ]
- },
- "solid": {
-  "mirror.js": [
-   [
-    "window.MirrorIntro=o=>{",
-    "// A photo can be loaded and still draw as nothing in Safari. So draw it once into a plain canvas, look, and try again until it is really there.\nconst solid=async i=>{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});for(let n=0;n<30;n++){x.drawImage(i,0,0);if(x.getImageData(0,h>>1,w,1).data.some(v=>v))return c;await new Promise(r=>setTimeout(r,50))}return null};\nwindow.MirrorIntro=o=>{"
-   ],
-   [
-    "if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');",
-    "const firm=await Promise.all(got.map(solid));if(state!=='wait')return;if(!firm.every(Boolean))return finish('photos');if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');"
-   ],
-   [
-    "build(...got,name)",
-    "build(...firm,name)"
-   ],
-   [
-    "k=Math.max(W/crowd.naturalWidth,H/crowd.naturalHeight)*1.08,cw=crowd.naturalWidth*k,chh=crowd.naturalHeight*k",
-    "k=Math.max(W/crowd.width,H/crowd.height)*1.08,cw=crowd.width*k,chh=crowd.height*k"
-   ],
-   [
-    "r=chad.getBoundingClientRect()",
-    "r=$('.h2-chad img').getBoundingClientRect()"
-   ]
-  ],
-  "crowd.js": [
-   [
-    "const gl=cv.getContext('webgl'",
-    "// A photo can be loaded and still draw as nothing in Safari. So draw it once into a plain canvas, look, and try again until it is really there.\nconst solid=async i=>{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});for(let n=0;n<30;n++){x.drawImage(i,0,0);if(x.getImageData(0,h>>1,w,1).data.some(v=>v))return c;await new Promise(r=>setTimeout(r,50))}return null};\nconst gl=cv.getContext('webgl'"
-   ],
-   [
-    "const start=()=>{",
-    "const start=pic=>{"
-   ],
-   [
-    "gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,tex);",
-    "gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,pic);"
-   ],
-   [
-    "tex.onload=()=>{try{start();ok()}catch(e){no(e)}}",
-    "tex.onload=async()=>{try{const pic=await solid(tex);if(!pic)throw'the photo never drew';start(pic);ok()}catch(e){no(e)}}"
+    "function load(){const w=pic.naturalWidth,h=pic.naturalHeight;if(!w)return;\n  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pic);",
+    "// A photo can be loaded and still draw as nothing in Safari, so use a copy that is known to be there (same as crowd.js)\nconst solid=async i=>{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});for(let n=0;n<30;n++){x.drawImage(i,0,0);if(x.getImageData(0,h>>1,w,1).data.some(v=>v))return c;await new Promise(r=>setTimeout(r,50))}return null};\nasync function load(){const w=pic.naturalWidth,h=pic.naturalHeight;if(!w)return;const real=await solid(pic);if(!real)return;\n  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,real);"
    ]
   ]
  }

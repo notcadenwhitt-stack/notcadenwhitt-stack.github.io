@@ -1,36 +1,52 @@
 [
  {
-  "name": "r2mirror",
+  "name": "warm6",
   "device": "normal",
   "modes": [
-   "mirrors",
-   "intro"
+   "tour"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 5
- },
- {
-  "name": "r2mirrorlarge",
-  "device": "large",
-  "modes": [
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 4
- },
- {
-  "name": "r2film",
-  "device": "normal",
-  "modes": [
-   "film"
-  ],
-  "pages": [
+   "book",
    "home",
-   "story"
+   "home:2",
+   "homenogl"
   ]
+ },
+ {
+  "name": "warm5",
+  "device": "normal",
+  "ref": "99b4ed79b3ab1f83cb7aa7adb626860d9438f744",
+  "modes": [
+   "tour"
+  ],
+  "pages": [
+   "book",
+   "home",
+   "home:2",
+   "homenogl"
+  ]
+ },
+ {
+  "name": "arena",
+  "device": "normal",
+  "modes": [
+   "arena"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 6
+ },
+ {
+  "name": "arenafix",
+  "device": "normal",
+  "fix": "arena",
+  "modes": [
+   "arena"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 6
  }
 ]

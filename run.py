@@ -45,6 +45,13 @@ def mirrors(p, d, n):
         with Film(n + f'{i}'):
             go(f'?intro=1&n={i}', None); time.sleep(11)
         stage(d, f'{i}-end', n)
+def arena(p, d, n):
+    """The UniteUS lights on home, over and over, coming down to them the way a thumb would."""
+    for i in range(JOB.get('times', 6)):
+        again(PATH[p] + f'&n={i}'); time.sleep(2.5)
+        at = js("return Math.round(document.querySelector('.uu').getBoundingClientRect().top+scrollY)")
+        for y in (at - 1500, at - 700, at + 120, at + 420): js('scrollTo({top:arguments[0],behavior:"instant"})', y); time.sleep(1.1)
+        note(d, f'{i}', n, "()=>{const b=document.querySelector('.uu canvas'),i=document.querySelector('.uu img');return{lit:!!document.querySelector('.uu .lit,.lit'),canvas:b&&b.className,photo:i&&[i.complete,i.naturalWidth]}}")
 def still(p, d, n): tour(p, d, n); d['on'] = js("return matchMedia('(prefers-reduced-motion:reduce)').matches")
 def slow(p, d, n):
     go('__blank'); time.sleep(.5); M.pace['on'] = True
@@ -93,7 +100,7 @@ def t_watch(d, n):
     c = "()=>({cls:document.querySelector('.cine').className,clock:document.querySelector('.cv-clock').textContent,say:document.querySelector('.cv-say').textContent})"
     d['play-tap'] = tap('.cv-go'); time.sleep(9); note(d, 'video', n, c); time.sleep(2); note(d, 'video-2s-later', n, c); d['moment-tap'] = tap('.cv-m button', 1); time.sleep(4); note(d, 'moment', n, c); d['row-tap'] = tap('.cv-row .cr', 2); time.sleep(7); note(d, 'swapped', n, c); podcast(d, n)
 def taps(p, d, n): go(PATH[p]); time.sleep(3); globals().get('t_' + p, menu)(d, n); d.update(js('return __probe.all()'))
-MODES = dict(tour=tour, film=film, intro=intro, mirrors=mirrors, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -106,7 +113,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        t = time.time(); d = R['pages'].setdefault(f'{p}-{mode}', {}); n = f'{D}-{p}-' + ('' if mode in ('tour', 'side') else mode + '-'); k = len(M.loads)
+        t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
         except Exception as e: traceback.print_exc(); d['error'] = str(e); shot(n + 'ERROR')
         d['loads'] = M.loads[k:]; d['t'] = [t, time.time()]
