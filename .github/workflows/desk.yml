@@ -1,0 +1,41 @@
+# Films a page's opening in Safari on the Mac itself. Lives only on this branch.
+name: mac safari
+on:
+  push:
+    branches: [claude/iphone-check]
+    paths: [desk.json]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("desk.json"))))')" >> "$GITHUB_OUTPUT"
+  mac:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    runs-on: ${{ matrix.job.on || 'macos-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo safaridriver --enable
+      - run: python3 -u desk.py '${{ toJSON(matrix.job) }}'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.name }}
+          path: out
+          retention-days: 7
+      - if: always()
+        run: |
+          mkdir -p res/${{ matrix.job.name }} && find out -name '*.png' -exec sips -s format jpeg -s formatOptions 80 {} --out {}.jpg \; > /dev/null
+          find out -type f ! -name '*.png' -size -95M -exec cp {} res/${{ matrix.job.name }}/ \;
+          cd res; git init -q -b out; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Mac Safari results"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results-${{ matrix.job.name }}

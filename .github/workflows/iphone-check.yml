@@ -4,6 +4,7 @@ name: iphone check
 on:
   push:
     branches: [claude/iphone-check]
+    paths: [jobs.json]
 permissions:
   contents: write
 jobs:
