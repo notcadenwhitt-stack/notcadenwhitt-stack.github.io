@@ -1,0 +1,59 @@
+# One phone: run it, then save small copies of what it saw
+name: one phone
+on:
+  workflow_call:
+    inputs:
+      job:
+        type: string
+        required: true
+jobs:
+  safari:
+    permissions:
+      contents: read
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: What this runner has
+        run: sw_vers; sysctl -n hw.ncpu; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          sparse-checkout: chad-prewett/draft-site
+      - name: Get the thumb (WebDriverAgent)
+        run: |
+          mkdir wda && curl -fsSL -o wda.zip https://github.com/appium/appium-ios/releases/download/appium-webdriveragent@16.17.7/WebDriverAgentRunner-Build-Sim-arm64.zip
+          unzip -q wda.zip -d wda && ls wda && git -C site log -1 --format='site: %h %cd %s'
+      - name: Start the iPhone
+        run: time python3 sim.py boot "${{ fromJSON(inputs.job).device }}"
+      - name: Test
+        run: python3 -u run.py '${{ inputs.job }}'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ fromJSON(inputs.job).name }}
+          path: out
+          retention-days: 7
+  collect:
+    needs: safari
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ fromJSON(inputs.job).name }}
+          path: all/${{ fromJSON(inputs.job).name }}
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Make everything small and put it on the results branch
+        run: |
+          rm -rf res && mkdir res
+          find all -name '*.jpg' -print0 | xargs -0 -P4 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=iw*0.5:-2" -q:v 4 "$o/$(basename "$1")"' _ {}
+          find all -name '*.mp4' -print0 | xargs -0 -P2 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=480:-2,fps=20" -an -c:v libx264 -crf 29 -preset fast "$o/$(basename "$1")"' _ {}
+          for f in all/*/results.json; do mkdir -p "res/$(basename "$(dirname "$f")")"; cp "$f" "res/$(basename "$(dirname "$f")")/"; done
+          du -sh res; cd res; git init -q -b out; git add -A
+          git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "iPhone check results"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results-${{ fromJSON(inputs.job).name }}

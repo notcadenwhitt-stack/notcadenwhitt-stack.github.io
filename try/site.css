@@ -1,0 +1,3 @@
+/* our own suggested fixes, only on the test copy */
+.home{background:var(--pond)}.bruce{background:var(--paper)}
+.hero2{background:var(--pond);padding-bottom:calc(100lvh - 100svh)}

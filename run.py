@@ -1,7 +1,7 @@
 import json, sys, time, traceback
 import phone as M
 from phone import js, go, shot, swipe, tap, Film, sim, SIM
-JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']
+JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try'))
 PATH = dict(home='?intro=0', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
@@ -76,7 +76,11 @@ def t_watch(d, n):
     d['play-tap'] = tap('.cv-go'); time.sleep(9); note(d, 'video', n, c); time.sleep(2); note(d, 'video-2s-later', n, c); d['moment-tap'] = tap('.cv-m button', 1); time.sleep(4); note(d, 'moment', n, c); d['row-tap'] = tap('.cv-row .cr', 2); time.sleep(7); note(d, 'swapped', n, c); podcast(d, n)
 def taps(p, d, n): go(PATH[p]); time.sleep(3); globals().get('t_' + p, menu)(d, n); d.update(js('return __probe.all()'))
 MODES = dict(tour=tour, film=film, intro=intro, still=still, slow=slow, real=real, taps=taps, side=tour)
-t0 = time.time(); M.start(); go('__blank'); shot(D + '-safari-first'); 
+t0 = time.time(); M.start()
+for k in range(3):
+    try: go('__blank', t=100); break
+    except M.Silent as e: print(e, flush=True); shot(D + '-safari-late')
+time.sleep(4); shot(D + '-safari-first') 
 if JOB.get('side'): M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(2)
 M.calibrate()
 for mode in JOB['modes']:

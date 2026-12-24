@@ -1,69 +1,5 @@
 [
 {
-"name": "small",
-"device": "small",
-"modes": [
-"tour"
-],
-"pages": [
-"home",
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch"
-]
-},
-{
-"name": "normal",
-"device": "normal",
-"modes": [
-"tour"
-],
-"pages": [
-"home",
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch",
-"privacy"
-]
-},
-{
-"name": "large",
-"device": "large",
-"modes": [
-"tour"
-],
-"pages": [
-"home",
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch"
-]
-},
-{
-"name": "taps",
-"device": "normal",
-"modes": [
-"taps"
-],
-"pages": [
-"home",
-"book",
-"story",
-"speaking",
-"watch",
-"level-up"
-]
-},
-{
 "name": "moving",
 "device": "normal",
 "modes": [
@@ -74,17 +10,32 @@
 ]
 },
 {
-"name": "film",
-"device": "normal",
+"name": "small",
+"device": "small",
 "modes": [
-"film"
+"tour"
 ],
 "pages": [
-"home",
+"book",
 "story",
 "speaking",
 "level-up",
-"uniteus"
+"uniteus",
+"watch",
+"home"
+]
+},
+{
+"name": "taps",
+"device": "normal",
+"modes": [
+"taps"
+],
+"pages": [
+"story",
+"watch",
+"level-up",
+"home"
 ]
 },
 {
@@ -95,13 +46,57 @@
 "side"
 ],
 "pages": [
-"home",
 "book",
 "story",
 "speaking",
 "level-up",
 "uniteus",
+"watch",
+"home"
+]
+},
+{
+"name": "fixes",
+"device": "normal",
+"try": 1,
+"modes": [
+"tour"
+],
+"pages": [
+"home",
+"level-up",
+"uniteus",
 "watch"
+]
+},
+{
+"name": "large",
+"device": "large",
+"modes": [
+"tour"
+],
+"pages": [
+"book",
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"watch",
+"home"
+]
+},
+{
+"name": "film",
+"device": "normal",
+"modes": [
+"film"
+],
+"pages": [
+"story",
+"speaking",
+"level-up",
+"uniteus",
+"home"
 ]
 },
 {
@@ -112,9 +107,9 @@
 "still"
 ],
 "pages": [
-"home",
 "story",
-"level-up"
+"level-up",
+"home"
 ]
 }
 ]

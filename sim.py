@@ -5,16 +5,16 @@ def sh(*a): return subprocess.run(a, capture_output=True, text=True)
 def pick(size):
     D = json.loads(sh('xcrun', 'simctl', 'list', '-j', 'devices', 'available').stdout)['devices']
     runs = sorted((r for r in D if 'iOS' in r and D[r]), key=lambda r: [int(x) for x in re.findall(r'\d+', r)], reverse=True)
-    for w in WANT[size]:
-        for r in runs:
-            m = [d for d in D[r] if re.search(w, d['name'])]
-            if m: d = sorted(m, key=lambda d: d['name'])[-1]; return dict(udid=d['udid'], name=d['name'], version='.'.join(re.findall(r'\d+', r.split('iOS')[-1])))
     if size == 'small':
         T = json.loads(sh('xcrun', 'simctl', 'list', '-j', 'devicetypes').stdout)['devicetypes']
         t = [t for t in T if 'iPhone SE (3rd' in t['name']]
         if t and runs:
-            u = sh('xcrun', 'simctl', 'create', 'SE', t[0]['identifier'], runs[0]).stdout.strip()
+            r = sh('xcrun', 'simctl', 'create', 'SE', t[0]['identifier'], runs[0]); u = r.stdout.strip(); print(u, r.stderr[:200])
             if u: return dict(udid=u, name=t[0]['name'], version='.'.join(re.findall(r'\d+', runs[0].split('iOS')[-1])))
+    for w in WANT[size]:
+        for r in runs:
+            m = [d for d in D[r] if re.search(w, d['name'])]
+            if m: d = sorted(m, key=lambda d: d['name'])[-1]; return dict(udid=d['udid'], name=d['name'], version='.'.join(re.findall(r'\d+', r.split('iOS')[-1])))
 if __name__ == '__main__':
     try: d = json.load(open('sim.json'))
     except OSError: d = pick(sys.argv[2]); json.dump(d, open('sim.json', 'w'))

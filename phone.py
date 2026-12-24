@@ -3,7 +3,7 @@ import http.server, json, os, posixpath, queue, signal, subprocess, sys, threadi
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
-loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
+TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(s, *a): pass
@@ -34,8 +34,11 @@ class H(http.server.BaseHTTPRequestHandler):
         if not os.path.isfile(f): served.append([404, p]); return s.out(b'no', 'text/plain', 404)
         b = open(f, 'rb').read(); e = os.path.splitext(f)[1]
         if e == '.html': b = b.replace(b'<head>', b'<head>' + (NOGL if 'nogl=1' in u.query else b'') + b'<script src="/__probe.js"></script>', 1)
+        if TRY[0] and e == '.css' and os.path.isfile('try/' + os.path.basename(f)): b += b'\n' + open('try/' + os.path.basename(f), 'rb').read()
         s.out(b, TYPES.get(e, 'application/octet-stream'))
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), H); srv.daemon_threads = True; threading.Thread(target=srv.serve_forever, daemon=True).start()
+class Q(http.server.ThreadingHTTPServer):
+    def handle_error(s, *a): pass
+srv = Q(('127.0.0.1', PORT), H); srv.daemon_threads = True; threading.Thread(target=srv.serve_forever, daemon=True).start()
 SIM = json.load(open('sim.json')); U = SIM['udid']
 def sim(*a, **k): return subprocess.run(['xcrun', 'simctl', *a], capture_output=True, text=True, **k)
 def wda(m, p, b=None, t=60):
@@ -81,7 +84,7 @@ def size():
     if not SZ: SZ.update(wda('GET', S[0] + '/window/size')['value'])
     return SZ
 def touch(*steps):
-    wda('POST', S[0] + '/actions', {'actions': [{'type': 'pointer', 'id': 'f', 'parameters': {'pointerType': 'touch'}, 'actions': list(steps)}]})
+    wda('POST', S[0] + '/actions', {'actions': [{'type': 'pointer', 'id': 'f', 'parameters': {'pointerType': 'touch'}, 'actions': list(steps)}]}, 180)
 def drag(x1, y1, x2, y2, ms=260, hold=0):
     a = [{'type': 'pointerMove', 'duration': 0, 'x': x1, 'y': y1}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'duration': ms, 'x': x2, 'y': y2}]
     if hold: a.append({'type': 'pause', 'duration': hold})
@@ -92,7 +95,13 @@ def press(x, y): touch({'type': 'pointerMove', 'duration': 0, 'x': x, 'y': y}, {
 OFF = [0, 0]
 def calibrate():
     """Where the page starts on the glass."""
-    SZ.clear(); go('__blank'); time.sleep(1); r = size(); press(r['width'] / 2, r['height'] / 2); time.sleep(.6); t = js('return __probe.touch[0]'); OFF[:] = [r['width'] / 2 - t[2], r['height'] / 2 - t[3]]; print('screen', r, 'page starts at', OFF, js('return __probe.now()'), flush=True)
+    SZ.clear(); go('__blank'); time.sleep(5); r = size()
+    try:                                                     # Safari's own first-run tip
+        for e in wda('POST', S[0] + '/elements', {'using': 'predicate string', 'value': "label IN {'close','Close','dismiss popup'} AND visible == 1"})['value'][:1]: wda('POST', f"{S[0]}/element/{e['ELEMENT']}/click", {}); time.sleep(1.5)
+    except Exception as e: print('tip', e, flush=True)
+    press(r['width'] / 2, r['height'] / 2); time.sleep(.6); t = js('return __probe.touch[0]||null')
+    if not t: press(r['width'] / 2, r['height'] * .45); time.sleep(1); t = js('return __probe.touch[0]'); r = dict(r, height=r['height'] * .9)
+    OFF[:] = [r['width'] / 2 - t[2], r['height'] / 2 - t[3]]; print('screen', r, 'page starts at', OFF, js('return __probe.now()'), flush=True)
 def tap(sel, i=0, at=.45, scroll=True):
     """Bring something into view and press it with a finger."""
     if scroll: js('const r=document.querySelectorAll(arguments[0])[arguments[1]].getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight*arguments[2],behavior:"instant"})', sel, i, at); time.sleep(.7)
