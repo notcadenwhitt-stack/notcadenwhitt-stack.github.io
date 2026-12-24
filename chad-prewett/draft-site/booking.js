@@ -1,97 +1,105 @@
-// Chad's booking card. Same system as Alpha EDU's: pick a day and time, send the request to the
-// WhittWorks portal (Firestore clientLeads, create only), and the portal emails the alert.
-// The portal has to accept site "chad-prewett" before a real request can go through.
+// Chad's Book page: the Cal.com steps Preston's page has. Pick a call or a talk, a day, a time, fill in your details, then a
+// "Request sent" screen. What's open comes from booking-data.js. NOT hooked up to Cal.com, and TEST means nothing is sent.
+// The send path below is the old one: a request to the WhittWorks portal, which has to accept site "chad-prewett" first.
 (()=>{
 const LEADS_URL='https://firestore.googleapis.com/v1/projects/whittworks-portal/databases/(default)/documents/clientLeads?key=AIzaSyBRZUxL9pvMQ8qLc3UfjXJQnZrTPrIMZtQ';
-const SITE='chad-prewett',TEST=true;
-// SAMPLE days and times until Chad gives his real ones. Every pick is a request, confirmed by email.
-const CAL={leadDays:7,monthsAhead:10,weekdays:{call:[1,2,3,4,5],talk:[0,1,2,3,4,5,6]},closed:['12-24','12-25','12-31','01-01'],call:['09:00','10:00','11:00','13:00','14:00','15:00','16:00'],talk:['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00']};
+const SITE='chad-prewett',TEST=true,CAL=window.BOOKING;
 const root=document.querySelector('[data-booking]');if(!root)return;
-const $=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)],form=$('[data-form]'),write=document.querySelector('[data-write]'),status=$('[data-status]'),send=form.querySelector('[type=submit]');
-const today=new Date();today.setHours(0,0,0,0);
-const first=new Date(today);first.setDate(first.getDate()+CAL.leadDays);
-const last=new Date(today.getFullYear(),today.getMonth()+CAL.monthsAhead,1);
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const isCall=()=>$('[name=bk-kind]:checked').value==='call';
-const open=d=>d>=first&&CAL.weekdays[isCall()?'call':'talk'].includes(d.getDay())&&!CAL.closed.includes(iso(d).slice(5));
-const long=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-const clock=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
-let day=new Date(first);while(!open(day))day.setDate(day.getDate()+1);
-let month=new Date(day.getFullYear(),day.getMonth(),1),time='',busy=false;
-const inMonth=m=>{const l=[];for(const d=new Date(m);d.getMonth()===m.getMonth();d.setDate(d.getDate()+1))if(open(d))l.push(new Date(d));return l};
-const turn=n=>{const m=new Date(month.getFullYear(),month.getMonth()+n,1),l=inMonth(m);if(!l.length)return;month=m;day=l[0];chosen=false;drawMonth();drawTimes()};
-const program=()=>isCall()?'Call first':`Talk: ${$('[name=bk-talk]').value||'Not sure yet'}`;
+const $=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)],form=$('[data-form]'),write=document.querySelector('[data-write]'),status=$('[data-status]'),send=form.querySelector('[type=submit]'),page=root.closest('.bkp')||root;
+const small=matchMedia('(max-width:59.99rem)'),touch=matchMedia('(pointer:coarse)');
+const kind=()=>$('[name=bk-kind]:checked').value,event=()=>CAL.events[kind()];
+const two=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`,date=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const long=s=>date(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).replace(/ (\d+)$/,'\u00a0$1');
+let hours='12';
+const clock=(t,h=hours)=>{if(h==='24')return t;const[a,b]=t.split(':').map(Number);return`${a%12||12}:${two(b)}${a<12?'am':'pm'}`};
+const later=(t,min)=>{const[a,b]=t.split(':').map(Number),n=a*60+b+min;return`${two(Math.floor(n/60)%24)}:${two(n%60)}`};
+const days=(m,n=0)=>CAL.open(kind(),new Date(m.getFullYear(),m.getMonth()+n,1).getFullYear(),new Date(m.getFullYear(),m.getMonth()+n,1).getMonth());
 
-function about(){
-  $('[data-title]').textContent=isCall()?'A 30-minute call':'Have Chad speak';
-  $('[data-detail]').textContent=isCall()?'30 minutes. Central time.':'Pick the day and start time you want. Central time.';
-  $('[data-talks]').hidden=isCall();$('[data-detail]').hidden=!isCall()&&!time;
-}
+let step='day',month=new Date(),day='',time='',busy=false,since=0;
+month=new Date(month.getFullYear(),month.getMonth(),1);
+while(!Object.keys(days(month)).length)month=new Date(month.getFullYear(),month.getMonth()+1,1);
+
+const cell=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 function drawMonth(){
+  const open=days(month),keys=Object.keys(open);
+  // a computer shows the times beside the month, so it always has a day picked. A phone waits for the tap
+  if(!open[day])day=small.matches?'':keys.find(k=>k>day)||keys[0];
   $('[data-month]').textContent=month.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  $('[data-prev]').disabled=!inMonth(new Date(month.getFullYear(),month.getMonth()-1,1)).length;$('[data-next]').disabled=month>=last;
-  const cells=[];for(let i=0;i<month.getDay();i++)cells.push(document.createElement('span'));
+  $('[data-prev]').disabled=!Object.keys(days(month,-1)).length;$('[data-next]').disabled=!Object.keys(days(month,1)).length;
+  const cells=[];for(let i=0;i<month.getDay();i++)cells.push(cell('span',''));
   const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
-  for(let i=1;i<=n;i++){const d=new Date(month.getFullYear(),month.getMonth(),i),ok=open(d),e=document.createElement(ok?'button':'span');e.textContent=i;
-    if(ok){e.type='button';e.setAttribute('aria-label',long(d));e.setAttribute('aria-pressed',+d===+day&&(chosen||!small.matches));e.onclick=()=>{day=d;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes();toTimes()}}cells.push(e)}
-  $('[data-days]').replaceChildren(...cells);
+  for(let i=1;i<=n;i++){const key=iso(new Date(month.getFullYear(),month.getMonth(),i)),e=cell(open[key]?'button':'span',i);
+    if(open[key]){e.type='button';e.setAttribute('aria-label',long(key));e.setAttribute('aria-pressed',key===day);e.onclick=()=>{day=key;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes();if(small.matches)go('time')}}
+    cells.push(e)}
+  $('[data-days]').replaceChildren(...cells);drawTimes();
 }
 function drawTimes(){
-  $('[data-day]').textContent=small.matches?long(day):day.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});$('[data-zone]').textContent=isCall()?'30 minutes. Central time.':'Pick a start time. Central time.';
-  $('[data-slots]').replaceChildren(...CAL[isCall()?'call':'talk'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=clock(t);b.onclick=()=>{if(small.matches&&Date.now()-since<350)return;showForm(t)};return b}));
+  if(!day)return;
+  $('[data-day]').textContent=date(day).toLocaleDateString('en-US',{weekday:small.matches?'long':'short',month:'short',day:'numeric'});
+  $('[data-slots]').replaceChildren(...(days(date(day))[day]||[]).map(t=>{const b=cell('button',clock(t));b.type='button';b.setAttribute('aria-pressed',t===time);b.onclick=()=>{if(small.matches&&Date.now()-since<350)return;time=t;go('form')};return b}));  // a double tap on a day can't also pick a time
 }
-const small=matchMedia('(max-width:59.99rem)'),page=root.closest('.bkp')||root;
-let chosen=false;
-// which step a phone shows: day, time or form
-let since=0;
-function at(s,push){page.dataset.at=s;since=Date.now();if(push&&small.matches){history.scrollRestoration='manual';history.pushState({bk:s},'')}}
-function toTimes(){chosen=true;if(!small.matches)return;at('time',true);scrollTo({top:0});$('[data-day]').focus({preventScroll:true})}
+// the one place that decides what shows. step: day, time (phones only), form, message, done
+function show(s){
+  step=s;since=Date.now();
+  if(s==='time'&&!small.matches)step=s='day';
+  if((s==='time'&&!day)||(s==='form'&&!time))step=s='day';
+  const pick=s==='day'||s==='time',msg=s==='message',done=s==='done';
+  page.dataset.at=s;root.dataset.step=pick?'pick':done?'done':'form';
+  $$('[data-pick]').forEach(p=>p.hidden=!pick);form.hidden=pick||done;$('[data-done]').hidden=!done;$('[data-kind]').hidden=write.hidden=s!=='day';
+  const back=$('[data-back]');back.hidden=s==='day'||done;back.lastElementChild.textContent=s==='time'?'Change day':msg?'Pick a time':'Change time';
+  $('[data-title]').textContent=msg?'Send a message':event().title;$('[data-length]').textContent=event().length;$('[data-zone]').textContent=CAL.zone;$('[data-facts]').hidden=msg;
+  const when=$('[data-when]');when.hidden=pick||msg;if(time)when.textContent=`${long(day)} at\u00a0${clock(time)}`;
+  $$('[data-talk]').forEach(f=>f.hidden=msg||kind()!=='talk');
+  if(pick)drawMonth();
+  if(s==='form'||msg){say('');fields.forEach(f=>mark(f,''));send.textContent=msg?'Send message':'Send request';form.setAttribute('aria-label',msg?'Send a message':`${event().title}, ${when.textContent}`)}
+}
+// every step is a step back in the browser too, so swiping back goes back one step and not off the page
+function go(s,how='pushState'){
+  show(s);history.scrollRestoration='manual';history[how]({bk:step},'');scrollTo({top:0,behavior:'instant'});
+  if(step==='time')$('[data-day]').focus({preventScroll:true});
+  else if(step==='done')$('[data-done-title]').focus({preventScroll:true});
+  else if(step==='form'||step==='message'){if(touch.matches){form.tabIndex=-1;form.focus({preventScroll:true})}else form.elements['first-name'].focus({preventScroll:true})}  // on a phone the keyboard stays down until they tap a box
+}
+addEventListener('popstate',e=>{show(e.state?.bk||'day');scrollTo({top:0,behavior:'instant'})});
 if(history.state?.bk)history.replaceState(null,'');
-addEventListener('popstate',e=>{if(!small.matches)return;const s=e.state?.bk;if(s==='form')showForm(lastTime,true);else{showPicker();if(s==='time'){chosen=true;drawMonth();at('time')}scrollTo({top:0})}});
-let lastTime='';
+small.addEventListener('change',()=>{if(step==='day'||step==='time')show(small.matches&&step==='time'?'time':'day')});
+
 function say(t,s=''){status.textContent=t;status.dataset.state=s}
-function showForm(t='',back){
-  time=lastTime=t;at('form',!back);
-  // on a phone the talk is one of the form's questions, so the calendar stays up top
-  const tk=$('[data-talks]'),inForm=small.matches&&!!t&&!isCall();if(small.matches){$('.bk-fields').prepend(tk);tk.hidden=!inForm;tk.classList.add('wide');tk.firstElementChild.classList.remove('sr');$('#bk-talk').options[0].text='Choose one'}
-  root.dataset.step='form';$$('[data-pick]').forEach(p=>p.hidden=true);fields.forEach(f=>mark(f,''));$('[data-choices]').hidden=true;form.hidden=false;write.hidden=true;say('');
-  const bb=$('[data-back]');bb.hidden=false;bb.textContent=t?'Change the time':'Pick a time instead';
-  $('[data-detail]').hidden=false;$('[data-when]').hidden=!t;const talk=!!t&&!isCall();$('[data-plain]').hidden=!!t;$('[data-talk]').hidden=!talk;$('[data-loc]').hidden=!!t&&!talk;
-  if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':[$('[name=bk-talk]').value,'Central time'].filter(Boolean).join('. ')+'.';form.elements['event-date'].value=iso(day)}
-  else{$('[data-title]').textContent='Send a message';$('[data-detail]').textContent='Tell us about your group and we’ll email you back.'}
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(small.matches)scrollTo({top:0});else (document.querySelector('.bkp-h')||root).scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));if(matchMedia('(pointer:coarse)').matches){form.tabIndex=-1;form.focus({preventScroll:true})}else form.elements['first-name'].focus({preventScroll:true});
-}
-function showPicker(focus){
-  at('day');const tk=$('[data-talks]');if(tk.closest('form')){$('[data-choices]').append(tk);tk.classList.remove('wide');tk.firstElementChild.classList.add('sr');$('#bk-talk').options[0].text='Which talk?'}
-  if(time)form.elements['event-date'].value='';time='';root.dataset.step='pick';$$('[data-pick]').forEach(p=>p.hidden=false);$('[data-choices]').hidden=false;form.hidden=true;write.hidden=false;$('[data-back]').hidden=true;$('[data-when]').hidden=true;
-  about();drawMonth();drawTimes();if(focus)$('[data-slots] button').focus({preventScroll:true});
-}
-const need={'first-name':'We need a first name.','last-name':'We need a last name.',email:'We need an email so we can write back.',organization:'We need the name of your team, company, school or church.',audience:'Pick who it’s for.'};
+const need={'first-name':'We need a first name.','last-name':'We need a last name.',email:'We need an email so we can write back.',organization:'We need the name of your group.',audience:'Pick who it’s for.'};
 const fields=[...form.querySelectorAll('[required]')];
 const wrong=f=>{if(f.closest('[hidden]'))return'';const x=f.value.trim();if(!x)return need[f.name];if(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(x))return x.includes('@')?'That email is missing the part after the @.':'That email is missing an @.';return''};
 const mark=(f,t)=>{document.getElementById(f.id+'-e').textContent=t;t?f.setAttribute('aria-invalid','true'):f.removeAttribute('aria-invalid')};
 fields.forEach(f=>{['input','change'].forEach(e=>f.addEventListener(e,()=>f.hasAttribute('aria-invalid')&&mark(f,wrong(f))));f.addEventListener('blur',()=>f.value&&mark(f,wrong(f)))});
-function lead(d){
-  const g=k=>String(d.get(k)??'').trim(),note=[time&&`Requested time: ${clock(time)} Central`,g('message')].filter(Boolean).join('\n\n');
-  const o={site:SITE,name:`${g('first-name')} ${g('last-name')}`.trim().slice(0,120),email:g('email').slice(0,200),phone:g('phone').slice(0,40),organization:g('organization').slice(0,160),audience:g('audience').slice(0,60),program:(time?program():'Message').slice(0,60),eventDate:g('event-date').slice(0,20),audienceSize:g('audience-size').slice(0,40),location:g('location').slice(0,120),note:note.slice(0,2000),page:location.pathname.slice(0,120)};
+const val=k=>String(new FormData(form).get(k)??'').trim();
+function lead(){
+  const msg=step==='message',talk=!msg&&kind()==='talk',note=[!msg&&`Requested time: ${clock(time,'12')} Central`,val('message')].filter(Boolean).join('\n\n');
+  const o={site:SITE,name:`${val('first-name')} ${val('last-name')}`.trim().slice(0,120),email:val('email').slice(0,200),phone:val('phone').slice(0,40),organization:val('organization').slice(0,160),audience:talk&&val('audience').slice(0,60),program:(msg?'Message':talk?`Talk: ${val('bk-talk')}`:'Call first').slice(0,60),eventDate:!msg&&day,location:talk&&val('location').slice(0,120),note:note.slice(0,2000),page:location.pathname.slice(0,120)};
   const f={};for(const[k,x]of Object.entries(o))if(x)f[k]={stringValue:x};return{fields:f};
+}
+function sent(){
+  const msg=step==='message',e=event(),rows=msg?[]:[['What',kind()==='talk'&&val('bk-talk')!=='Not sure yet'?`${e.length}: ${val('bk-talk')}`:`${e.length} with Chad`],['When',`${long(day)}\n${clock(time)} to ${clock(later(time,e.minutes))}, ${CAL.zone}`],['Who',`${val('first-name')} ${val('last-name')}, ${val('organization')}`]];
+  $('[data-done-title]').textContent=msg?'Message sent':'Request sent';$('[data-done-say]').textContent=msg?`We’ll email you back at ${val('email')}.`:`We’ll email ${val('email')} to lock it in.`;
+  $('[data-done-rows]').replaceChildren(...rows.map(([a,b])=>{const d=document.createElement('div');d.append(cell('dt',a),cell('dd',b));return d}));
+  $('[data-done-rows]').hidden=$('[data-change]').hidden=msg;$('[data-new]').hidden=true;$('[data-test]').hidden=!TEST;go('done','replaceState');
 }
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;say('');let bad=null;for(const f of fields){const t=wrong(f);mark(f,t);if(t&&!bad)bad=f}if(bad){bad.focus();return}
-  busy=true;send.setAttribute('aria-disabled','true');send.textContent='Sending';const d=new FormData(form);
-  try{
-    if(TEST){say('This is a test copy of the site, so nothing was sent.','ok');return}
-    if(!d.get('bot-field')){const r=await fetch(LEADS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead(d)),signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('HTTP '+r.status)}
-    form.reset();say('Got it. We’ll email you back about your date.','ok');
-  }catch{say('That didn’t send. Your answers are still here. Try again in a minute.','bad')}
-  finally{busy=false;send.removeAttribute('aria-disabled');send.textContent='Send request'}
+  if(TEST){sent();return}
+  const was=send.textContent;busy=true;send.setAttribute('aria-disabled','true');send.textContent='Sending';
+  try{if(!val('bot-field')){const r=await fetch(LEADS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead()),signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('HTTP '+r.status)}sent()}
+  catch{say('That didn’t send. Your answers are still here. Try again in a minute.','bad')}
+  finally{busy=false;send.removeAttribute('aria-disabled');send.textContent=was}
 });
-$$('[name=bk-kind]').forEach(r=>r.onchange=()=>{about();if(!open(day)){const l=inMonth(month);day=l.find(d=>d>day)||l[l.length-1]||day}drawMonth();drawTimes()});
-$('[data-prev]').onclick=()=>turn(-1);
-$('[data-next]').onclick=()=>turn(1);
-$('[data-back]').onclick=()=>small.matches&&history.state?.bk?history.back():showPicker(true);$('[data-day-back]').onclick=()=>history.state?.bk?history.back():showPicker();
-// the keyboard's return key moves to the next box instead of sending half a form
+// on a phone the return key moves to the next box instead of sending half a form
 form.addEventListener('keydown',e=>{if(e.key!=='Enter'||!small.matches||e.target.tagName!=='INPUT')return;const l=[...form.querySelectorAll('input,select,textarea')].filter(x=>x.name!=='bot-field'&&!x.closest('[hidden]')),n=l[l.indexOf(e.target)+1];if(n){e.preventDefault();n.focus()}});
-document.querySelector('[data-write-btn]').onclick=()=>showForm();
-send.disabled=false;showPicker();
+$$('[name=bk-kind]').forEach(r=>r.onchange=()=>{time='';show('day')});
+$('[data-prev]').onclick=()=>turn(-1);$('[data-next]').onclick=()=>turn(1);
+function turn(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);day='';drawMonth()}
+$$('[data-clock]').forEach(b=>b.onclick=()=>{hours=b.dataset.clock;$$('[data-clock]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimes()});
+$('[data-back]').onclick=()=>history.state?.bk?history.back():show('day');
+document.querySelector('[data-write-btn]').onclick=()=>go('message');
+// Cal.com gives every booking its own reschedule and cancel links. Here they only change this screen
+$$('[data-again]').forEach(b=>b.onclick=()=>{time='';go('day')});
+$('[data-cancel]').onclick=()=>{$('[data-done-title]').textContent='Request canceled';$('[data-done-say]').textContent='Nothing’s on Chad’s calendar.';$('[data-change]').hidden=true;$('[data-new]').hidden=false;$('[data-done-title]').focus({preventScroll:true})};
+send.disabled=false;show('day');
 })();

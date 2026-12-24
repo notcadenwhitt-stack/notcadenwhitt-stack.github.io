@@ -1,84 +1,62 @@
-/* Book: Chad fills the left side, the calendar has the rest. On a computer the whole pick fits one window */
+/* Book: "Book Chad" on the header's green, with the booking card laid over it. On a computer every step fits one window */
 .bkp{background:var(--paper)}
-.bkp-pic{overflow:hidden;background:#0c0b0d}.bkp-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:30% 0}
-.bkp-main{padding:var(--s6) var(--edge) var(--s8)}
-.bkp-h{font-family:var(--serif);font-weight:600;font-size:clamp(2.5rem,1.4rem + 2.6vw,4rem);line-height:1;letter-spacing:var(--track-display)}
-.bkp-lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.45}
-.bkp .bk{margin-top:var(--s5);border:0;border-radius:0;overflow:visible;background:none;grid-template-columns:minmax(0,1fr)}
-.bkp .bk>*{padding:0;border:0}
-.bkp .bk-about{grid-column:1/-1;grid-row:auto;gap:var(--s2) var(--s5);margin-bottom:var(--s5)}
-.bkp .bk-when{white-space:pre-line;font-size:1.125rem;line-height:1.4}
-.bkp .bk h3{font-size:1.375rem;line-height:1.2}
-.bkp [data-step=pick] h3{display:none}
-.bkp [data-step=pick] .bk-about>.quiet{order:2}
-.bkp .bk-kind{margin-top:0}
-.bkp .bk-talks{margin-top:var(--s4)}
-.bkp .bk-month{margin-bottom:var(--s5)}
-.bkp .bk-month .bk-bar,.bkp .bk-times .bk-bar{margin-bottom:var(--s2)}
-.bkp .bk-write{margin-top:var(--s4)}
-.bkp .bk-talks select{width:100%}
-.bkp .field.wide{padding:0}
+.bkp-h{font-family:var(--serif);font-weight:600;line-height:1;letter-spacing:var(--track-display);color:#fff}
 @media (min-width:60rem){
-  .bkp{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);min-height:calc(100svh - var(--bar,4.5rem))}
-  .bkp-pic{position:sticky;top:var(--bar,4.5rem);height:calc(100svh - var(--bar,4.5rem));max-height:none}
-  .bkp-main{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:end;column-gap:var(--s6);padding:min(4.4svh,2.5rem) var(--edge) min(4.4svh,2.5rem) clamp(2.5rem,4.4vw,5rem)}
-  .bkp-main>.bk,.bkp-main>.bk-write{grid-column:1/-1}
-  .bkp-lead{margin:0 0 .2em;max-width:23rem;font-size:1rem}
-  .bkp .bk{margin-top:min(3.4svh,2rem);grid-template-columns:minmax(0,1fr) 14rem;column-gap:clamp(1.5rem,3vw,3rem)}
-  .bkp .bk[data-step=form]{grid-template-columns:minmax(0,1fr)}
-  .bkp [data-step=pick] .bk-about{grid-template-columns:minmax(16rem,24rem) minmax(0,1fr);align-items:center;margin-bottom:min(2.6svh,1.5rem)}
-  .bkp [data-step=pick] .bk-about>[data-choices]{display:contents}
-  .bkp [data-step=pick] .bk-talks{order:2;margin-top:0}
-  .bkp .bk-kind label{min-height:2.75rem}
-  .bkp .bk-bar{min-height:2.5rem}
-  .bkp .bk-week{margin-bottom:.25rem}
-  .bkp .bk-days>*{aspect-ratio:auto;min-height:0;height:clamp(2.25rem,5.9svh,3.5rem)}
-  .bkp .bk-month{margin:0}
-  .bkp .bk-times{position:relative}
-  .bkp .bk-slots{position:static;grid-template-columns:1fr 1fr;align-content:start;gap:var(--s2);padding:0;overflow:visible}
-  .bkp .bk-slots button{min-height:min(2.75rem,6.2svh)}
-  .bkp .bk-write{margin-top:min(2.4svh,1.25rem)}
-  .bkp .bk-form{max-width:44rem}
-  .bkp .bk-fields{gap:var(--s4) var(--s5)}
-  .bkp .bk-fields textarea{min-height:5.5rem}
+  .bkp{--cell:clamp(2.25rem,6.8svh,4.5rem);--pad:clamp(1.125rem,3svh,2rem);min-height:calc(100svh - 4.5rem);padding:min(3.4svh,2.5rem) var(--edge) min(3svh,2.5rem);background:linear-gradient(var(--pond) min(17rem,38svh),var(--paper) 0)}
+  .bkp>*{width:100%;max-width:78rem;margin-inline:auto}
+  .bkp-pic{display:none}
+  .bkp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6)}
+  .bkp-h{font-size:clamp(2.5rem,1.2rem + 4.8svh,3.75rem);white-space:nowrap}
+  .bkp-lead{font-size:1.0625rem;line-height:1.4;color:var(--mist);text-wrap:balance}
+  .bk{grid-template-columns:16.5rem minmax(0,1fr) 14.5rem;min-height:calc(2*var(--pad) + 6*var(--cell) + 20px + 4.75rem);margin-top:min(3svh,2rem);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 14px 36px rgba(8,37,43,.13)}
+  .bk:not([data-step=pick]){grid-template-columns:16.5rem minmax(0,1fr)}
+  .bk-about{display:flex;flex-direction:column;border-right:1px solid var(--line);padding-bottom:var(--pad)}
+  .bk-pic{position:relative;flex:1 1 9rem;min-height:9rem;background:#0c0b0d}.bk-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 3%}
+  .bk-about>:not(.bk-pic){margin-inline:var(--s5)}
+  .bk-info{margin-top:var(--s4)}.bk-face{display:none}
+  .bk-back{align-self:start;margin-top:var(--s2)}.bk-back:not([hidden])+.bk-info{margin-top:0}.bk-kind{margin-top:var(--s4)}.bk-title{font-size:1.4375rem}
+  .bk-times .bk-bar{gap:var(--s2)}.bk-times h3{font-size:1.0625rem}.bk-clock button{min-width:2.625rem}
+  .bk-month{padding:var(--pad) var(--s5);border-right:1px solid var(--line)}
+  .bk-times{position:relative;padding:var(--pad) var(--s5) 0}
+  .bk-slots{position:absolute;inset:calc(var(--pad) + 3.25rem) 0 0;align-content:start;padding:0 var(--s5) var(--s4);overflow-y:auto;scrollbar-width:thin}
+  .bk-form,.bk-done{padding:var(--pad) var(--s6)}
+  .bk-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.5rem,1.5svh,1.25rem) var(--s4)}
+  .bk-fields .field{gap:var(--s1)}.bk-fields .two{grid-column:span 2}.bk-fields .wide{grid-column:1/-1}
+  .bk-fields :is(input,select){min-height:clamp(2.5rem,5.8svh,3.25rem);padding-block:var(--s1)}.bk-fields textarea{min-height:clamp(3.25rem,9svh,9rem);padding-block:var(--s2)}
+  .bk-head{margin-bottom:var(--s3)}.bk-send .btn{min-height:3rem}
+  .bk-write{margin-top:min(1.4svh,.75rem)}
 }
-.bkp-main:has([data-step=form]) .bkp-lead span{display:none}
-.bkp .bk-form:focus{outline:0}
-.bkp-h{scroll-margin-top:calc(var(--bar) + 1.25rem)}
-.bkp .bk-times .bk-day-back,.bk-zone{display:none}
 /* phones and tablets: one step on the screen at a time. The name sits on the dark side of the photo, so the whole month fits under it */
 @media (max-width:59.99rem){
-  .bkp{--pic:clamp(9.25rem,39.5vw,15rem);position:relative}
-  .bkp-pic{height:var(--pic)}.bkp-pic img{object-position:0 18%}
-  .bkp-h{position:absolute;top:0;left:55%;height:var(--pic);display:grid;align-content:center;width:min-content;font-size:clamp(2.375rem,11vw,4rem);line-height:.98;color:#fff}
-  .bkp-main{display:flex;flex-direction:column;max-width:40rem;margin-inline:auto;padding-top:var(--s4)}
-  .bkp[data-at=day] .bkp-lead{order:1;margin-top:var(--s4)}.bkp .bk-write{order:2}.bkp[data-at=day] .bk{margin-top:0}
-  .bkp-lead{margin:0;font-size:1rem}.bkp-lead span{display:none}
-  .bkp .bk{margin-top:var(--s3);grid-template-columns:minmax(0,1fr)}
-  .bkp .bk-about{margin-bottom:var(--s2)}
-  .bkp [data-step=pick] .bk-about>.quiet,.bkp [data-choices] .bk-talks{display:none}
-  .bkp .bk-kind label{min-height:2.875rem}
-  .bkp .bk-month{margin:0}.bkp .bk-month .bk-bar{margin-bottom:0}.bkp .bk-week{margin-bottom:var(--s1)}
-  .bkp .bk-days{gap:3px}.bkp .bk-days>*{aspect-ratio:auto;height:2.75rem;font-size:1.0625rem}
-  .bkp .bk-write{margin-top:var(--s3)}.bk-write .link{min-height:2.75rem}
-  .bkp[data-at=day] .bk-times,.bkp[data-at=time] :is(.bk-about,.bk-month,.bk-write){display:none}
-  .bkp[data-at=time] .bk{margin-top:var(--s4)}
-  .bkp .bk-times .bk-bar{margin-bottom:0}.bkp .bk-times h4{font-size:1.1875rem;outline:0}
-  .bkp .bk-times .bk-day-back{display:inline-flex;align-items:center;min-height:2.75rem;width:auto;height:auto;white-space:nowrap}.bk-zone{display:block;margin-bottom:var(--s4)}
-  .bkp .bk-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.bkp .bk-slots button{min-height:3.5rem;font-size:clamp(1rem,4.4vw,1.0625rem);letter-spacing:-.01em;white-space:nowrap}
-  .bkp[data-at=form] .bkp-pic{display:none}
-  .bkp[data-at=form] .bkp-h{position:static;height:auto;width:auto;margin:0;font-size:2.25rem;color:inherit}
-  .bkp[data-at=form] .bkp-main{padding-top:var(--s5)}.bkp[data-at=form] .bkp-lead{margin-top:var(--s2)}
-  .bkp[data-at=form] .bk-about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--s4);margin:var(--s2) 0 var(--s5);padding:var(--s4) 0;border-block:1px solid var(--line)}
-  .bkp[data-at=form] .bk-about>*{grid-column:1}.bkp[data-at=form] .bk-back{grid-area:1/2/4/3;align-self:center;min-height:2.75rem}
-  .bkp[data-at=form] .bk-about h3{font-size:1rem;font-family:var(--sans);font-weight:400;line-height:1.4}
-  .bkp .bk-when{font-size:1.125rem;line-height:1.35}
-  .bkp[data-at=form] .bk-back:has(~.bk-when[hidden]){grid-row:1}.bkp[data-at=form] .bk-when[hidden]+.quiet{grid-column:1/-1}
-  .bkp .bk-fields .bk-talks{margin-top:0}.bkp .bk-fields .bk-talks label{display:block;min-height:0;border:0;font-weight:var(--w-strong)}
-  .bkp .bk-fields{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}.bkp .bk-fields>*{grid-column:1/-1}
-  .bkp .bk-fields>.half{grid-column:auto}
-  .bkp .bk-fields :is(input,select,textarea){scroll-margin:7.5rem 0 6rem}
-  .bkp .bk-send .btn{flex:1 0 100%}
+  .bkp{--pic:clamp(8rem,35.5vw,15rem);display:flex;flex-direction:column;padding-bottom:var(--s8)}
+  .bkp-top{position:relative;height:var(--pic);background:#0c0b0d;overflow:hidden}
+  .bkp-pic{width:100%;height:100%;object-fit:cover;object-position:0 18%}
+  .bkp-h{position:absolute;top:0;left:55%;height:100%;display:grid;align-content:center;width:min-content;font-size:clamp(2.375rem,11vw,4rem);line-height:.98}
+  .bkp-lead,.bk-pic,.bk-title,.bk-who,.bk-face{display:none}
+  .bk,.bk-write{width:100%;max-width:40rem;margin-inline:auto;padding-inline:var(--edge)}
+  .bk{padding-top:var(--s3);background:none}
+  .bk-about{display:grid}
+  .bk-facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);margin:0}.bk-facts li{font-size:.9375rem;gap:var(--s2);white-space:nowrap}
+  .bk-kind{order:-1}.bk-info{margin-top:var(--s3)}
+  .bk-days{gap:3px}
+  .bk-write{margin-top:var(--s2)}
+  .bkp[data-at=day] .bk-times,.bkp[data-at=time] .bk-month{display:none}
+  .bkp[data-at=time] .bk{padding-top:var(--s2)}.bkp[data-at=time] .bk-info{margin-top:0}
+  .bk-times{margin-top:var(--s4)}.bk-times h3{font-size:1.1875rem}
+  .bk-clock button{min-width:3rem;min-height:2.75rem}
+  .bk-slots{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s3)}.bk-slots button{min-height:3.5rem;font-size:clamp(1rem,4.4vw,1.0625rem)}
+  /* the form: who and when stay on top, the photo makes room */
+  .bkp:is([data-at=form],[data-at=message],[data-at=done]) .bkp-top{display:none}
+  .bkp:is([data-at=form],[data-at=message]) .bk{padding-top:var(--s3)}
+  .bkp:is([data-at=form],[data-at=message]) .bk-info{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s4);align-content:center;margin:var(--s1) 0 var(--s5);padding-bottom:var(--s5);border-bottom:1px solid var(--line)}
+  .bkp:is([data-at=form],[data-at=message]) .bk-face{display:block;grid-row:1/5;width:4.5rem;height:4.5rem;border-radius:50%}
+  .bkp:is([data-at=form],[data-at=message]) .bk-title{display:block;font-size:1.375rem;align-self:center}
+  .bkp[data-at=message] .bk-face{grid-row:1}
+  .bk-when{margin-top:var(--s1);line-height:1.35}.bkp[data-at=form] .bk-facts{margin-top:var(--s1);gap:var(--s1) var(--s4)}
+  .bkp[data-at=done] .bk-about{display:none}.bk-done{padding-block:var(--s7) var(--s5)}
+  .bk-fields{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}.bk-fields>*{grid-column:1/-1}.bk-fields>.half{grid-column:auto}
+  .bk-fields :is(input,select,textarea){scroll-margin:7.5rem 0 6rem}
+  .bk-send .btn{flex:1 0 100%}
 }
 /* a phone held sideways: no room for the photo */
-@media (max-width:59.99rem) and (max-height:30rem){.bkp-pic{display:none}.bkp-h{position:static;display:block;height:auto;width:auto;margin-bottom:var(--s4);font-size:2rem;color:inherit}}
+@media (max-width:59.99rem) and (max-height:30rem){.bkp-top{height:auto;padding:var(--s4) var(--edge) 0;background:none;width:100%;max-width:40rem;margin-inline:auto}.bkp-pic{display:none}.bkp-h{position:static;display:block;height:auto;width:auto;font-size:2rem;color:inherit}}
