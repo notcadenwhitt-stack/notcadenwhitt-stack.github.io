@@ -36,7 +36,7 @@
   "uniteus-page.css": [
    [
     ".um[data-names=list] button{",
-    "@media (max-width:24.4rem){.um[data-names=list] .um-stage ol{grid-template-columns:7.1rem 6rem 1fr}}\n.um[data-names=list] button{"
+    "@media (max-width:24.4rem){.um[data-names=list] .um-stage ol{grid-template-columns:7.4rem 6.2rem 1fr}}\n.um[data-names=list] button{"
    ]
   ],
   "campus-map.js": [
