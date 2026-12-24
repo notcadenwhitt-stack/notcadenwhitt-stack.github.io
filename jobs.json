@@ -1,58 +1,76 @@
 [
  {
-  "name": "coldlarge",
-  "device": "large",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "fix": "black",
-  "cold": 1,
+  "name": "v11small",
+  "device": "small",
+  "ref": "ecab39cbb4026a65662d7e638529664915c7ef77",
   "modes": [
-   "mirrors"
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 5
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
  },
  {
-  "name": "coldlarge2",
-  "device": "large",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "fix": "black",
-  "cold": 1,
-  "modes": [
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 5
- },
- {
-  "name": "coldnormal",
+  "name": "v11normal",
   "device": "normal",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "fix": "black",
-  "cold": 1,
+  "ref": "ecab39cbb4026a65662d7e638529664915c7ef77",
   "modes": [
-   "mirrors"
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 5
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
  },
  {
-  "name": "againlarge",
+  "name": "v11large",
   "device": "large",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "fix": "black",
+  "ref": "ecab39cbb4026a65662d7e638529664915c7ef77",
   "modes": [
-   "again",
+   "walk"
+  ],
+  "pages": [
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "v11book",
+  "device": "small",
+  "ref": "ecab39cbb4026a65662d7e638529664915c7ef77",
+  "modes": [
+   "taps"
+  ],
+  "pages": [
+   "book"
+  ]
+ },
+ {
+  "name": "v11mirror",
+  "device": "normal",
+  "ref": "ecab39cbb4026a65662d7e638529664915c7ef77",
+  "modes": [
    "mirrors"
   ],
   "pages": [
    "home"
   ],
-  "times": 2
+  "times": 3
  }
 ]
