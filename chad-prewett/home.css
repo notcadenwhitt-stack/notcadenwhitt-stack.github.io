@@ -240,3 +240,6 @@
   .feed .fb-all{justify-self:start;min-height:2.75rem;padding:0;background:none;color:var(--barn);font-weight:var(--w-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
 }
 @media (max-width:47.99rem){.wh-foot p{text-wrap:balance}}
+/* after the copy cuts: the Bruce Pearl words sit together, and the quote takes the room */
+@media (min-width:60rem){.br-t{align-content:center;gap:5svh;padding-top:3svh}.br-t blockquote p{font-size:min(.9rem + 1.45vw,4.8svh,2.75rem);text-wrap:balance}}
+.uu-when{display:inline-block}

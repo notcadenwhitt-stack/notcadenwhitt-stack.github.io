@@ -12,7 +12,7 @@
 .dk-art img{display:block;width:100%;height:100%;object-fit:cover}
 .dk-show{font-weight:var(--w-strong)}.dk-show span{margin-left:var(--s4);color:var(--mist);font-weight:400}
 .dk-t h3{margin-top:var(--s2);font-size:clamp(1.875rem,1rem + 2.3vw,3.5rem);line-height:1.04;letter-spacing:var(--track-h2);text-wrap:balance}
-.dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem;text-wrap:balance}
+.dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem;text-wrap:balance}.dk-line:empty,.tr-d{display:none}
 .swap{animation:swap 420ms var(--ease)}@keyframes swap{from{opacity:0;transform:translateX(18px)}}
 .dk-clock{align-self:end;display:grid;justify-content:start;grid-template-columns:auto auto;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .dk-clock b{font-weight:400;font-size:clamp(3.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.07em}
@@ -44,14 +44,13 @@
 /* At rest: a track list. The row you pick opens into the player */
 .tracks{position:relative;z-index:2;border-top:1px solid var(--line-pond)}
 .tracks li{border-bottom:1px solid var(--line-pond)}
-.tr{display:grid;grid-template-columns:5.5rem 14rem minmax(0,1fr) auto 3.5rem;gap:var(--s6);align-items:center;padding:var(--s4) var(--s4) var(--s4) 0;color:#fff;text-decoration:none;transition:background var(--quick) var(--ease)}
+.tr{display:grid;grid-template-columns:5.5rem 11.5rem minmax(0,1fr) auto 3.5rem;gap:var(--s6);align-items:center;padding:var(--s4) var(--s4) var(--s4) 0;color:#fff;text-decoration:none;transition:background var(--quick) var(--ease)}
 /* The row slides in on hover without taking any room, so no line wraps and nothing below it moves */
 .tr-a,.tr-s,.tr-w{transition:translate var(--settle) var(--ease)}
 .tr-a{overflow:hidden;width:5.5rem;aspect-ratio:1;border-radius:var(--r)}.tr-a img{width:100%;height:100%;object-fit:cover}
 .tr-s{display:grid;gap:2px;line-height:1.35}.tr-s b{font-weight:var(--w-strong);font-size:var(--t-lead)}.tr-s span{color:var(--mist)}
-.tr-t{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(1.75rem,1rem + 1.9vw,3rem);line-height:1.05;letter-spacing:var(--track-h2)}
+.tr-t{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(1.5rem,-.35rem + 3.1vw,2.75rem);line-height:1.05;letter-spacing:var(--track-h2)}
 .tr-w{display:grid;gap:.4rem;min-width:0}
-.tr-d{color:var(--mist);line-height:1.4}
 .tr-n{font-family:var(--mono);font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--mist);transition:color var(--quick)}
 .tr-p{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-pond);transition:background var(--quick),box-shadow var(--quick)}
 .tr-p svg{width:1.5rem;height:1.5rem;fill:#fff}
@@ -65,7 +64,7 @@
 .tracks.on{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--s4);margin-top:var(--s4);border-top:0}
 .on li{border:0}.on .open{display:none}
 .on .tr{grid-template-columns:4rem minmax(0,1fr);grid-template-rows:1fr auto;gap:0 var(--s4);height:100%;padding:var(--s3);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-pond)}
-.on .tr-a{width:4rem;grid-row:1/3}.on .tr-s,.on .tr-p,.on .tr-d{display:none}
+.on .tr-a{width:4rem;grid-row:1/3}.on .tr-s,.on .tr-p{display:none}
 .on .tr-w{align-self:center}
 .on .tr-t{font-size:1.125rem;line-height:1.15;letter-spacing:-.01em}
 .on .tr-n{font-size:.9375rem}
@@ -81,7 +80,7 @@
   .dk-spot{padding-inline:var(--s4)}
   .dk-t{padding-right:var(--s7)}
   /* Rows on a phone: cover with the play mark on it, the title on one line, then who and how long */
-  .tr-s span,.tr-d{display:none}
+  .tr-s span{display:none}
   .tr{grid-template-columns:4rem auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 .75rem;align-items:baseline;padding:var(--s3) 0}
   .tr-a{width:4rem;grid-area:1/1/5/2}
   .tr-w{grid-area:2/2/3/4}.tr-t{font-size:clamp(1rem,calc((100vw - 2*var(--edge) - 4.75rem)/15.9),1.375rem);line-height:1.2;letter-spacing:-.02em}
