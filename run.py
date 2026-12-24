@@ -178,7 +178,7 @@ def spotonly(p, d, n):
     note(d, 'after-row', n, c); f = d['after-row']['extra']['frame']
     if f: M.press(f[0] + f[2] - 21 + M.OFF[0], f[1] + f[3] - 26 + M.OFF[1]); time.sleep(6); note(d, 'after-press', n, c); time.sleep(3); note(d, 'after-press-3s', n, c)
     d['x-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
-ST = "()=>{const s=document.querySelector('.um'),m=s.querySelector('.um-map').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),g=s.getBoundingClientRect(),c=s.querySelector('canvas'),b=[...s.querySelectorAll('ol>li')],R=l=>{const q=document.createRange();q.selectNodeContents(l.firstChild);const r=q.getBoundingClientRect();return[r.left,r.right]};return{y:Math.round(scrollY),ih:innerHeight,iw:innerWidth,stage:[g.top,g.height].map(Math.round),map:[m.top,m.height,m.width].map(Math.round),list:[o.top,o.bottom].map(Math.round),cls:s.className,num:s.querySelector('.um-num').textContent,word:s.querySelector('.um-word').textContent,lit:b.filter(x=>x.hasAttribute('data-lit')).length,pick:b.findIndex(x=>x.hasAttribute('data-on')),fs:getComputedStyle(b[0]).fontSize,ends:[Math.round(Math.min(...b.map(x=>R(x)[0]))),Math.round(Math.max(...b.map(x=>R(x)[1])))],cv:[c.width,c.height],n:b.length}}"
+ST = "()=>{const s=document.querySelector('.um'),m=s.querySelector('.um-map').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),g=s.getBoundingClientRect(),k=s.querySelector('.um-card'),K=k.getBoundingClientRect(),P=k.querySelector('img[data-on]'),b=[...s.querySelectorAll('ol>li')],R=l=>{const q=document.createRange();q.selectNodeContents(l.querySelector('button')||l);const r=q.getClientRects()[0];return[r.left,r.right]};return{y:Math.round(scrollY),ih:innerHeight,iw:innerWidth,stage:[g.top,g.height].map(Math.round),map:[m.top,m.height,m.width].map(Math.round),list:[o.top,o.bottom].map(Math.round),card:[K.left,K.top,K.right,K.bottom].map(Math.round),label:k.querySelector('b').textContent,none:k.hasAttribute('data-none'),photo:P?[P.src.split('/').pop().split('?')[0],P.naturalWidth,P.naturalHeight]:null,imgs:k.querySelectorAll('img').length,num:s.querySelector('.um-num').textContent,word:s.querySelector('.um-word').textContent,lit:b.filter(x=>x.hasAttribute('data-lit')).length,pick:b.findIndex(x=>x.hasAttribute('data-on')),fs:getComputedStyle(b[0]).fontSize,ends:[Math.round(Math.min(...b.map(x=>R(x)[0]))),Math.round(Math.max(...b.map(x=>R(x)[1])))],n:b.length}}"
 def cst(): return js('return (' + ST + ')()')
 OFFJ = 'return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]'
 def edge():
@@ -199,14 +199,22 @@ def cmap(p, d, n):
     d['names'] = []
     for i in range(32):
         js("const r=document.querySelectorAll('.um ol>li')[arguments[0]].getBoundingClientRect();if(r.top<100||r.bottom>innerHeight-70)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.6); edge()
-        k = tap('.um ol>li', i, scroll=False); time.sleep(.45); x = cst(); d['names'].append([i, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", i), x['pick'], '', k['w'], k['h'], k['clear'], x['stage'][0]])
+        k = tap('.um ol>li', i, scroll=False); time.sleep(.9); x = cst(); d['names'].append([i, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", i), x['pick'], [x['label'], x['photo'], x['none']], k['w'], k['h'], k['clear'], x['stage'][0]])
         if i in (0, 5, 15, 31): shot(n + 'name%02d' % i)
     print('   names wrong', [q for q in d['names'] if q[0] != q[2]], flush=True)
     d['lights'] = []; js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge()
     for i in (0, 5, 12, 20, 29):
-        q = js("return import(location.pathname+'map/campus-core.js?v=696f4d44').then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
+        q = js("const q0='?v='+[...document.scripts].map(x=>x.src).find(x=>x.includes('uniteus-page.js')).split('v=')[1];return import(location.pathname+'map/campus-core.js'+q0).then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
         M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); g = cst()['pick']; d['lights'].append([i, q, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", g) if g >= 0 else None]); shot(n + 'light%02d' % i)
     print('   lights', d['lights'], flush=True)
+    # a finger sliding across the map moves the photo and not the page; one going up moves the page
+    r = js("const r=document.querySelector('.um canvas').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]"); mid = r[1] + (r[3] - r[1]) * .55; d['slide'] = [cst()]
+    js("const s=document.querySelector('.um'),L=window.__s=[];let l='';const f=()=>{const v=[scrollY|0,s.querySelector('.um-card b').textContent],k=v.join();if(k!==l){l=k;L.push([Date.now()%1e6,...v])}requestAnimationFrame(f)};f()")
+    with Film(n + 'slide'):
+        M.drag(r[0] + (r[2] - r[0]) * .15 + M.OFF[0], mid + M.OFF[1], r[2] - 40 + M.OFF[0], mid + M.OFF[1] - 25, ms=3500, hold=600); time.sleep(1.2); d['slide'].append(cst()); shot(n + 'slid')
+        M.drag(r[2] - 60 + M.OFF[0], mid + M.OFF[1], r[0] + 60 + M.OFF[0], mid + M.OFF[1] + 30, ms=3000, hold=600); time.sleep(1.2); d['slide'].append(cst())
+        d['slid'] = js('return __s'); M.drag((r[0] + r[2]) / 2 + M.OFF[0], mid + M.OFF[1], (r[0] + r[2]) / 2 + 8 + M.OFF[0], mid - 160 + M.OFF[1], ms=500, hold=200); time.sleep(1.2); d['slide'].append(cst())
+    print('   slide', d['slid'], [(q['y'], q['label']) for q in d['slide']], flush=True)
     js("scrollTo({top:0,behavior:'instant'})"); time.sleep(1.5); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-80,behavior:'instant'})"); time.sleep(1); note(d, 'back', n, ST)
     if not JOB.get('side'):
         for k, o in (('turned', 'LANDSCAPE'), ('turned-back', 'PORTRAIT')):
