@@ -73,7 +73,7 @@
   .lu-open .lu-in{align-items:stretch}
   .lu-copy{width:auto;display:flex;flex-direction:column;align-items:flex-start;padding-block:var(--s5) var(--s5)}
   .lu-logo{height:clamp(5.5rem,19svh,9rem);margin-bottom:auto}
-  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/8.7),5rem);margin-top:0}
+  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/8.8),5rem);margin-top:0;white-space:nowrap}
   .lu-open .lu-lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.4;max-width:none;text-wrap:balance}
   .lu-date .lu-in{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-content:center;padding-block:var(--s3)}
   .lu-date h2{font-size:1.375rem;line-height:1.2}

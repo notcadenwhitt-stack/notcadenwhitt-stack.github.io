@@ -241,3 +241,4 @@
   /* Book Chad stays the only red button down there */
   .feed .fb-all{justify-self:start;min-height:2.75rem;padding:0;background:none;color:var(--barn);font-weight:var(--w-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
 }
+@media (max-width:47.99rem){.wh-foot p{text-wrap:balance}}

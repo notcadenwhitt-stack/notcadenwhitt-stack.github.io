@@ -62,7 +62,7 @@
   .say-tape{height:2.75rem;visibility:hidden}.say.on .say-tape{visibility:visible}.say.on .say-t{visibility:hidden}
   .say-clock{font-size:1.375rem;min-width:3.2ch;letter-spacing:-.04em}
   .say-from{display:block;grid-column:1/-1;margin-top:.75rem;border-top:1px solid var(--line);font-size:1rem}.say-from .link{display:inline-block;padding-block:.75rem;color:var(--barn);text-decoration-color:currentColor}
-  .j-mirror,.j-stop{min-height:min(44rem,calc(100vh - 8rem));min-height:min(44rem,calc(100svh - 4rem))}
+  .j-mirror,.j-stop{min-height:min(50rem,calc(100vh - 8rem));min-height:min(50rem,calc(100svh - 4rem))}
   .j-note{width:84vw;width:min(84vw,calc((100svh - 17rem)*.95));margin-bottom:3.5rem}
   .j-stop h2{font-size:min(14vw,7rem);line-height:1}
   .j-full .j-pic{object-position:9% 50%}.j-unite .j-pic{object-position:50% 50%}
@@ -83,7 +83,7 @@
   .j-cut{grid-area:1/1;height:min(165vw,calc(100vh - 8rem));height:min(165vw,calc(100svh - 4rem))}.j-cut img{height:100%;object-fit:cover;object-position:66% 0}
   .j-a{grid-area:1/1;align-self:end;position:relative;z-index:1;padding:6rem var(--edge) 1.5rem;background:linear-gradient(rgba(5,24,29,0),rgba(5,24,29,.72) 42%,var(--night))}
   .j-net .j-p{margin-top:.75rem}.j-b{padding:1.5rem var(--edge) 2.25rem}
-  .j-unite{--say:8.5rem}
+  .j-unite{--say:8.5rem}.j-unite .j-p .link{display:inline-block}
 }
 /* The smallest iPhones, with Safari's bars showing */
 @media (max-width:59.99rem) and (max-aspect-ratio:1/1) and (max-height:38rem){
@@ -95,5 +95,14 @@
 @media (max-width:59.99rem) and (max-height:32rem) and (min-aspect-ratio:1/1){
   .j-mirror{min-height:0;grid-template-rows:auto auto}.j-glass{min-height:max(15rem,calc(100vh - 4.5rem));min-height:max(15rem,calc(100svh - 4.5rem))}
   .j-note{width:82vw;width:min(82vw,max(18rem,calc((100svh - 10.5rem)*3.28)));margin-bottom:2.25rem}.j-glass p{bottom:var(--s4)}
+  /* Schools and the net: two columns, so a stop fits the short screen */
+  .j-hs .j-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7);align-items:center;align-self:center;padding-block:var(--s5)}
+  .j-hs .j-in>div+div{margin-top:0}.j-hs h2{margin-top:.5rem;font-size:min(6.6vw,3.5rem)}.j-hs .j-p{margin-top:.75rem;font-size:1.0625rem}
+  .j-row{font-size:1.1875rem;padding:.55rem 0}.j-num{font-size:min(16vw,8.5rem)}
+  .j-ticks{gap:.5rem;margin-top:1.25rem}.j-ticks i{max-width:none;height:2rem}.j-goal>p:last-child{margin-top:.75rem;font-size:1.125rem}
+  .j-scene{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+  .j-cut{grid-column:1;grid-row:1/span 2;align-self:stretch;height:calc(100vh - 4rem);height:calc(100svh - 4rem);min-height:17rem}.j-cut img{height:100%;object-fit:cover;object-position:50% 8%}
+  .j-a,.j-b{grid-column:2;padding:0 var(--edge) 0 var(--s6)}.j-a{align-self:end;padding-bottom:var(--s5)}.j-b{align-self:start}
+  .j-net h2{font-size:min(5vw,2.75rem);white-space:nowrap}.j-net .j-p{margin-top:.5rem;font-size:1.0625rem}
 }
 .j-stop .say :focus-visible,.j-mirror .say :focus-visible,.j-net .say :focus-visible{outline-color:var(--ink)}
