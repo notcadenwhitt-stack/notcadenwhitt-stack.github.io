@@ -33,6 +33,13 @@
 .lu-btn:active{transform:translateY(1px)}
 @media (hover:hover){.lu-btn:hover{background:#36363a}}
 
+/* What Level Up is (Caden: "They need to know what it is", and never "conference" or days here). Black parts the light date bar from the grey 37x. One flat color, no label */
+.lu-what{background:var(--lu-black);padding-block:clamp(4rem,14svh,8rem)}
+.lu-what .lu-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:center}
+.lu-what h2{font-size:clamp(3.5rem,6.3vw,6.5rem)}
+.lu-what p{max-width:27rem;color:var(--lu-silver)}
+@media (max-width:59.99rem){.lu-what{padding-block:3.5rem}.lu-what .lu-in{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.lu-what h2{font-size:min(calc((100vw - 2*var(--edge))/5.35),5rem)}.lu-what p{max-width:34rem}}
+
 /* One percent a day. It holds while the line is drawn */
 .lu-year{background:linear-gradient(118deg,#4a4a50 0,#37373b 40%,#2c2c30 100%)}
 .lu-hold{display:grid;align-items:center;min-height:calc(100svh - 4.5rem);padding-block:clamp(2rem,6svh,5rem)}
