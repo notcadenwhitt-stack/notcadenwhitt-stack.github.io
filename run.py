@@ -238,14 +238,15 @@ def evmap(p, d, n):
     for i in range(0, ev()['n'], JOB.get('every', 1)):
         js("const r=document.querySelectorAll('.um ol>li')[arguments[0]].getBoundingClientRect();if(r.top<100||r.bottom>innerHeight-70)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.5); edge()
         t = js("const l=document.querySelectorAll('.um ol>li')[arguments[0]];return[l.querySelector('button').firstChild.data,l.querySelector('small').textContent]", i); y0 = ev()['y']
-        k = tap('.um ol>li button', i, scroll=False); time.sleep(1); x = ev()
+        c0 = js('return __probe.click.length'); k = tap('.um ol>li button', i, scroll=False); time.sleep(1); x = ev()
+        if not x['open']: x['clicks'] = js('return[__probe.click.slice(arguments[0]),__probe.touch.slice(-3)]', c0); shot(n + 'missed%02d' % i); k2 = tap('.um ol>li button', i, scroll=False); time.sleep(1); x['second'] = ev()['open']
         if i % 6 == 0: shot(n + 'name%02d' % i)
         edge(); z = tap('.um-shut', scroll=False) if x['shut'] else None; time.sleep(.5); w = ev(); d['names'].append([i, t, x, z, dict(open=w['open'], y=w['y'], y0=y0)])
         if w['open']: js("document.querySelector('.um-shut').click()")
     print('   wrong', [(q[1], q[2]['name'], q[2]['open'], q[4]) for q in d['names'] if q[1][0] != q[2]['name'] or not q[2]['open'] or q[4]['open']], flush=True)
     js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge(); d['dots'] = []
     PT = "const q0='?v='+[...document.scripts].map(x=>x.src).find(x=>x.includes('uniteus-page.js')).split('v=')[1];return import(location.pathname+'map/campus-core.js'+q0).then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
-    for i in (0, 7, 14, 21, 28, 35):
+    for i in (0, 7, 14, 21, 28, 33):
         q = js(PT, i); M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(1); x = ev(); shot(n + 'dot%02d' % i); d['dots'].append([q[2], x['name'], x['open'], x['kept']])
     M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.8); d['again'] = ev()['open']
     if d['again']: js("document.querySelector('.um-shut').click()")
