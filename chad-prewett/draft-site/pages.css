@@ -1,0 +1,81 @@
+/* The other six pages. Same type, gaps, corners and buttons as home. Each page has its own shape. */
+.wide{width:100%;padding-inline:var(--edge)}
+.big-h{font-size:clamp(2.5rem,1rem + 5vw,6rem);line-height:1;letter-spacing:var(--track-display)}
+main h2{text-wrap:balance}
+.bar{--bar:4.5rem}
+
+/* His story: the bench, then the years beside the net, then what changed him */
+.s-open{position:relative;height:calc(100svh - 4.5rem);min-height:34rem;overflow:hidden}
+.s-open img{width:100%;height:100%;object-fit:cover;object-position:0 30%}
+.s-open::after{content:"";position:absolute;inset:0;background:radial-gradient(70vw 70vh at 88% 0,rgba(5,24,29,.82),rgba(5,24,29,0))}
+.s-open h1{position:absolute;z-index:1;top:9svh;right:var(--edge);width:6.4em;font-size:clamp(3rem,6vw,7rem);line-height:1}
+.years{display:grid;grid-template-columns:minmax(0,1fr) 41vw;gap:var(--s8);padding-inline:var(--edge)}
+.yr-pic{position:sticky;top:calc(4.5rem + var(--s6));grid-column:2;grid-row:1;height:calc(100svh - 4.5rem - 2*var(--s6));margin-block:var(--s8);overflow:hidden;border-radius:var(--r);background:var(--pond)}
+.yr-pic img{width:100%;height:100%;object-fit:cover;object-position:70% 0;transform:scale(calc(1 + var(--z,0)*.22));transform-origin:62% 8%}
+.years ol{grid-column:1;grid-row:1;padding-block:var(--s8)}
+.years li{display:grid;align-content:center;min-height:72svh}
+.years b{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(5rem,15.5vw,17rem);line-height:.82;letter-spacing:-.06em;font-feature-settings:"lnum";transition:color var(--settle)}
+.years h2{margin-top:var(--s6);font-size:clamp(1.75rem,1rem + 1.9vw,2.75rem)}
+.years p{margin-top:var(--s3);max-width:26rem;font-size:var(--t-lead);line-height:var(--lh-lead)}
+.dim .years li:not(.now) b{color:#C3D0CF}
+.hard{display:grid;grid-template-columns:minmax(0,1fr) 44vw;gap:var(--s8);align-items:stretch}
+.hd-t{display:grid;align-content:space-between;gap:var(--s7);padding:var(--s9) 0 var(--s9) var(--edge)}
+.hd-t h2{font-size:clamp(2.25rem,1rem + 3.3vw,4.25rem);line-height:1.02}
+.hd-t .lead{max-width:31rem}
+.hd-t blockquote p{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,.85rem + 1.45vw,2.5rem);line-height:1.2;letter-spacing:-.015em}
+.hard figure{min-height:min(52rem,100svh)}
+.hard img{width:100%;height:100%;object-fit:cover;object-position:52% 0}
+.away{padding-block:var(--s9)}
+.aw-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6) var(--s8);margin-top:var(--s7)}
+.aw-t .lead{max-width:27rem}
+.aw-t .quote p{font-size:clamp(1.5rem,.85rem + 1.45vw,2.5rem);line-height:1.22}
+.quote footer{color:var(--steel);font-size:1rem}.quote footer b{color:var(--ink)}
+.aw-h{margin-top:var(--s9)}
+.doors{margin-top:var(--s5)}
+.doors a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s3) var(--s8);align-items:baseline;padding-block:var(--s5);border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.doors b{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(2rem,1rem + 2.8vw,4rem);line-height:1;letter-spacing:var(--track-h2)}
+.doors span{font-size:var(--t-lead);line-height:var(--lh-lead)}
+@media (hover:hover){.doors a:hover b{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:4px;text-underline-offset:.16em}}
+
+/* Speaking: the rooms slide past, then the five talks light up one at a time */
+.k-open{overflow:hidden;background:var(--paper)}
+.k-top{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:var(--s8);align-items:end;padding:clamp(3rem,8svh,5.5rem) var(--edge) clamp(2rem,6svh,3.5rem)}
+.k-top .display{font-size:clamp(2.75rem,6.6vw,7.5rem);line-height:.98;max-width:9.5em}
+.k-top .btn{margin-top:var(--s5)}
+.reel{padding-bottom:var(--s8)}
+.reel-in{display:flex;gap:var(--s4);width:max-content;padding-left:var(--edge);transform:translate3d(calc(var(--x,0)*1px),0,0);will-change:transform}
+.reel img{width:auto;height:clamp(16rem,52svh,36rem);border-radius:var(--r)}
+.talks{padding-block:var(--s8)}
+.tk-h{font-size:var(--t-h3);color:var(--mist)}
+.talks li{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s3) var(--s7);align-items:center;min-height:clamp(9rem,21svh,13rem);border-bottom:1px solid var(--line-pond)}
+.talks li:last-child{border:0}
+.talks h3{font-size:clamp(2.25rem,5.6vw,6rem);line-height:1;letter-spacing:var(--track-display)}
+.talks p{font-size:var(--t-lead);line-height:var(--lh-lead);max-width:24rem}
+.talks h3,.talks p{transition:opacity 380ms var(--ease)}
+.dim .talks li:not(.now) h3{opacity:.36}.dim .talks li:not(.now) p{opacity:0}
+@media (hover:hover){.dim .talks li:hover h3,.dim .talks li:hover p{opacity:1}}
+.said-by{display:grid;grid-template-columns:50vw minmax(0,1fr);gap:var(--s8)}
+.said-by figure{min-height:min(54rem,100svh)}
+.said-by img{width:100%;height:100%;object-fit:cover;object-position:40% 0}
+.sb-t{display:grid;align-content:center;gap:var(--s8);padding:var(--s8) var(--edge) var(--s8) 0}
+.sb-t .quote p{font-size:clamp(1.5rem,.85rem + 1.45vw,2.375rem);line-height:1.22}
+
+@media (max-width:59.99rem){
+  .s-open{height:auto;min-height:0;display:flex;flex-direction:column}
+  .s-open img{height:min(108vw,60svh);object-position:17% 0}.s-open::after{display:none}
+  .s-open h1{position:static;width:auto;padding:var(--s6) var(--edge) var(--s7);font-size:clamp(2.75rem,13vw,5rem)}
+  .years{grid-template-columns:minmax(0,1fr);gap:0}
+  .yr-pic{position:relative;top:0;grid-column:1;grid-row:auto;height:auto;aspect-ratio:4/4.6;margin:var(--s7) 0 0}.yr-pic img{transform:none}
+  .years ol{grid-row:auto;padding-block:var(--s7)}
+  .years li{min-height:0;padding-block:var(--s6)}.years b{font-size:32vw}.years h2{margin-top:var(--s4)}
+  .hard,.said-by{grid-template-columns:minmax(0,1fr);gap:0}
+  .hard figure{order:-1;min-height:0;aspect-ratio:1}.said-by figure{min-height:0;aspect-ratio:1}
+  .hd-t{padding:var(--s7) var(--edge) var(--s8)}.sb-t{padding:var(--s7) var(--edge) var(--s8);gap:var(--s7)}
+  .away{padding-block:var(--s8)}.aw-t,.doors a{grid-template-columns:minmax(0,1fr)}.aw-h{margin-top:var(--s8)}
+  .k-top{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-block:var(--s7) var(--s6)}.k-top .display{font-size:clamp(2.75rem,12.6vw,5rem)}
+  .k-top .btn{width:100%;min-height:3.5rem}
+  .reel{padding-bottom:var(--s7)}.reel img{height:62vw}
+  .talks li{grid-template-columns:minmax(0,1fr);align-content:center;min-height:0;padding-block:var(--s6)}
+  .talks h3{font-size:clamp(2.125rem,10.4vw,4rem)}
+  .dim .talks li:not(.now) p{opacity:.36}
+}

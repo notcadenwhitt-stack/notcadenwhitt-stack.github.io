@@ -12,17 +12,17 @@
 .lu h1 span,.lu-year h2 span,.lu-n{background:var(--lu-chrome);-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text;background-clip:text;color:transparent}
 .lu-lead{font-size:var(--t-lead);line-height:1.5;text-wrap:pretty}
 .lu :focus-visible{outline-color:#fff}
-.lu-date :focus-visible,.lu-two :focus-visible{outline-color:#121214}
+.lu-date :focus-visible,.lu-men :focus-visible{outline-color:#121214}
 
 /* The opener: Chad and the room, with the date bar sitting under it on the first screen */
 .lu-open{overflow:hidden;background:var(--lu-black);height:calc(100svh - 4.5rem - var(--lu-bar));min-height:27rem;max-height:62rem}
 .lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 36%}
-.lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.86) 32%,rgba(5,5,6,.36) 48%,rgba(5,5,6,0) 62%)}
+.lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.88) 34%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 70%)}
 .lu-open .lu-in{position:relative;z-index:1;height:100%;display:grid;align-items:center}
-.lu-copy{width:min(46vw,46rem)}
-.lu-logo{width:auto;height:clamp(6rem,19svh,11.5rem);margin-left:-.25rem}
-.lu h1{margin-top:clamp(.75rem,2.4svh,1.5rem);font-size:min(4.1vw,8.4svh,4.75rem);line-height:1.12}
-.lu-open .lu-lead{margin-top:clamp(.75rem,2svh,1.25rem);max-width:29rem}
+.lu-copy{width:min(64vw,62rem)}
+.lu-logo{width:auto;height:clamp(6rem,18svh,11.5rem);margin-left:-.25rem}
+.lu h1{margin-top:clamp(.75rem,2.4svh,1.5rem);font-size:min(4.15vw,9svh,4.75rem);line-height:1.12}
+.lu-open .lu-lead{margin-top:clamp(.75rem,2svh,1.25rem);max-width:31rem}
 
 /* The date: brushed silver, like the buttons on their site */
 .lu-date{background:linear-gradient(100deg,#f4f4f7 0,#d2d2d9 30%,#b9b9c2 62%,#e3e3e9 88%,#d8d8df 100%);color:#121214}
@@ -35,7 +35,7 @@
 @media (hover:hover){.lu-btn:hover{background:#36363a}}
 
 /* One percent a day. It holds while the line is drawn */
-.lu-year{background:linear-gradient(118deg,#36363a 0,#222225 34%,var(--lu-bg) 66%)}
+.lu-year{background:linear-gradient(118deg,#4a4a50 0,#37373b 40%,#2c2c30 100%)}
 .lu-hold{display:grid;align-items:center;min-height:calc(100svh - 4.5rem);padding-block:clamp(2rem,6svh,5rem)}
 .lu-hold .lu-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
 .lu-chart{--x:1;--y:1;position:relative;height:min(66svh,40rem);min-height:22rem;margin-bottom:2rem}
@@ -44,25 +44,24 @@
 .lu-n{display:inline-block;padding:.12em .06em .06em 0;margin-top:-.12em;font-family:"Anton",Impact,sans-serif;font-size:min(20vw,40svh,21rem);line-height:.98;letter-spacing:-.01em}
 .lu-dot{position:absolute;left:calc(var(--x)*100%);top:calc((1 - var(--y))*100%);width:.875rem;height:.875rem;margin:-.4375rem;border-radius:50%;background:var(--lu-orange)}
 .lu-days{position:absolute;inset:100% 0 auto;display:flex;justify-content:space-between;padding-top:var(--s3);font:600 1rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lu-mute);font-variant-numeric:tabular-nums}
-.lu-year h2{text-indent:-.36em;font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
+.lu-year h2{text-indent:-.42em;font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
 .lu-words .lu-lead{margin-top:var(--s5)}
 @media (min-width:60rem) and (min-height:34rem){
   .lu-year.lu-go{height:calc(100svh - 4.5rem + 65svh)}
   .lu-go .lu-hold{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
 }
 
-/* The two days */
-.lu-two{background:#dededf;color:#121214;padding-block:var(--section)}
-.lu-two .lu-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--gutter) var(--s8)}
-.lu-plan{align-self:center}
-.lu-plan div{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid #a9a9b3}
-.lu-plan h2+div{margin-top:var(--s7)}
-.lu-plan h3{font:600 1.125rem/1.3 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.lu-plan p{margin-top:var(--s3);max-width:31rem;font-size:var(--t-lead);line-height:1.5;text-wrap:pretty}
-.lu-tall img{width:100%;max-height:min(46rem,calc(100svh - 8rem));min-height:26rem;object-fit:cover;object-position:50% 20%;border-radius:var(--r)}
-.lu-tall figcaption{color:#4b4b54}
-.lu-row{grid-column:1/-1;display:flex;gap:var(--gutter);margin-top:var(--s7)}
-.lu-row img{flex:var(--a) 1 0;min-width:0;width:0;aspect-ratio:var(--a);height:auto;object-fit:cover;border-radius:var(--r)}
+/* Chad there: his color photo fills the window under the menu. The stage behind him is black, so the photo runs into black on the left and the words sit there, clear of him */
+.lu-chad{overflow:hidden;background:#040405;color:#fff;height:calc(100svh - 4.5rem);min-height:28rem;max-height:66rem}
+.lu-him{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:50% 4%}
+.lu-chad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040405 18%,rgba(4,4,5,.82) 32%,rgba(4,4,5,.3) 44%,rgba(4,4,5,0) 52%)}
+.lu-chad .lu-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2.5rem,9svh,6rem)}
+.lu-chad h2{font-size:min(8.4vw,17svh,9rem);line-height:1.08}
+.lu-chad .lu-lead{margin-top:var(--s5);max-width:min(25rem,38vw)}
+
+.lu-men{background:#dededf;color:#121214;padding-block:clamp(2.5rem,8svh,6rem)}
+.lu-men img{width:100%;height:min(64vw,calc(100svh - 4.5rem - 2*clamp(2.5rem,8svh,6rem) - 2.25rem));min-height:22rem;object-fit:cover;object-position:50% 12%;border-radius:var(--r)}
+.lu-men figcaption{color:#4b4b54}
 
 @media (max-width:59.99rem){
   .lu-open{height:auto;min-height:0;max-height:none;padding-bottom:var(--s7)}
@@ -76,14 +75,16 @@
   .lu-date h2{font-size:min(calc((100vw - 2*var(--edge))/8.6),4rem)}
   .lu-btn{min-height:3.5rem;margin-top:var(--s2)}
   .lu-hold{min-height:0;padding-block:var(--s8)}
-  .lu-hold .lu-in,.lu-two .lu-in{grid-template-columns:minmax(0,1fr)}
+  .lu-hold .lu-in{grid-template-columns:minmax(0,1fr)}
   .lu-hold .lu-in{gap:var(--s7)}
   .lu-chart{height:min(82vw,30rem);min-height:0}
   .lu-n{font-size:min(38vw,13rem)}
-  .lu-tall{margin-top:var(--s5)}
-  .lu-tall img{max-height:none;min-height:0;aspect-ratio:.87}
-  .lu-row{flex-wrap:wrap;margin-top:var(--s5)}
-  .lu-row img:nth-child(2){order:-1;flex:1 0 100%;width:100%}
+  .lu-him{width:100%;object-position:50% 0}
+  .lu-chad::after{background:linear-gradient(rgba(4,4,5,0) 45%,rgba(4,4,5,.86) 72%,#040405)}
+  .lu-chad .lu-in{padding-bottom:var(--s7)}
+  .lu-chad h2{font-size:min(17vw,14svh,8rem)}
+  .lu-chad .lu-lead{max-width:30rem;margin-top:var(--s4)}
+  .lu-men img{height:auto;min-height:0;aspect-ratio:1.3}
 }
 @media (min-width:37.5rem) and (max-width:59.99rem){.lu-room{object-position:72% 40%}.lu-open .lu-lead{max-width:none}}
 

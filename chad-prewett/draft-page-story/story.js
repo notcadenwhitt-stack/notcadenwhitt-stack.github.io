@@ -47,8 +47,13 @@ const all=[...document.querySelectorAll('.say')].map(S=>{const a=+S.dataset.s,b=
   cv.onclick=e=>{const r=cv.getBoundingClientRect();pos=a+Math.min(.97,Math.max(0,(e.clientX-r.left)/r.width))*len;if(au)au.currentTime=pos;want||play();paint()};
   document.addEventListener('oneplays',e=>{if(e.detail!==S&&want)stop()});new ResizeObserver(size).observe(cv);size();S.clip={get au(){return au}};return size});
 document.fonts&&document.fonts.ready.then(()=>all.forEach(f=>f()));
-/* 3. One hold: the net photo travels from his hands up to his fist while the date changes. Plain scrolling, nothing captured. */
+/* The high schools: the number counts up once as it comes into view, then the results or the ticks light up with it */
+if(!RM.matches)document.querySelectorAll('.j-num').forEach(x=>{const box=x.parentNode,b=+x.textContent,a=+x.dataset.from,tick=[...box.querySelectorAll('.j-ticks i')];if(x.getBoundingClientRect().top<innerHeight*.8)return;
+  x.textContent=a;x.setAttribute('aria-label',b);box.classList.add('wait');tick.forEach(i=>i.classList.add('off'));
+  const io=new IntersectionObserver(E=>{if(!E[0].isIntersecting)return;io.disconnect();const D=1200,t0=performance.now(),f=n=>{const v=Math.round(a+(b-a)*Math.min(1,(n-t0)/D));x.textContent=v;tick.forEach((i,k)=>i.classList.toggle('off',k>=v));if(v<b)return requestAnimationFrame(f);
+    const R=[...box.querySelectorAll('.j-row')];R.forEach(r=>r.style.opacity=.12);box.classList.remove('wait');R.forEach((r,k)=>setTimeout(()=>r.style.opacity='',150+k*260))};requestAnimationFrame(f)},{threshold:1,rootMargin:'0px 0px -18% 0px'});io.observe(x)});
+/* 3. One hold: the photo starts close on Chad and the scissors and pulls back until the whole net is in, while the date changes. His face stays in view. Plain scrolling, nothing captured. */
 (()=>{const s=$('.j-net');if(!s)return;const g=$('.j-stage',s),sc=$('.j-scene',s),c=$('.j-cut',s),ok=matchMedia('(min-width:60rem) and (min-height:32rem) and (prefers-reduced-motion:no-preference)');
-const go=()=>{if(!R.classList.contains('hold'))return c.style.transform='';const p=Math.min(1,Math.max(0,((parseFloat(getComputedStyle(g).top)||0)-s.getBoundingClientRect().top)/(s.offsetHeight-g.offsetHeight))),room=c.offsetHeight-sc.offsetHeight;c.style.transform=`translate3d(0,${-(1-p)*room}px,0)`;g.classList.toggle('left',p>.5)};
+const go=()=>{if(!R.classList.contains('hold'))return c.style.transform='';const p=Math.min(1,Math.max(0,((parseFloat(getComputedStyle(g).top)||0)-s.getBoundingClientRect().top)/(s.offsetHeight-g.offsetHeight)));c.style.transform=`scale(${1.3-.3*p})`;g.classList.toggle('left',p>.5)};
 const set=()=>{R.classList.toggle('hold',ok.matches);go()};let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;go()})},{passive:true});addEventListener('resize',set);ok.addEventListener('change',set);addEventListener('load',go);new ResizeObserver(go).observe(c);set()})();
 })();
