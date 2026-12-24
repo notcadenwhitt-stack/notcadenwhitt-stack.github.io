@@ -130,7 +130,7 @@
   .sp-say h1{font-size:min(6.4vw,14svh)}.sp-open .sp-say .lead{font-size:1rem;margin-top:.75rem}
   .sp-row{margin-top:1rem}.sp-row .btn{display:inline-flex;min-height:2.75rem}
   .sp-tell{padding-block:1.75rem 2rem}.sp-tell .big-h{font-size:min(5vw,2.25rem)}
-  .sp-tell-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;margin-top:1rem}.sp-film{margin-inline:0;border-radius:var(--r)}.sp-play{left:.75rem;bottom:.75rem}
+  .sp-tell-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;margin-top:1rem}.sp-film{margin-inline:0;border-radius:var(--r)}.sp-play{left:.75rem;bottom:.75rem;min-height:3rem;padding:0 var(--s4) 0 .75rem;gap:var(--s2);font-size:.9375rem;white-space:nowrap}
   .sp-vouch{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.sp-vouch blockquote+blockquote{margin:0;padding:0;border:0}
   .sp-row5{--cw:20rem}
 }

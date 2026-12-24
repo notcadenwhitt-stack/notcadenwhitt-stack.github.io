@@ -72,10 +72,10 @@
 }
 /* Phones held upright */
 @media (max-width:59.99rem) and (max-aspect-ratio:1/1){
-  .j-hs .j-in{align-self:stretch;display:grid;align-content:space-between;padding-block:clamp(1.75rem,6svh,3.25rem) clamp(1.5rem,4.5svh,2.5rem)}.j-hs .j-in>div+div{margin-top:var(--s5)}
+  .j-hs .j-in{align-self:stretch;display:grid;align-content:space-between;padding-block:clamp(1.375rem,5svh,3.25rem) clamp(1.125rem,4svh,2.5rem)}.j-stop h2{font-size:min(13.4vw,7rem)}.j-hs .j-p{margin-top:var(--s4)}.j-hs .j-in>div+div{margin-top:var(--s5)}
   .j-row{padding:.7rem 0}
   .j-goal{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:end}.j-goal>p:last-child{grid-area:1/2;margin:0;font-size:min(5vw,1.75rem);line-height:1.2}
-  .j-goal .j-ticks{grid-column:1/-1;gap:2vw;margin-top:1.5rem}.j-goal .j-ticks i{max-width:none;height:clamp(3rem,9svh,5rem)}
+  .j-goal .j-ticks{grid-column:1/-1;gap:2vw;margin-top:1.5rem}.j-goal .j-ticks i{max-width:none;height:clamp(2.25rem,8svh,5rem)}
   .j-full .j-pic{object-position:27% 50%}.j-unite .j-pic{object-position:50% 50%}
   /* The net: his face and the scissors stay clear, the date sits over the bottom of the photo */
   .j-net h2{font-size:min(9.4vw,4rem);white-space:nowrap}
@@ -83,6 +83,10 @@
   .j-a{grid-area:1/1;align-self:end;position:relative;z-index:1;padding:6rem var(--edge) 1.5rem;background:linear-gradient(rgba(5,24,29,0),rgba(5,24,29,.72) 42%,var(--night))}
   .j-net .j-p{margin-top:.75rem}.j-b{padding:1.5rem var(--edge) 2.25rem}
   .j-unite{--say:8.5rem}
+}
+/* The smallest iPhones, with Safari's bars showing */
+@media (max-width:59.99rem) and (max-aspect-ratio:1/1) and (max-height:38rem){
+  .j-hs h2{margin-top:.625rem;font-size:12vw}.j-hs .j-p{margin-top:.625rem;font-size:1.125rem}.j-hs .j-in>div+div{margin-top:1rem}.j-row{padding:.4rem 0}.j-num{font-size:28vw}.j-goal .j-ticks{margin-top:1rem}
 }
 @media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say-t{font-size:1rem}}
 @media (max-width:22.6rem){.j-glass p{text-wrap:balance}}
