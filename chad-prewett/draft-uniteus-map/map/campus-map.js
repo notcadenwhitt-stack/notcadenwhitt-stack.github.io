@@ -1,7 +1,7 @@
 /* The events section. The names are real text; each goes from grey to white as its dot comes on. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=d50e5fd0';
+import * as M from './campus-core.js?v=1650dacf';
 const {N,DONE,lit,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='80e3e4',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
@@ -28,21 +28,23 @@ export function start(sec){
   function down(){clearTimeout(wait);wait=0;open=kept=false;b.hint=-1;sec.removeAttribute('data-open');sec.removeAttribute('data-kept');go()}
   // on a phone the photo sits at the top of the names. If that's off the screen, it moves down to where they're looking; the page itself never moves
   function place(){const r=right.getBoundingClientRect(),room=r.height-show.offsetHeight;show.style.setProperty('--top',(room>0?M.clamp(12+(document.querySelector('.top')?.offsetHeight||0)-r.top,0,room):0)+'px')}
+  // a click, a tap or a key before the dots are all on turns them all on at once
+  const all=()=>{if(t<99){t=99;last=0;go()}};
   const at=e=>{const r=cv.getBoundingClientRect();return M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,kept?b.hint:b.i,t)};
-  function hover(e){const i=at(e);if(i===hush)return;hush=-1;if(kept){const h=i===b.i?-1:i;if(h!==b.hint){b.hint=h;go()}}else{hold(i);if(!open||wait)up(false)}}
-  function click(i){map.focus({preventScroll:true});if(kept&&i===b.i){down();hush=i}else{hush=-1;hold(i);up(true)}}
+  function hover(e){const i=at(e);if(i<0||i===hush)return;hush=-1;if(kept){const h=i===b.i?-1:i;if(h!==b.hint){b.hint=h;go()}}else{hold(i);if(!open||wait)up(false)}}
+  function click(i){if(i<0)return;map.focus({preventScroll:true});if(kept&&i===b.i){down();hush=i}else{hush=-1;hold(i);up(true)}}
 
   // mouse and finger. Up and down with a finger still scrolls the page
   let from=null,slid=false;
   cv.addEventListener('pointerdown',e=>{from=[e.clientX];slid=false});
   cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){over=true;hover(e)}else if(from&&(slid||Math.abs(e.clientX-from[0])>6)){slid=true;kept=false;hush=-1;hover(e)}});
-  cv.addEventListener('pointerup',e=>{if(slid&&e.pointerType!=='mouse')up(true);from=null});
+  cv.addEventListener('pointerup',e=>{if(slid&&e.pointerType!=='mouse'){all();up(true)}from=null});
   // once a finger has started sideways the page holds still, or Safari takes the slide for a scroll as soon as the thumb drifts. A finger that starts up or down scrolls as always
   let first=null,side=false;
   cv.addEventListener('touchstart',e=>{const f=e.touches[0];first=[f.clientX,f.clientY];side=false},{passive:true});
   cv.addEventListener('touchmove',e=>{const f=e.touches[0],x=Math.abs(f.clientX-first[0]),y=Math.abs(f.clientY-first[1]);if(e.touches.length<2&&x>6&&x>y)side=true;if(side&&e.cancelable)e.preventDefault()},{passive:false});
   cv.addEventListener('pointercancel',()=>{if(slid)up(true);from=null;slid=false});
-  cv.addEventListener('click',e=>{if(slid&&e.pointerType!=='mouse'){slid=false;return}const r=cv.getBoundingClientRect();click(M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,-1,t))});
+  cv.addEventListener('click',e=>{if(slid&&e.pointerType!=='mouse'){slid=false;return}all();const r=cv.getBoundingClientRect();click(M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,-1,t))});
   cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=false;hush=-1;b.hint=-1;go();if(!kept&&open)wait=setTimeout(down,140)});
   shut.addEventListener('click',()=>{down();map.focus({preventScroll:true})});
 
@@ -50,13 +52,13 @@ export function start(sec){
   document.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;if(e.key==='Escape'&&open){down();hush=over?b.i:-1;return}
     const k=KEYS[e.key],f=document.activeElement;if(!k||!(f===map||f===shut||over&&!f?.closest('input,textarea,select,.um ol')))return;
-    const r=map.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(seen<r.height*.5||t<0)return;
-    e.preventDefault();const i=M.toward(b.i,...k);if(i<0||M.WHEN[i]>t)return;hold(i);up(true)});
-  map.addEventListener('keydown',e=>{if(e.target===map&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kept?down():up(true)}});
+    const r=map.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(seen<r.height*.5)return;
+    e.preventDefault();all();const i=M.toward(b.i,...k);if(i<0)return;hold(i);up(true)});
+  map.addEventListener('keydown',e=>{if(e.target===map&&(e.key==='Enter'||e.key===' ')){e.preventDefault();all();kept?down():up(true)}});
 
   // the names: one stop for the Tab key, then the arrow keys go from name to name. Enter or a click opens it
   const btn=li.map((l,i)=>{const q=document.createElement('button');q.type='button';q.tabIndex=i?-1:0;q.append(...l.childNodes);l.append(q);const here=()=>{if(M.WHEN[i]<=t&&!kept)hold(i)};
-    q.addEventListener('focus',()=>{if(open&&q.matches(':focus-visible'))down();here()});q.addEventListener('click',()=>{hush=-1;hold(i);up(true);map.focus({preventScroll:true})});l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&here());
+    q.addEventListener('focus',()=>{if(open&&q.matches(':focus-visible'))down();here()});q.addEventListener('click',()=>{all();hush=-1;hold(i);up(true);map.focus({preventScroll:true})});l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&here());
     q.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();btn[(i+d+N)%N].focus()}});return q});
 
   // drawing
