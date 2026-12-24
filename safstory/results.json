@@ -1,0 +1,112 @@
+{
+ "job": {
+  "name": "safstory",
+  "on": "macos-15",
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+    "how": "film"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+   "how": "shot",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "at": [
+    0.0,
+    0.97,
+    1.64,
+    2.09,
+    2.49,
+    2.84,
+    3.19,
+    3.54,
+    3.88,
+    4.21,
+    4.54,
+    4.83,
+    5.19,
+    5.55,
+    5.9,
+    6.26,
+    6.61,
+    6.93,
+    7.29,
+    7.65,
+    7.99,
+    8.33,
+    8.7,
+    9.05,
+    9.4,
+    9.77,
+    10.14,
+    10.53,
+    10.89,
+    11.24,
+    11.61,
+    11.95,
+    12.28,
+    12.65,
+    12.96
+   ],
+   "end": {
+    "cls": "js",
+    "w": 1145,
+    "warn": null,
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "skip": false,
+    "y": 0,
+    "title": "His story | Chad Prewett",
+    "still": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "mirror": null
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/story/",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "cls": "js",
+    "w": 1145,
+    "warn": null,
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "skip": false,
+    "y": 0,
+    "title": "His story | Chad Prewett",
+    "still": true,
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "mirror": null
+   }
+  }
+ ]
+}
