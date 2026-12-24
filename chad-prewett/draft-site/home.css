@@ -148,7 +148,7 @@
 .uu-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
 .uu h2{position:absolute;inset:7svh var(--edge) 7svh;display:flex;flex-direction:column;justify-content:space-between;font-family:"Unite",var(--sans);font-weight:750;font-size:min(6vw,11.2svh,7rem);line-height:1;letter-spacing:-.012em;text-transform:uppercase;pointer-events:none}
 .uu h2 span{display:block;white-space:nowrap}
-.uu .uu-b{opacity:var(--b)}.uu-br{display:none}
+.uu .uu-b{opacity:var(--b)}
 .uu-more{padding-block:clamp(2.25rem,7svh,4.5rem);background:#F2F2EE;color:#121417}
 .uu-more .wide{display:flex;align-items:center;justify-content:space-between;gap:var(--s7)}
 .uu-more p{max-width:33em;font-family:"Unite",var(--sans);font-weight:350;font-size:clamp(1.125rem,.85rem + .75vw,1.5rem);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
@@ -156,10 +156,11 @@
 @media (max-aspect-ratio:1/1){
   .uu{height:calc(var(--hh) + 30svh)}
   .uu-pic{object-position:50% 50%}
-  .uu-br{display:inline}
   .uu-in{--lw:clamp(8.5rem,25vw,13rem)}
   .uu-logo{left:var(--edge);right:auto;top:4svh;width:var(--lw)}
-  .uu h2{inset:calc(4svh + var(--lw)*.26 + 1.5rem) var(--edge) 6svh;font-size:min(8.2vw,4.25rem);line-height:1.02}
+  .uu h2{inset:calc(4svh + var(--lw)*.26 + 1.5rem) var(--edge) 6svh;line-height:1.02}
+  /* "baptized in a pond." is the longest line and fits between the margins on every phone */
+  .uu .uu-in h2{font-size:min(7.6vw,4.25rem)}
 }
 @media (max-width:47.99rem){.uu-more .wide{flex-direction:column;align-items:flex-start;gap:var(--s4)}}
 /* a phone on its side: too short to hold, so the lights go down as it passes */

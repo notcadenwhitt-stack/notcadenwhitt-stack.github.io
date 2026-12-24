@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone screens</title><style>body{margin:0;background:#777;white-space:nowrap}iframe{border:0;margin:4px;background:#fff}</style><script>
+// phones.html?w=393&h=664 : every UniteUS screen in a phone-size window. &whole=1 shows the page in one long frame
+const q=new URLSearchParams(location.search),w=+q.get('w')||393,h=+q.get('h')||664;
+['.un-open','.un-first','.un-first figure','.un-say','footer'].forEach(k=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src='./?t='+Date.now();
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.querySelector(k);d.documentElement.style.scrollBehavior='auto';d.querySelectorAll('img').forEach(i=>i.loading='eager');if(k!='.un-open')f.contentWindow.scrollTo(0,e.getBoundingClientRect().top+f.contentWindow.scrollY-(k=='.un-first figure'?88:64))},700);document.body.append(f)})</script>

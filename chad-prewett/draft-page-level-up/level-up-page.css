@@ -67,26 +67,27 @@
 @media (max-width:59.99rem){
   /* First screen: Chad close up, the logo in the dark beside him, the words at his feet, and the date with its button always in view */
   .lu{--lu-bar:6rem}
-  .lu-open{min-height:22rem;max-height:none}
+  .lu-open{height:calc(100svh - 4rem - var(--lu-bar));min-height:22rem;max-height:none}
   .lu-room{width:100%;object-position:78% 0}
   .lu-open::after{background:linear-gradient(0deg,var(--lu-black) 7.5rem,rgba(5,5,6,.78) 11rem,rgba(5,5,6,0) 19rem)}
   .lu-open .lu-in{align-items:stretch}
   .lu-copy{width:auto;display:flex;flex-direction:column;align-items:flex-start;padding-block:var(--s5) var(--s5)}
   .lu-logo{height:clamp(5.5rem,19svh,9rem);margin-bottom:auto}
-  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/9.3),5rem);margin-top:0}
-  .lu-open .lu-lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.4;max-width:none}
+  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/8.7),5rem);margin-top:0}
+  .lu-open .lu-lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.4;max-width:none;text-wrap:balance}
   .lu-date .lu-in{grid-template-columns:minmax(0,1fr) auto;gap:2px var(--s4);align-content:center;padding-block:var(--s3)}
   .lu-date h2{font-size:1.375rem;line-height:1.2}
   .lu-date p{grid-row:2;padding:0;border:0;font-size:.9375rem;line-height:1.35}
   .lu-btn{grid-area:1/2/3/3;min-height:3.25rem;padding:0 var(--s4);letter-spacing:.04em}
   /* 37x: the number, the line and what he wrote, all on one screen */
-  .lu-hold{min-height:calc(100svh - 4.5rem);padding-block:var(--s6)}
+  .lu-hold{min-height:calc(100svh - 4rem);padding-block:var(--s6)}
   .lu-hold .lu-in{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
   .lu-chart{height:clamp(12rem,calc(100svh - 28rem),30rem);min-height:0}
   .lu-n{font-size:min(44vw,26svh,16rem)}
-  .lu-year h2{font-size:min(calc((100vw - 2*var(--edge))/7.4),4.25rem)}
+  .lu-year h2{font-size:min(calc((100vw - 2*var(--edge))/6.9),4.25rem);text-indent:0}
   .lu-words .lu-lead{margin-top:var(--s3);font-size:1.0625rem}
   /* Chad fills the screen */
+  .lu-chad{height:calc(100svh - 4rem)}
   .lu-him{width:100%;object-position:50% 0}
   .lu-chad::after{background:linear-gradient(0deg,#040405 4rem,rgba(4,4,5,.8) 11rem,rgba(4,4,5,0) 20rem)}
   .lu-chad .lu-in{padding-bottom:var(--s6)}
@@ -101,7 +102,7 @@
 @media (max-width:22.4rem){.lu-date h2{font-size:1.1875rem}.lu-date p{font-size:.875rem}.lu-btn{padding:0 var(--s3);letter-spacing:0}}
 /* Phone held sideways: words left, him on the right, as on a laptop */
 @media (max-width:59.99rem) and (max-height:31.25rem) and (orientation:landscape){
-  .lu-open,.lu-chad{height:calc(100svh - 4.5rem);min-height:16rem}
+  .lu-open,.lu-chad{height:calc(100svh - 4rem);min-height:16rem}
   .lu-room,.lu-him{position:absolute;width:60%;height:100%}
   .lu-room,.lu-him{object-position:50% 0}
   .lu-open::after,.lu-chad::after{inset:0;height:auto;background:linear-gradient(90deg,var(--lu-black) 40%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 68%)}

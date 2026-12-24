@@ -19,7 +19,7 @@ const clock=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(
 let day=new Date(first);while(!open(day))day.setDate(day.getDate()+1);
 let month=new Date(day.getFullYear(),day.getMonth(),1),time='',busy=false;
 const inMonth=m=>{const l=[];for(const d=new Date(m);d.getMonth()===m.getMonth();d.setDate(d.getDate()+1))if(open(d))l.push(new Date(d));return l};
-const turn=n=>{const m=new Date(month.getFullYear(),month.getMonth()+n,1),l=inMonth(m);if(!l.length)return;month=m;day=l[0];drawMonth();drawTimes()};
+const turn=n=>{const m=new Date(month.getFullYear(),month.getMonth()+n,1),l=inMonth(m);if(!l.length)return;month=m;day=l[0];chosen=false;drawMonth();drawTimes()};
 const program=()=>isCall()?'Call first':`Talk: ${$('[name=bk-talk]').value||'Not sure yet'}`;
 
 function about(){
@@ -33,24 +33,36 @@ function drawMonth(){
   const cells=[];for(let i=0;i<month.getDay();i++)cells.push(document.createElement('span'));
   const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
   for(let i=1;i<=n;i++){const d=new Date(month.getFullYear(),month.getMonth(),i),ok=open(d),e=document.createElement(ok?'button':'span');e.textContent=i;
-    if(ok){e.type='button';e.setAttribute('aria-label',long(d));e.setAttribute('aria-pressed',+d===+day);e.onclick=()=>{day=d;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes();toTimes()}}cells.push(e)}
+    if(ok){e.type='button';e.setAttribute('aria-label',long(d));e.setAttribute('aria-pressed',+d===+day&&(chosen||!small.matches));e.onclick=()=>{day=d;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes();toTimes()}}cells.push(e)}
   $('[data-days]').replaceChildren(...cells);
 }
 function drawTimes(){
-  $('[data-day]').textContent=day.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-  $('[data-slots]').replaceChildren(...CAL[isCall()?'call':'talk'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=clock(t);b.onclick=()=>showForm(t);return b}));
+  $('[data-day]').textContent=small.matches?long(day):day.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});$('[data-zone]').textContent=isCall()?'30 minutes. Central time.':'Pick a start time. Central time.';
+  $('[data-slots]').replaceChildren(...CAL[isCall()?'call':'talk'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=clock(t);b.onclick=()=>{if(small.matches&&Date.now()-since<350)return;showForm(t)};return b}));
 }
-function toTimes(){if(matchMedia('(min-width:60rem)').matches)return;const b=$('.bk-times').getBoundingClientRect(),y=Math.min(b.bottom-innerHeight+16,b.top-(document.querySelector('.top')?.offsetHeight||0)-12);if(y>0)scrollBy({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+const small=matchMedia('(max-width:59.99rem)'),page=root.closest('.bkp')||root;
+let chosen=false;
+// which step a phone shows: day, time or form
+let since=0;
+function at(s,push){page.dataset.at=s;since=Date.now();if(push&&small.matches){history.scrollRestoration='manual';history.pushState({bk:s},'')}}
+function toTimes(){chosen=true;if(!small.matches)return;at('time',true);scrollTo({top:0});$('[data-day]').focus({preventScroll:true})}
+if(history.state?.bk)history.replaceState(null,'');
+addEventListener('popstate',e=>{if(!small.matches)return;const s=e.state?.bk;if(s==='form')showForm(lastTime,true);else{showPicker();if(s==='time'){chosen=true;drawMonth();at('time')}scrollTo({top:0})}});
+let lastTime='';
 function say(t,s=''){status.textContent=t;status.dataset.state=s}
-function showForm(t=''){
-  time=t;root.dataset.step='form';$$('[data-pick]').forEach(p=>p.hidden=true);$('[data-choices]').hidden=true;form.hidden=false;write.hidden=true;say('');
-  const back=$('[data-back]');back.hidden=false;back.textContent=t?'Change the time':'Pick a time instead';
+function showForm(t='',back){
+  time=lastTime=t;at('form',!back);
+  // on a phone the talk is one of the form's questions, so the calendar stays up top
+  const tk=$('[data-talks]'),inForm=small.matches&&!!t&&!isCall();if(small.matches){$('.bk-fields').prepend(tk);tk.hidden=!inForm;tk.classList.add('wide');tk.firstElementChild.classList.remove('sr');$('#bk-talk').options[0].text='Choose one'}
+  root.dataset.step='form';$$('[data-pick]').forEach(p=>p.hidden=true);fields.forEach(f=>mark(f,''));$('[data-choices]').hidden=true;form.hidden=false;write.hidden=true;say('');
+  const bb=$('[data-back]');bb.hidden=false;bb.textContent=t?'Change the time':'Pick a time instead';
   $('[data-detail]').hidden=false;$('[data-when]').hidden=!t;const talk=!!t&&!isCall();$('[data-plain]').hidden=!!t;$('[data-talk]').hidden=!talk;$('[data-loc]').hidden=!!t&&!talk;
   if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':[$('[name=bk-talk]').value,'Central time'].filter(Boolean).join('. ')+'.';form.elements['event-date'].value=iso(day)}
   else{$('[data-title]').textContent='Send a message';$('[data-detail]').textContent='Tell us about your group and we’ll email you back.'}
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;(document.querySelector('.bkp-h')||root).scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));if(matchMedia('(pointer:coarse)').matches){form.tabIndex=-1;form.focus({preventScroll:true})}else form.elements['first-name'].focus({preventScroll:true});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;if(small.matches)scrollTo({top:0});else (document.querySelector('.bkp-h')||root).scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));if(matchMedia('(pointer:coarse)').matches){form.tabIndex=-1;form.focus({preventScroll:true})}else form.elements['first-name'].focus({preventScroll:true});
 }
 function showPicker(focus){
+  at('day');const tk=$('[data-talks]');if(tk.closest('form')){$('[data-choices]').append(tk);tk.classList.remove('wide');tk.firstElementChild.classList.add('sr');$('#bk-talk').options[0].text='Which talk?'}
   if(time)form.elements['event-date'].value='';time='';root.dataset.step='pick';$$('[data-pick]').forEach(p=>p.hidden=false);$('[data-choices]').hidden=false;form.hidden=true;write.hidden=false;$('[data-back]').hidden=true;$('[data-when]').hidden=true;
   about();drawMonth();drawTimes();if(focus)$('[data-slots] button').focus({preventScroll:true});
 }
@@ -77,6 +89,9 @@ form.addEventListener('submit',async e=>{
 $$('[name=bk-kind]').forEach(r=>r.onchange=()=>{about();if(!open(day)){const l=inMonth(month);day=l.find(d=>d>day)||l[l.length-1]||day}drawMonth();drawTimes()});
 $('[data-prev]').onclick=()=>turn(-1);
 $('[data-next]').onclick=()=>turn(1);
-$('[data-back]').onclick=()=>showPicker(true);document.querySelector('[data-write-btn]').onclick=()=>showForm();
+$('[data-back]').onclick=()=>small.matches&&history.state?.bk?history.back():showPicker(true);$('[data-day-back]').onclick=()=>history.state?.bk?history.back():showPicker();
+// the keyboard's return key moves to the next box instead of sending half a form
+form.addEventListener('keydown',e=>{if(e.key!=='Enter'||!small.matches||e.target.tagName!=='INPUT')return;const l=[...form.querySelectorAll('input,select,textarea')].filter(x=>x.name!=='bot-field'&&!x.closest('[hidden]')),n=l[l.indexOf(e.target)+1];if(n){e.preventDefault();n.focus()}});
+document.querySelector('[data-write-btn]').onclick=()=>showForm();
 send.disabled=false;showPicker();
 })();

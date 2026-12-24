@@ -1,7 +1,7 @@
-/* Speaking. 1: the room behind the headline changes as you scroll or press a name. 2: clips open over the page. Without this file the page still reads and every clip opens on YouTube. */
+/* Speaking. 1: the room behind the headline changes as you scroll or press a name (computers only, phones show one photo). 2: clips open over the page. Without this file the page still reads and every clip opens on YouTube. */
 (()=>{const D=document,q=(s,r=D)=>r.querySelector(s),a=(s,r=D)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const open=q('.sp-open');if(!open)return;
-const stage=q('.sp-stage'),rooms=a('.sp-rooms figure'),tabs=a('.sp-tabs button'),n=rooms.length;let at=0;
+const stage=q('.sp-stage'),rooms=a('.sp-rooms figure:not(.sp-one)'),tabs=a('.sp-tabs button'),n=rooms.length;let at=0;
 const show=i=>{if(i===at)return;at=i;rooms.forEach((f,k)=>f.classList.toggle('on',k===i));tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 const run=()=>open.offsetHeight-stage.offsetHeight;
 tabs.forEach((b,i)=>b.onclick=()=>{if(still||run()<20)return show(i);const top=open.offsetTop-q('.top').offsetHeight;scrollTo({top:top+run()*(i+.5)/n*(i?1:0),behavior:'smooth'})});
