@@ -3,7 +3,10 @@
 /* The hero: crowd, Chad, words. Three layers. src/hero.js moves them, and this is the still frame it starts from.
    The loading video lands on exactly this frame, so tell intro/landing/README.md when a number here changes. */
 .home .top{position:absolute;inset:0 0 auto;background:none}
-.home .top .wrap{max-width:none}
+.top .wrap{max-width:none}
+/* Past the hero the same bar as every other page slides in */
+.home .top.on{position:fixed;background:var(--pond);animation:bar 320ms var(--ease)}
+@keyframes bar{from{transform:translateY(-100%)}}
 .hero2{position:relative;height:150svh;background:var(--pond)}
 .h2-stage{--p:0;--mx:0;--my:0;position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;color:#fff}
 .h2-crowd,.h2-crowd>*{position:absolute;inset:0;width:100%;height:100%}
@@ -33,9 +36,10 @@
 /* Home menu: one word, opens a panel */
 .home .menu{display:inline-flex;align-items:center;width:auto;height:2.75rem;padding:0 var(--s2);margin-right:calc(var(--s2)*-1);border:0;border-radius:var(--r);background:none;color:#fff;font-size:1rem;font-weight:var(--w-strong);cursor:pointer}
 @media (min-width:60rem){
-  .home .top nav{position:absolute;top:4.25rem;right:var(--edge);display:none;flex-direction:column;gap:0;min-width:17rem;padding:var(--s4) var(--s5) var(--s5);border-radius:var(--r);background:var(--pond);border:1px solid var(--line-pond)}
-  .home .top nav.open{display:flex}
-  .home .top nav a:not(.btn){font-family:var(--serif);font-weight:500;font-size:1.375rem;padding-block:var(--s3);border-bottom:1px solid var(--line-pond)}
+  .home .top.on .menu{display:none}
+  .home .top:not(.on) nav{position:absolute;top:4.25rem;right:var(--edge);display:none;flex-direction:column;gap:0;min-width:17rem;padding:var(--s4) var(--s5) var(--s5);border-radius:var(--r);background:var(--pond);border:1px solid var(--line-pond)}
+  .home .top:not(.on) nav.open{display:flex}
+  .home .top:not(.on) nav a:not(.btn){font-family:var(--serif);font-weight:500;font-size:1.375rem;padding-block:var(--s3);border-bottom:1px solid var(--line-pond)}
 }
 
 /* Page tops */
@@ -68,7 +72,6 @@
 .tall,.land,.rooms figure,.three figure{position:relative;overflow:hidden;border-radius:var(--r);background:var(--pond)}
 .tall{aspect-ratio:4/4.6}.land{aspect-ratio:3/2}
 .tall img,.land img,.rooms img,.three img{width:100%;height:100%;object-fit:cover}
-.tall::after,.land::after{content:"";position:absolute;inset:var(--bevel-gap);border:1px solid var(--bevel);border-radius:2px;pointer-events:none}
 .tease .stack>.lead{max-width:30rem}
 
 /* Photo behind words, edge to edge */
@@ -92,7 +95,6 @@
 .one-quote .quote p{font-size:clamp(1.75rem,1.2rem + 2.4vw,3.25rem);line-height:1.16;letter-spacing:-.02em}
 .quotes2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8) var(--s9)}
 .quotes2 .quote p{font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem);line-height:1.24}
-.closer .lead{margin:var(--s5) 0 var(--s6);max-width:32rem}
 
 /* The gyms */
 .gyms li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s3) var(--s9);padding-block:var(--s7);border-top:1px solid var(--line)}
@@ -163,14 +165,25 @@
 .post p{font-family:var(--serif);font-weight:500;font-size:1.375rem;line-height:1.32;letter-spacing:-.01em;text-wrap:pretty}
 .more{margin-top:var(--s6)}.more .link{display:inline-block;padding-block:var(--s2)}
 
-/* Footer */
-.foot{background:var(--night);color:#fff;padding-block:var(--s8) var(--s6)}
-.foot .wrap{display:grid;grid-template-columns:1fr auto auto;gap:var(--s6) var(--s9);align-items:start}
-.foot .name{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem);line-height:1}
-.foot ul{display:grid;gap:var(--s2)}
-.foot li a{display:inline-block;padding-block:var(--s2);color:#fff;text-decoration:none}
-@media (hover:hover){.foot li a:hover{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.35em}}
-.foot .small{grid-column:1/-1;padding-top:var(--s5);border-top:1px solid var(--line-pond);color:var(--mist)}
+/* The ending: the hero's crowd again, one line, one button, the links, and his name across the whole width */
+.end{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#fff}
+.end-crowd,.end-crowd>*{position:absolute;inset:0;width:100%;height:100%}
+.end-crowd{z-index:-1}
+.end-crowd img{object-fit:cover}
+.end-crowd canvas{opacity:0;transition:opacity 1.2s}.end-crowd canvas.on{opacity:1}
+.end-crowd::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,24,29,.6),rgba(5,24,29,.36) 40%,rgba(5,24,29,.82) 76%,rgba(5,24,29,.95))}
+.end-in{display:flex;flex-direction:column;min-height:min(56rem,100svh);padding:clamp(5rem,13svh,9rem) var(--edge) clamp(1.75rem,2.6vw,2.75rem)}
+.end h2{font-size:clamp(2.75rem,1.2rem + 5.2vw,6.25rem);line-height:1;letter-spacing:var(--track-display);max-width:13em}
+.end-top{display:grid;justify-items:start;gap:var(--s7)}
+.end-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4) var(--s7);margin-top:auto;padding-top:var(--s8)}
+.end-links ul{display:flex;flex-wrap:wrap;gap:0 var(--s6)}
+.end-links a{display:inline-block;padding-block:var(--s3);color:#fff;text-decoration:none;font-weight:500}
+.end-links p a{color:var(--mist);font-size:var(--t-small);font-weight:400}
+.end-links a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.35em}
+@media (hover:hover){.end-links a:hover{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.35em}}
+.end-name{display:block;margin-top:var(--s5)}
+.end-name svg{display:block;width:100%;height:auto;fill:#fff}
+.nm-2{display:none!important}
 .top nav a[aria-current=page]:not(.btn){text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.4em}
 
 @media (max-width:59.99rem){
@@ -201,9 +214,18 @@
   .three{grid-template-columns:1fr 1fr}.three figure:last-child{display:none}
   .rooms .b img{aspect-ratio:7/5}
   .next .btn{justify-self:start}
+  .end-in{min-height:min(52rem,100svh);padding-top:5rem}
+  .end .btn{width:100%;min-height:3.5rem;justify-content:center}.end-top{justify-items:stretch;gap:var(--s6)}
+  .end-links{flex-direction:column;align-items:stretch;gap:var(--s3)}
+  .end-links ul{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s5)}
+  .end-links li a{display:flex;align-items:center;min-height:3rem;padding:0;font-size:1.125rem}
+  .end-links li:nth-child(5){grid-column:1/-1}.end-links p{order:2}
+  .nm-1{display:none!important}.nm-2{display:block!important}
   .nights li{grid-template-columns:1fr auto}.nights span{grid-row:2}.nights i{grid-column:2}
-  .foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}
 }
 @media (min-width:60rem){.right>img{left:34%;width:66%}.right::before{background:linear-gradient(90deg,var(--pond) 34%,rgba(8,37,43,.5) 58%,rgba(8,37,43,.1) 82%)}}
 /* Scroll reveals only nudge. Nothing is ever hidden waiting for one. */
 .js .rise{opacity:1}
+.mirror-band::before{background:linear-gradient(90deg,rgba(5,24,29,.62) 0,rgba(5,24,29,.42) 40%,rgba(5,24,29,0) 66%)}
+.mirror-band .wrap{min-height:min(48rem,92svh)}
+@media (max-width:59.99rem){.mirror-band::before{background:linear-gradient(rgba(5,24,29,0) 20%,rgba(5,24,29,.9) 66%)}.mirror-band .wrap{min-height:44rem}.mirror-band>img{object-position:78% 0!important;height:66%}}
