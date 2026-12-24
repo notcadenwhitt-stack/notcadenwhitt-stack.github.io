@@ -1,15 +1,42 @@
 /* Page layouts for the site. Parts are in base.css, values in tokens.css. */
 
-/* The opener. One line, one button, one man in the light. The intro hands off to exactly this frame. */
+/* The hero: crowd, Chad, words. Three layers. src/hero.js moves them, and this is the still frame it starts from.
+   The loading video lands on exactly this frame, so tell intro/landing/README.md when a number here changes. */
 .home .top{position:absolute;inset:0 0 auto;background:none}
-.home .top nav a{font-size:.9375rem;font-weight:400;color:var(--mist)}
-.opener{position:relative;overflow:hidden;display:grid;align-items:center;min-height:max(34rem,100svh);background:var(--night);color:#fff}
-.op-photo{position:absolute;left:-3vw;bottom:0;width:72vw;aspect-ratio:4/3}
-.op-photo img{width:100%;height:100%}
-.op-copy{position:relative;margin-left:44vw;padding:5rem var(--edge) 3rem 0}
-.opener .display{font-size:min(6.75rem,calc((56vw - var(--edge))/9.15));line-height:1.04;white-space:nowrap}
-.opener .display span{display:block}
-.opener .btn{margin-top:var(--s7)}
+.home .top .wrap{max-width:none}
+.hero2{position:relative;height:150svh;background:var(--pond)}
+.h2-stage{--p:0;--mx:0;--my:0;position:sticky;top:0;height:100svh;min-height:34rem;overflow:hidden;color:#fff}
+.h2-crowd,.h2-crowd>*{position:absolute;inset:0;width:100%;height:100%}
+.h2-crowd img{object-fit:cover;transform:scale(1.08)}
+.h2-crowd canvas{opacity:0}.h2-crowd canvas.on{opacity:1}
+.h2-crowd::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,24,29,.5) 0,rgba(5,24,29,.12) 26%,rgba(8,37,43,0) 48%,rgba(8,37,43,.86) 88%,var(--pond) 100%),radial-gradient(60vh 62vh at 66% 58%,rgba(4,20,25,.62),rgba(4,20,25,0))}
+.h2-chad{position:absolute;left:51.5vw;bottom:0;height:80svh;aspect-ratio:708/1064;transform:translate3d(calc(var(--mx)*-7px),calc(var(--my)*-4px + var(--p)*3svh),0) scale(calc(1 + var(--p)*.035));transform-origin:50% 100%;will-change:transform}
+.h2-chad img{width:100%;height:100%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.h2-stage .display{--f:min(6vw,12.2svh);position:absolute;inset:0;font-size:var(--f);line-height:1;white-space:nowrap;pointer-events:none}
+.h2-stage .display span{position:absolute;will-change:transform}
+.l1{left:var(--edge);top:16svh;transform:translate3d(calc(var(--p)*-4vw + var(--mx)*4px),calc(var(--p)*-13svh),0);opacity:calc(1 - var(--p)*1.15)}
+.l2{right:var(--edge);bottom:12svh;transform:translate3d(calc(var(--p)*4vw + var(--mx)*11px),calc(var(--p)*10svh + var(--my)*5px),0);opacity:calc(1 - var(--p)*1.15)}
+.h2-stage .btn{position:absolute;left:var(--edge);bottom:12.6svh}
+/* Fallback arrival, only when no loading video plays */
+.dark .h2-crowd img{visibility:hidden}.dark .h2-crowd{background:#04151A}
+.dark .h2-chad img,.dark .l1,.dark .l2,.dark .btn{opacity:0}
+.arrive .h2-crowd img{visibility:hidden}.arrive .h2-crowd{background:#04151A}
+.dark .h2-crowd::after{opacity:.25}.arrive .h2-crowd::after{animation:up 1.2s both}
+@keyframes up{from{opacity:.25}to{opacity:1}}
+.arrive .h2-chad img{animation:out-of-dark 1.05s .5s cubic-bezier(.3,.1,.2,1) both}
+.arrive .l1{animation:land .62s 1.05s var(--ease) both}
+.arrive .l2{animation:land .62s 1.5s var(--ease) both}
+.arrive .btn{animation:land .5s 1.8s var(--ease) both}
+@keyframes out-of-dark{from{opacity:0;filter:brightness(.04)}18%{opacity:1;filter:brightness(.05)}45%{opacity:1;filter:brightness(.2)}to{opacity:1;filter:none}}
+@keyframes land{from{opacity:0;translate:0 1.1rem}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.hero2{height:100svh}}
+/* Home menu: one word, opens a panel */
+.home .menu{display:inline-flex;align-items:center;width:auto;height:2.75rem;padding:0 var(--s2);margin-right:calc(var(--s2)*-1);border:0;border-radius:var(--r);background:none;color:#fff;font-size:1rem;font-weight:var(--w-strong);cursor:pointer}
+@media (min-width:60rem){
+  .home .top nav{position:absolute;top:4.25rem;right:var(--edge);display:none;flex-direction:column;gap:0;min-width:17rem;padding:var(--s4) var(--s5) var(--s5);border-radius:var(--r);background:var(--pond);border:1px solid var(--line-pond)}
+  .home .top nav.open{display:flex}
+  .home .top nav a:not(.btn){font-family:var(--serif);font-weight:500;font-size:1.375rem;padding-block:var(--s3);border-bottom:1px solid var(--line-pond)}
+}
 
 /* Page tops */
 .phead{position:relative;isolation:isolate;overflow:hidden}
@@ -147,13 +174,12 @@
 .top nav a[aria-current=page]:not(.btn){text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.4em}
 
 @media (max-width:59.99rem){
-  .home .top nav a{color:#fff}
-  .opener{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;min-height:max(40rem,100svh)}
-  .op-copy{margin:0;padding:6.5rem var(--edge) 0}
-  .opener .display{font-size:min(5.5rem,calc((100vw - 2*var(--edge))/9.15))}
-  .opener .btn{margin-top:var(--s6)}
-  .op-photo{position:relative;grid-row:2;align-self:end;left:auto;width:min(168vw,54rem);margin-left:calc(46vw - min(168vw,54rem)*.32);margin-top:-6rem}
-  .op-copy{z-index:1}
+  .hero2{height:128svh}
+  .h2-chad{left:50%;bottom:19svh;height:min(56svh,112vw);translate:-46% 0}
+  .h2-stage .display{--f:calc((100vw - 2*var(--edge))/9.02)}
+  .l1{top:12.5svh}.l2{bottom:19svh}
+  .h2-stage .btn{left:var(--edge);right:var(--edge);bottom:max(4.5svh,1.5rem);min-height:3.5rem;justify-content:center;text-align:center}
+  .h2-crowd::after{background:linear-gradient(rgba(5,24,29,.55) 0,rgba(5,24,29,.12) 28%,rgba(8,37,43,0) 48%,rgba(8,37,43,.9) 80%,var(--pond) 92%),radial-gradient(60vw 34vh at 50% 52%,rgba(4,20,25,.6),rgba(4,20,25,0))}
   .tease,.tease.flip,.quotes2,.maths{grid-template-columns:minmax(0,1fr)}
   .tease.flip>:last-child{order:-1}
   .tall{aspect-ratio:1}
@@ -179,3 +205,5 @@
   .foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}
 }
 @media (min-width:60rem){.right>img{left:34%;width:66%}.right::before{background:linear-gradient(90deg,var(--pond) 34%,rgba(8,37,43,.5) 58%,rgba(8,37,43,.1) 82%)}}
+/* Scroll reveals only nudge. Nothing is ever hidden waiting for one. */
+.js .rise{opacity:1}
