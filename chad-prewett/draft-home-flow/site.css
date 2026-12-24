@@ -232,3 +232,6 @@
 .mirror-band::before{background:linear-gradient(90deg,rgba(5,24,29,.62) 0,rgba(5,24,29,.42) 40%,rgba(5,24,29,0) 66%)}
 .mirror-band .wrap{min-height:min(48rem,92svh)}
 @media (max-width:59.99rem){.mirror-band::before{background:linear-gradient(rgba(5,24,29,0) 20%,rgba(5,24,29,.9) 66%)}.mirror-band .wrap{min-height:44rem}.mirror-band>img{object-position:78% 0!important;height:66%}}
+/* The ending: crowd, Book button, links, name. No headline, so it sits at the bottom and leaves the crowd showing */
+.end-in{min-height:min(42rem,78svh);justify-content:flex-end;padding-top:var(--s9)}.end-top:empty{display:none}.end-links{margin-top:0;padding-top:var(--s6)}
+.end.no-act .end-in{min-height:min(30rem,58svh)}

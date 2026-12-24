@@ -44,7 +44,7 @@
 .lu-n{display:inline-block;padding:.12em .06em .06em 0;margin-top:-.12em;font-family:"Anton",Impact,sans-serif;font-size:min(20vw,40svh,21rem);line-height:.98;letter-spacing:-.01em}
 .lu-dot{position:absolute;left:calc(var(--x)*100%);top:calc((1 - var(--y))*100%);width:.875rem;height:.875rem;margin:-.4375rem;border-radius:50%;background:var(--lu-orange)}
 .lu-days{position:absolute;inset:100% 0 auto;display:flex;justify-content:space-between;padding-top:var(--s3);font:600 1rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lu-mute);font-variant-numeric:tabular-nums}
-.lu-year h2{font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
+.lu-year h2{text-indent:-.36em;font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
 .lu-words .lu-lead{margin-top:var(--s5)}
 @media (min-width:60rem) and (min-height:34rem){
   .lu-year.lu-go{height:calc(100svh - 4.5rem + 65svh)}

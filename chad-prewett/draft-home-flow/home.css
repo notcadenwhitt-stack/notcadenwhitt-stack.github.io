@@ -1,3 +1,5 @@
+/* --bar: how tall the menu bar is */
+:root{--bar:4.5rem}@media (max-width:59.99rem){:root{--bar:4rem}}
 /* Home, below the hero. Each part has its own shape. Gaps: 24, 48, 96. Type: big, h3, lead, body. */
 .wide{width:100%;padding-inline:var(--edge)}
 .big-h{font-size:clamp(2.5rem,1rem + 5vw,6rem);line-height:1;letter-spacing:var(--track-display)}
@@ -15,7 +17,7 @@
 .br-t .lead{max-width:26rem;margin-bottom:var(--s4)}
 /* On a computer it fills the space under the menu bar */
 @media (min-width:60rem) and (min-height:32rem){
-  .br-in{display:grid;grid-template-columns:60vw minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - 4.5rem);background:var(--paper)}
+  .br-in{display:grid;grid-template-columns:60vw minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100svh - var(--bar));background:var(--paper)}
   .bruce .big-h{padding-block:5.6svh 4.6svh;font-size:min(5.15vw,11svh,6.5rem)}
   .bruce figure{aspect-ratio:auto;min-height:0}.bruce img{object-position:20% 22%}
   .br-t{gap:3svh;padding-bottom:5.5svh}
@@ -25,10 +27,12 @@
 }
 /* Slide over: once the first section in a pair fills the window it stays put, and the next one slides up over it from the very next scroll.
    No extra distance anywhere. One that is taller than the window scrolls to its end first (--ph is its height, set in home.js) */
-.over{isolation:isolate}.over>section{position:relative}.over>section+section{z-index:1}
+.over{isolation:isolate}.over:has(.lift){background:#121214}.over>section{position:relative}.over>section+section{z-index:1}
 @media (prefers-reduced-motion:no-preference) and (min-height:32rem){
-  .js .over>section:first-child{position:sticky;top:min(4.5rem,calc(100svh - var(--ph,0px)))}
+  .js .over>section:first-child{position:sticky;top:min(var(--bar),calc(100svh - var(--ph,0px)))}
   .js .over>section:first-child::after{content:"";position:absolute;inset:0;z-index:9;background:#04151a;opacity:calc(var(--c,0)*.3);pointer-events:none}
+  /* Level Up sits still for a moment before UniteUS starts over it: about half a swipe */
+  .js .lift+.uu{margin-top:38svh}
 }
 
 /* The talks: one real photo of Chad on stage. Its plain wall runs on to the left, and the talks turn beside his hand */
@@ -46,7 +50,7 @@
 .wh-list{display:grid;gap:var(--s6)}.wh-list p{margin-top:var(--s2)}
 .wh-foot{flex-wrap:wrap;margin-block:var(--s7) var(--s8)}
 @media (min-width:60rem) and (min-aspect-ratio:3/2){
-  .wh-stage{--h:calc(100svh - 4.5rem);--free:calc(100vw - var(--edge) - 1.19*var(--h) - 2rem);min-height:max(var(--h),30rem)}
+  .wh-stage{--h:calc(100svh - var(--bar));--free:calc(100vw - var(--edge) - 1.19*var(--h) - 2rem);min-height:max(var(--h),30rem)}
   .wh-bg{position:absolute;inset:0;z-index:-1;height:auto;max-height:none}
   .wh-h,.wh-list,.wh-foot{margin:0}
   .wh-h{position:absolute;left:var(--edge);top:7svh;font-size:min(clamp(1.5rem,1rem + 1.1vw,2.25rem),var(--free)/13.2);white-space:nowrap}
@@ -55,8 +59,8 @@
   .wh-list li+li{margin-top:var(--s5)}
   .wh-list h3{font-size:min(3.5vw,8.2svh,5rem)}
   .roll .wh-bg img{transform:scale(calc(1 + var(--k,0)*.05));transform-origin:78% 40%}
-  .roll .wheel{height:calc(var(--hh) + 4.2*42svh);--hh:calc(100svh - 4.5rem)}
-  .roll .wh-stage{position:sticky;top:4.5rem;height:var(--h)}
+  .roll .wheel{height:calc(var(--hh) + 4.2*42svh);--hh:calc(100svh - var(--bar))}
+  .roll .wh-stage{position:sticky;top:var(--bar);height:var(--h)}
   .roll .wh-list{position:absolute;left:var(--edge);margin:0;top:15svh;bottom:19.5svh;padding:0;overflow:hidden}
   .roll .wh-list li{position:absolute;inset:0 0 auto;margin:0;transform:translateY(var(--y,0));transition:transform 620ms var(--ease),opacity 260ms var(--ease)}
   .roll .wh-list .past,.roll .wh-list .off{opacity:0;pointer-events:none}
@@ -75,7 +79,7 @@
 @font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @property --lu-m{syntax:"<number>";inherits:false;initial-value:130}
 .lift{--lu-bg:#121214;--lu-silver:#d8d8df;--lu-text:#f4f4f7;--lu-orange:#f26b2a;position:relative;overflow:clip;background:var(--lu-bg);color:var(--lu-text)}
-.lu-in{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:calc(100svh - 4.5rem);min-height:31rem;padding:0 var(--edge) 5.5svh}
+.lu-in{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:calc(100svh - var(--bar));min-height:31rem;padding:0 var(--edge) 5.5svh}
 .lu-in::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(118deg,#36363a 0,#222225 34%,var(--lu-bg) 62%)}
 /* one orange bar on the section's own top edge: it docks under the green menu and parts it from the grey */
 .lift::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:6px;background:var(--lu-orange)}
@@ -127,8 +131,8 @@
 
 /* UniteUS, in its own colors and type. It lands with the house lights up on the whole arena, then they go down on everybody but about 200 */
 @font-face{font-family:"Unite";src:url(fonts/mona-sans-wide.woff2) format("woff2");font-weight:300 800;font-display:swap}
-.uu{--uu-ink:#121417;--uu-off:#F2F2EE;--hh:calc(100svh - 4.5rem);position:relative;height:calc(var(--hh) + 34svh);background:var(--uu-ink)}
-.uu-in{--b:1;position:sticky;top:4.5rem;height:var(--hh);min-height:26rem;overflow:hidden;isolation:isolate;background:var(--uu-ink);color:var(--uu-off)}
+.uu{--uu-ink:#121417;--uu-off:#F2F2EE;--hh:calc(100svh - var(--bar));position:relative;height:calc(var(--hh) + 34svh);background:var(--uu-ink)}
+.uu-in{--b:1;position:sticky;top:var(--bar);height:var(--hh);min-height:26rem;overflow:hidden;isolation:isolate;background:var(--uu-ink);color:var(--uu-off)}
 .uu-pic,.uu canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
 .uu-pic{object-fit:cover;object-position:60% 68%}
 .uu canvas{opacity:0}.uu canvas.on{opacity:1}
@@ -155,24 +159,24 @@
 @media (max-height:29.99rem){.uu{height:auto}.uu-in{position:relative;top:0;height:26rem}}
 @media (prefers-reduced-motion:reduce){.uu{height:auto}.uu-in{position:relative;top:0}}
 
-/* Facebook */
-.feed{background:var(--glass);padding-block:var(--s8)}
-.feed-top .btn{flex:none}
-.feed-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s6)}
-.feed-grid{--ph:clamp(16rem,46svh,28rem);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) calc(var(--ph)*.8);gap:var(--s5)}
-.fb{display:grid;grid-template-rows:auto 1fr auto;align-content:start;overflow:hidden;border-radius:var(--r);color:inherit;text-decoration:none;background:#fff}
-.ph{display:block;overflow:hidden;height:var(--ph)}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale 1.2s var(--ease)}
-.fb p{padding:var(--s5) var(--s5) var(--s3);font-family:var(--serif);font-weight:500;font-size:1.375rem;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
-.fb time{padding:0 var(--s5) var(--s5);color:var(--steel);font-size:var(--t-small)}
-@media (hover:hover){.fb:hover .ph img{scale:1.03}}
+/* Bruce: no title, so the photo and his quote fill the section */
+.br-t{padding-top:var(--s7)}
+@media (min-width:60rem){.bruce .br-in{grid-template-rows:minmax(0,1fr)}.br-t{padding-top:6svh}}
+@media (max-width:59.99rem){.br-t{padding-top:var(--s6)}}
 
-@media (max-width:59.99rem){
-  .bruce,.br-in{display:grid;grid-template-columns:minmax(0,1fr)}
-  .bruce figure{aspect-ratio:1.2}.bruce img{object-position:12% 0}
-  .br-t{padding:var(--s6) var(--edge) var(--s8)}
-  .wh-foot{flex-direction:column;align-items:stretch;gap:var(--s3)}.wh-foot .btn{min-height:3.5rem}
-  .feed-grid{grid-template-columns:1fr 1fr}.fb:first-child{grid-column:1/-1}.ph{height:auto;aspect-ratio:3/2}.fb:not(:first-child) .ph{aspect-ratio:4/5}
-}
-@media (max-width:39.99rem){.feed-top{flex-direction:column;align-items:flex-start}.fb:nth-child(2) .ph{aspect-ratio:3/2}.feed-grid{grid-template-columns:minmax(0,1fr)}.fb:first-child{grid-column:auto}.wh-list h3{font-size:clamp(2rem,10vw,2.75rem)}}
-.again{display:none}.roll .again{display:block}
+/* Facebook: two of his posts, big, on one screen. No title: each post says where it's from. Photos stop growing before they go soft. */
+.feed{--w:min(100vw - 2*var(--edge),84rem);--ph:calc((var(--w) - var(--s5))*.37);background:var(--glass);padding-block:clamp(3rem,9svh,5.5rem)}
+.feed-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.95fr);gap:var(--s5);max-width:calc(84rem + 2*var(--edge));margin-inline:auto}
+.fb{display:block;color:inherit;text-decoration:none}
+.ph{display:block;overflow:hidden;height:var(--ph);border-radius:var(--r);background:var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 30%);transition:scale 1.2s var(--ease)}
+.fb p{margin-top:var(--s4);font-family:var(--serif);font-weight:500;font-size:clamp(1.125rem,.85rem + .45vw,1.375rem);line-height:1.32;letter-spacing:-.01em;text-wrap:pretty}
+.fb:first-child p{max-width:27rem}
+.fb-d{display:block;margin-top:var(--s2);color:var(--steel);font-size:var(--t-small)}
+.fb-all{grid-column:1;grid-row:1;align-self:end;justify-self:end;z-index:1}
+.feed .fb:first-child{grid-column:1;grid-row:1}
+@media (min-width:60rem) and (min-height:32rem){.feed{display:grid;align-content:center;min-height:calc(100svh - var(--bar));padding-block:4svh;--ph:min((var(--w) - var(--s5))*.37,100svh - 14.5rem)}.fb:first-child p{max-width:min(27rem,58%)}}
+@media (max-width:59.99rem){.feed-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.ph{height:auto;aspect-ratio:1.655}.fb:nth-child(2) .ph{aspect-ratio:1}.fb-all{grid-row:auto;justify-self:start}}
+@media (min-width:40rem) and (max-width:59.99rem){.fb:nth-child(2) .ph{aspect-ratio:1.3}}
+@media (max-width:39.99rem){.fb-all{justify-self:stretch;min-height:3.5rem}}
+@media (hover:hover){.fb:hover .ph img{scale:1.03}}

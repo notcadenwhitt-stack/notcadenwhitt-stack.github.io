@@ -97,11 +97,11 @@ new IntersectionObserver((es)=>{seen=es[0].isIntersecting;if(!seen)return;
 })();
 
 /* Slide over: how tall each pinned section is, how far it is covered, and a way back to it for the keyboard */
-(()=>{const P=[...document.querySelectorAll('.over')].map(o=>({o,a:o.children[0],b:o.children[1]}));if(!P.length)return;
+(()=>{const D=document,P=[...document.querySelectorAll('.over')].map(o=>({o,a:o.children[0],b:o.children[1]}));if(!P.length)return;
 const pinned=a=>getComputedStyle(a).position==='sticky',size=()=>P.forEach(({a})=>a.style.setProperty('--ph',a.offsetHeight+'px'));
 const go=()=>P.forEach(p=>{const A=p.a.getBoundingClientRect(),B=p.b.getBoundingClientRect().top,c=Math.min(1,Math.max(0,(A.bottom-B)/Math.max(1,A.bottom-Math.max(A.top,0))));if(c!==p.c){p.c=c;p.a.style.setProperty('--c',c.toFixed(3))}});
 let t=0;const ask=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;go()})};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{size();ask()});new ResizeObserver(()=>{size();ask()}).observe(P[0].a);P[1]&&new ResizeObserver(()=>{size();ask()}).observe(P[1].a);
-// tabbing back to a link that is covered: bring its section back into the open
-P.forEach(({o,a,b})=>a.addEventListener('focusin',e=>{if(!pinned(a))return;const r=e.target.getBoundingClientRect();if(r.bottom>b.getBoundingClientRect().top-8){const y=o.getBoundingClientRect().top+scrollY;scrollTo({top:y+Math.max(-72,a.offsetHeight-innerHeight),behavior:'instant'})}}));
+// tabbing to a link in one of these sections: put the section where nothing covers it
+P.forEach(({o,a})=>a.addEventListener('focusin',e=>{if(!pinned(a)||!e.target.matches(':focus-visible'))return;const go=()=>{if(D.activeElement!==e.target)return;const top=parseFloat(getComputedStyle(a).top)||0;scrollTo({top:o.getBoundingClientRect().top+scrollY-top,behavior:'instant'})};requestAnimationFrame(()=>requestAnimationFrame(go))}));
 size();go()})();

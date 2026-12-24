@@ -44,7 +44,9 @@
 /* At rest: a track list. The row you pick opens into the player */
 .tracks{position:relative;z-index:2;border-top:1px solid var(--line-pond)}
 .tracks li{border-bottom:1px solid var(--line-pond)}
-.tr{display:grid;grid-template-columns:5.5rem 14rem minmax(0,1fr) auto 3.5rem;gap:var(--s6);align-items:center;padding:var(--s4) var(--s4) var(--s4) 0;color:#fff;text-decoration:none;transition:background var(--quick) var(--ease),padding var(--settle) var(--ease)}
+.tr{display:grid;grid-template-columns:5.5rem 14rem minmax(0,1fr) auto 3.5rem;gap:var(--s6);align-items:center;padding:var(--s4) var(--s4) var(--s4) 0;color:#fff;text-decoration:none;transition:background var(--quick) var(--ease)}
+/* The row slides in on hover without taking any room, so no line wraps and nothing below it moves */
+.tr-a,.tr-s,.tr-w{transition:translate var(--settle) var(--ease)}
 .tr-a{overflow:hidden;width:5.5rem;aspect-ratio:1;border-radius:var(--r)}.tr-a img{width:100%;height:100%;object-fit:cover}
 .tr-s{display:grid;gap:2px;line-height:1.35}.tr-s b{font-weight:var(--w-strong);font-size:var(--t-lead)}.tr-s span{color:var(--mist)}
 .tr-t{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(1.75rem,1rem + 1.9vw,3rem);line-height:1.05;letter-spacing:var(--track-h2)}
@@ -53,7 +55,7 @@
 .tr-n{font-family:var(--mono);font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--mist);transition:color var(--quick)}
 .tr-p{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-pond);transition:background var(--quick),box-shadow var(--quick)}
 .tr-p svg{width:1.5rem;height:1.5rem;fill:#fff}
-@media (hover:hover){.tr:hover{background:var(--night);padding-left:var(--s4)}.tr:hover .tr-n{color:#fff}.tr:hover .tr-p{background:var(--barn);box-shadow:none}}
+@media (hover:hover){.tr:hover{background:var(--night)}.tracks:not(.on) .tr:hover :is(.tr-a,.tr-s,.tr-w){translate:var(--s4)}.tr:hover .tr-n{color:#fff}.tr:hover .tr-p{background:var(--barn);box-shadow:none}}
 .tr:active .tr-p{background:var(--barn-deep)}
 .dk-x{position:absolute;z-index:2;top:var(--s3);right:var(--s3);display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:var(--r);background:none;color:#fff;cursor:pointer}
 .dk-x svg{width:1.375rem;height:1.375rem}
@@ -67,7 +69,7 @@
 .on .tr-w{align-self:center}
 .on .tr-t{font-size:1.125rem;line-height:1.15;letter-spacing:-.01em}
 .on .tr-n{font-size:.9375rem}
-@media (hover:hover){.on .tr:hover{padding-left:var(--s3);background:var(--night);box-shadow:inset 0 0 0 1px var(--mist)}}
+@media (hover:hover){.on .tr:hover{background:var(--night);box-shadow:inset 0 0 0 1px var(--mist)}}
 .listen .more{margin-top:var(--s5)}
 @media (max-width:59.99rem){
   .dk-top{grid-template-columns:5rem minmax(0,1fr);gap:var(--s3) var(--s4);padding:var(--s4)}
@@ -86,7 +88,7 @@
   .on .tr{grid-template-columns:3rem minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:var(--s2) 0;box-shadow:none}
   .on .tr-a{width:3rem;grid-row:1}.on .tr-w{grid-row:1;grid-column:2}.on .tr-t{font-size:1.0625rem}.on .tr-n{grid-row:1;grid-column:3}
 }
-@media (prefers-reduced-motion:reduce){.swap{animation:none}}
+@media (prefers-reduced-motion:reduce){.swap{animation:none}.tr-a,.tr-s,.tr-w{transition:none}}
 /* Short windows, like a laptop with the browser's bars showing: the whole player fits under the menu */
 @media (min-width:60rem) and (max-height:50rem){
   .dk-top{padding:var(--s4) var(--s5);gap:var(--s5)}
