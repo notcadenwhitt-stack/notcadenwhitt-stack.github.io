@@ -1,114 +1,32 @@
 [
 {
-"name": "moving",
-"device": "normal",
-"modes": [
-"intro"
-],
-"pages": [
-"home"
-]
-},
-{
-"name": "small",
-"device": "small",
-"modes": [
-"tour"
-],
-"pages": [
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch",
-"home"
-]
-},
-{
-"name": "taps",
-"device": "normal",
-"modes": [
-"taps"
-],
-"pages": [
-"story",
-"watch",
-"level-up",
-"home"
-]
-},
-{
-"name": "sideways",
-"device": "normal",
-"side": 1,
-"modes": [
-"side"
-],
-"pages": [
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch",
-"home"
-]
-},
-{
-"name": "fixes",
+"name": "fixes2",
 "device": "normal",
 "try": 1,
 "modes": [
-"tour"
+"ends"
 ],
 "pages": [
-"home",
+"story",
 "level-up",
-"uniteus",
-"watch"
-]
-},
-{
-"name": "large",
-"device": "large",
-"modes": [
-"tour"
-],
-"pages": [
 "book",
-"story",
 "speaking",
-"level-up",
-"uniteus",
-"watch",
 "home"
 ]
 },
 {
-"name": "film",
+"name": "fixes2side",
 "device": "normal",
+"side": 1,
+"try": 1,
 "modes": [
-"film"
+"ends"
 ],
 "pages": [
 "story",
+"level-up",
+"book",
 "speaking",
-"level-up",
-"uniteus",
-"home"
-]
-},
-{
-"name": "slowstill",
-"device": "normal",
-"modes": [
-"slow",
-"still"
-],
-"pages": [
-"story",
-"level-up",
 "home"
 ]
 }
