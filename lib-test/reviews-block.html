@@ -51,14 +51,14 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   .pager button{width:28px;height:44px;border:0;background:linear-gradient(var(--line),var(--line)) center/100% 6px no-repeat;padding:0;cursor:pointer;transition:width .2s}
   .pager button[aria-current="true"]{background-image:linear-gradient(var(--action),var(--action));width:44px}
   .arrows{display:flex;gap:8px}
-  .arrows button{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);cursor:pointer;font-size:18px;color:var(--ink)}
+  .arrows button{width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);cursor:pointer;font:400 18px var(--font-body);color:var(--ink)}
   .arrows button:hover{border-color:var(--action)}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .stat .n{font:600 40px/1 var(--font-head);font-variant-numeric:tabular-nums}
   .stat .l{color:var(--muted);margin-top:8px;font-size:15px}
   @media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:420px){.card,.score{padding:24px 20px}.stats{gap:12px}.stat{padding:20px 16px}.pager{gap:4px}.pager button{width:24px}.pager button[aria-current="true"]{width:34px}}
+  @media (max-width:420px){.card,.score{padding:24px 20px}.stats{gap:12px}.stat{padding:20px 16px}.stat .n{font-size:32px}.pager{gap:4px}.pager button{width:24px}.pager button[aria-current="true"]{width:34px}}
 </style></head><body>
 <section><div class="wrap">
   <div class="eyebrow">Reviews</div>
