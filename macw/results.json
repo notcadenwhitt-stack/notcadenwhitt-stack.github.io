@@ -1,0 +1,174 @@
+{
+ "job": {
+  "name": "macw",
+  "on": "macos-15",
+  "local": 1,
+  "swap": [
+   [
+    "intro/mirror.js",
+    "gw=ph.width-320,mir=sheet(640,640),half=mir[1];\n  for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){half.setTransform(i?-1:1,0,0,j?-1:1,i*640,j*640);half.drawImage(ph,gw,0,320,320,0,0,320,320)}\n",
+    "gw=ph.width-320;\n"
+   ],
+   [
+    "intro/mirror.js",
+    "const ws=Math.max(.8,.75*d);w.scale(ws,ws);w.fillStyle=w.createPattern(mir[0],'repeat');w.fillRect(0,0,W/ws,H/ws);w.setTransform(1,0,0,1,0,0);",
+    "// the wall, laid square by square, every other one flipped so the edges meet. Safari can refuse createPattern from a canvas, and that ends the whole opening\n  const ws=Math.round(320*Math.max(.8,.75*d));for(let j=0;j*ws<H;j++)for(let i=0;i*ws<W;i++){w.setTransform(i%2?-1:1,0,0,j%2?-1:1,(i+i%2)*ws,(j+j%2)*ws);w.drawImage(ph,gw,0,320,320,0,0,ws,ws)}w.setTransform(1,0,0,1,0,0);"
+   ],
+   [
+    "intro/mirror.js",
+    "of[c,h,n,tt,a,mir[0]])",
+    "of[c,h,n,tt,a])"
+   ]
+  ],
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "shot"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/",
+    "how": "film"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "mirror": "end",
+    "cls": "js has-intro roll",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"alpha\":false,\"antialias\":false,\"preserveDrawingBuffer\":false,\"powerPreference\":\"high-performance\",\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett (opening: end)",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "shot",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "at": [
+    0.0,
+    0.7,
+    1.15,
+    1.54,
+    1.97,
+    2.36,
+    2.72,
+    3.11,
+    3.51,
+    3.9,
+    4.23,
+    4.61,
+    5.01,
+    5.4,
+    5.85,
+    6.22,
+    6.62,
+    7.02,
+    7.42,
+    8.02,
+    8.42,
+    8.82,
+    9.22,
+    9.62,
+    10.0,
+    10.33,
+    10.74,
+    11.12,
+    11.51,
+    11.9,
+    12.26,
+    12.59,
+    12.98
+   ],
+   "end": {
+    "mirror": "end",
+    "cls": "js has-intro roll",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"alpha\":false,\"antialias\":false,\"preserveDrawingBuffer\":false,\"powerPreference\":\"high-performance\",\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett (opening: end)",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "mirror": null,
+    "cls": "js roll",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  }
+ ]
+}
