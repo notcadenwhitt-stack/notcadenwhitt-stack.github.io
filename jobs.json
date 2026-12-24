@@ -1,8 +1,9 @@
 [
  {
-  "name": "b5normal",
+  "name": "b5fixnormal",
   "device": "normal",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "fix": "black",
   "modes": [
    "again",
    "mirrors",
@@ -11,12 +12,13 @@
   "pages": [
    "home"
   ],
-  "times": 3
+  "times": 2
  },
  {
-  "name": "b5small",
+  "name": "b5fixsmall",
   "device": "small",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "fix": "black",
   "modes": [
    "again",
    "mirrors"
@@ -24,12 +26,13 @@
   "pages": [
    "home"
   ],
-  "times": 3
+  "times": 2
  },
  {
-  "name": "b5large",
+  "name": "b5fixlarge",
   "device": "large",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "fix": "black",
   "modes": [
    "again",
    "mirrors"
@@ -37,7 +40,19 @@
   "pages": [
    "home"
   ],
-  "times": 3
+  "times": 2
+ },
+ {
+  "name": "b5asis",
+  "device": "normal",
+  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 2
  },
  {
   "name": "b5pages",

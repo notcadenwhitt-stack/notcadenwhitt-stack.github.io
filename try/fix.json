@@ -1,1 +1,11 @@
-{"": {}}
+{
+ "": {},
+ "black": {
+  "mirror.js": [
+   [
+    "const[n,z]=sheet(W,H,{alpha:false});z.drawImage(dn,bx,by,bw,bh);",
+    "const[n,z]=sheet(W,H,{alpha:false});z.fillStyle='#000';z.fillRect(0,0,W,H);z.drawImage(dn,bx,by,bw,bh);"
+   ]
+  ]
+ }
+}
