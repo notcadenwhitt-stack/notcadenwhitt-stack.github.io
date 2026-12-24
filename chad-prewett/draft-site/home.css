@@ -27,8 +27,12 @@
    No extra distance anywhere. One that is taller than the window scrolls to its end first (--ph is its height, set in home.js) */
 .over{isolation:isolate}.over:has(.lift){background:#121214}.over>section{position:relative}.over>section+section{z-index:1}
 @media (prefers-reduced-motion:no-preference) and (min-height:32rem){
-  .js .over>section:first-child{position:sticky;top:min(var(--bar),calc(100svh - var(--ph,0px)))}
+  .js .over>.lift{position:sticky;top:min(var(--bar),calc(100svh - var(--ph,0px)))}
   .js .over>.lift::after{content:"";position:absolute;inset:0;z-index:9;background:#04151a;opacity:calc(var(--c,0)*.3);pointer-events:none}
+  .js .lift+.uu{margin-top:24svh}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:60rem) and (min-height:32rem){
+  .js .over>.bruce{position:sticky;top:min(var(--bar),calc(100svh - var(--ph,0px)))}
   /* Level Up sits still for a moment before UniteUS starts over it: about half a swipe */
   .js .lift+.uu{margin-top:38svh}
 }
@@ -197,3 +201,6 @@
 @media (min-width:60rem){.bruce .br-in{grid-template-rows:minmax(0,1fr)}.br-t{padding-top:6svh}}
 @media (max-width:59.99rem){.br-t{padding-top:var(--s6)}}
 /* end Bruce, no title */
+
+/* Follow him on Facebook sits under the second post, where there's room */
+@media (min-width:60rem){.feed .fb-all{grid-column:2;grid-row:1;align-self:end;justify-self:start}}

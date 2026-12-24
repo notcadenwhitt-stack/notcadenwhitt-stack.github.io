@@ -4,7 +4,9 @@ if(menu){const set=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-ex
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');}),{threshold:.12});
 $$('.rise').forEach(e=>io.observe(e));
 // Load the rest of the photos once the page is up, so nothing is blank further down.
-addEventListener('load',()=>setTimeout(()=>$$('img[loading=lazy]').forEach(i=>i.loading='eager'),400));
+addEventListener('load',()=>setTimeout(()=>{const L=$$('img[loading=lazy]');if(innerWidth>=960)return L.forEach(i=>i.loading='eager');
+// on a phone, only what is coming up in the next few screens
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}}),{rootMargin:'300% 0px'});L.forEach(i=>near.observe(i))},400));
 // The menu bar. Scrolling up slides it away. It slides back down as a section lands under it, and stays while that section holds.
 (()=>{
 const top=$('.top');if(!top)return;const hero=$('.hero2'),secs=$$('main>section,main>.over>section'),wide=matchMedia('(min-width:60rem)');

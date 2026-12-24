@@ -22,7 +22,7 @@ const program=()=>isCall()?'Call first':`Talk: ${$('[name=bk-talk]').value}`;
 
 function about(){
   $('[data-title]').textContent=isCall()?'A 30-minute call':'Have Chad speak';
-  $('[data-detail]').textContent=isCall()?'About your group and your date. Central time.':'Pick the day and start time you want. Central time.';
+  $('[data-detail]').textContent=isCall()?'30 minutes. Central time.':'Pick the day and start time you want. Central time.';
   $('[data-talks]').hidden=isCall();$('[data-detail]').hidden=!isCall()&&!time;
 }
 function drawMonth(){
@@ -43,7 +43,7 @@ function showForm(t=''){
   time=t;root.dataset.step='form';$$('[data-pick]').forEach(p=>p.hidden=true);$('[data-choices]').hidden=true;form.hidden=false;write.hidden=true;say('');
   const back=$('[data-back]');back.hidden=false;back.textContent=t?'Change the time':'Pick a time instead';
   $('[data-detail]').hidden=false;$('[data-when]').hidden=!t;const talk=!!t&&!isCall();$('[data-plain]').hidden=!!t;$('[data-talk]').hidden=!talk;$('[data-loc]').hidden=!!t&&!talk;
-  if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'30 minutes. Central time.':`${$('[name=bk-talk]').value}. Central time.`;form.elements['event-date'].value=iso(day)}
+  if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':`${$('[name=bk-talk]').value}. Central time.`;form.elements['event-date'].value=iso(day)}
   else{$('[data-title]').textContent='Send a message';$('[data-detail]').textContent='Tell us about your group and we’ll email you back.'}
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;root.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.elements['first-name'].focus({preventScroll:true});
 }

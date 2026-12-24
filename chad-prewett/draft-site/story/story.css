@@ -2,11 +2,11 @@
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Unite";src:url(fonts/mona-sans-wide.woff2) format("woff2");font-weight:300 800;font-display:swap}
 .j-mirror,.j-stop,.j-net{--mono:"Geist Mono",ui-monospace,Menlo,monospace;--say:6.5rem;padding:0;position:relative}
-.j-mirror,.j-stop{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:max(30rem,calc(100svh - 4.5rem));overflow:clip}
+.j-mirror,.j-stop{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:max(30rem,calc(100vh - 4.5rem));min-height:max(30rem,calc(100svh - 4.5rem));overflow:hidden}
 /* The mirror */
 .j-glass{position:relative;display:grid;place-items:center;background:#12333a url(img/glass.jpg) center/cover;color:#fff}
 .j-glass picture,.j-pen{grid-area:1/1}
-.j-note{display:block;width:min(82vw,calc((100svh - 17rem)*3.1));height:auto;margin-bottom:2rem}
+.j-note{display:block;width:82vw;width:min(82vw,calc((100svh - 17rem)*3.1));height:auto;margin-bottom:2rem}
 .inkwait img.j-note{opacity:0}
 .j-glass p{position:absolute;left:var(--edge);bottom:var(--s5);font-size:var(--t-lead)}
 /* His voice */
@@ -41,7 +41,7 @@
 .j-gold .j-in{grid-template-columns:34vw minmax(0,1fr)}.j-gold .j-in>div:first-child{order:2}}
 /* The net, then the day he left */
 .j-net{background:var(--night)}
-.j-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56vw;min-height:0;overflow:clip}
+.j-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56vw;min-height:0;overflow:hidden}
 .j-cut{grid-column:2;grid-row:1/span 2;transform-origin:52% 18%;-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.5) 14%,#000 28%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.5) 14%,#000 28%)}.j-cut img{display:block;width:100%;height:auto}
 .j-a,.j-b{grid-column:1;padding:var(--s7) var(--s6) var(--s6) var(--edge)}
 .j-net h2{margin:0;font-size:clamp(2.75rem,min(6.4vw,13svh),7.5rem);line-height:1}
@@ -53,10 +53,10 @@
 @media (max-width:59.99rem){
   .j-mirror,.j-stop,.j-net{--say:9.5rem}
   .say{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3) var(--s4)}.say-go{width:3.75rem;height:3.75rem}.say-tape{grid-column:1/-1;grid-row:2;height:2.5rem}.say-clock{font-size:2.25rem}
-  .j-mirror,.j-stop{min-height:min(44rem,calc(100svh - 4.5rem))}
-  .j-note{width:min(84vw,calc((100svh - 22rem)*.95));margin-bottom:3.5rem}
+  .j-mirror,.j-stop{min-height:min(44rem,calc(100vh - 8rem));min-height:min(44rem,calc(100svh - 4.5rem))}
+  .j-note{width:84vw;width:min(84vw,calc((100svh - 22rem)*.95));margin-bottom:3.5rem}
   .j-stop h2{font-size:min(14vw,7rem);line-height:1}.say-t{width:auto}
-  .j-full .j-pic{object-position:38% 50%}
+  .j-full .j-pic{object-position:9% 50%}.j-unite .j-pic{object-position:50% 50%}
   .j-hs .j-in>div+div{margin-top:var(--s7)}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
   .j-scene{grid-template-columns:minmax(0,1fr)}.j-cut,.j-a,.j-b{grid-column:1;grid-row:auto}.j-cut{-webkit-mask:none;mask:none}.j-a{padding:var(--s6) var(--edge) 0}.j-b{padding:var(--s7) var(--edge)}
 }
