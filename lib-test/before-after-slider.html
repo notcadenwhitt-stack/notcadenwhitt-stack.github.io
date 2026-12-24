@@ -43,7 +43,8 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
   .ba-handle{position:absolute;top:50%;left:var(--pos);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;border:0;
     display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.22);cursor:ew-resize;color:var(--action)}
-  .ba-tag{position:absolute;top:16px;padding:7px 10px;border-radius:var(--radius);background:rgba(20,22,24,.62);color:#fff;font:600 13px/1 var(--font-body);letter-spacing:.04em;backdrop-filter:blur(6px)}
+  .ba-tag{position:absolute;top:16px;padding:7px 10px;border-radius:var(--radius);background:rgba(20,22,24,.62);color:#fff;font:600 13px/1 var(--font-body);letter-spacing:.04em;backdrop-filter:blur(6px);transition:opacity .2s}
+  .ba-tag.off{opacity:0}
   .ba-tag.l{left:16px}.ba-tag.r{right:16px}
   .ba.nudge .ba-after,.ba.nudge .ba-line,.ba.nudge .ba-handle{transition:all .7s cubic-bezier(.3,.7,.2,1)}
   .caption{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:15px;margin-top:12px}
@@ -68,10 +69,12 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
 </div></section>
 <script>
 (function(){
-  var el=document.getElementById('ba'), h=el.querySelector('.ba-handle'), dragging=false, pos=50, timers=[];
+  var el=document.getElementById('ba'), h=el.querySelector('.ba-handle'), dragging=false, pos=50, timers=[], tagL=el.querySelector('.ba-tag.l'), tagR=el.querySelector('.ba-tag.r');
   function stopNudge(){ timers.forEach(clearTimeout); timers=[]; el.classList.remove('nudge'); }
   function set(p){ p=Math.max(0,Math.min(100,p)); pos=p; el.style.setProperty('--pos',p+'%');
-    h.setAttribute('aria-valuenow',Math.round(p)); h.setAttribute('aria-valuetext',Math.round(100-p)+' percent after'); }
+    h.setAttribute('aria-valuenow',Math.round(p)); h.setAttribute('aria-valuetext',Math.round(100-p)+' percent after');
+    
+    var x=el.clientWidth*p/100; tagL.classList.toggle('off',x<tagL.offsetLeft+tagL.offsetWidth+8); tagR.classList.toggle('off',x>tagR.offsetLeft-8); }
   function fromX(x){ var r=el.getBoundingClientRect(); set((x-r.left)/r.width*100); }
   el.addEventListener('pointerdown',function(e){ dragging=true; stopNudge(); el.setPointerCapture(e.pointerId); fromX(e.clientX); });
   el.addEventListener('pointermove',function(e){ if(dragging) fromX(e.clientX); });

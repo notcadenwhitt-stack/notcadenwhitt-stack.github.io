@@ -97,7 +97,7 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   function animate(to){
     cancelAnimationFrame(raf); clearTimeout(sayT); sayT=setTimeout(function(){ say.textContent='Estimate '+range(to); },500);
     var from=shown, t0=performance.now(), dur=window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:450;
-    function f(t){ var k=dur?Math.min(1,(t-t0)/dur):1; k=1-Math.pow(1-k,3); var v=from+(to-from)*k;
+    function f(t){ var k=dur?Math.max(0,Math.min(1,(t-t0)/dur)):1; k=1-Math.pow(1-k,3); var v=from+(to-from)*k;
       shown=v; total.textContent=range(v); if(k<1) raf=requestAnimationFrame(f); }
     raf=requestAnimationFrame(f);
   }

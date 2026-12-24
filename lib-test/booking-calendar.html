@@ -252,7 +252,7 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
     time=t||''; step('form'); say('');
     $('[data-back-label]').textContent=time?'Change time':'Pick a time';
     $('[data-when]').hidden=!time; $('[data-details]').hidden=!time; $('[data-plain]').hidden=!!time;
-    if(time){ about(); $('[data-when]').textContent=long(day)+' at '+clock(time); form.elements.date.value=iso(day); }
+    if(time){ about(); $('[data-when]').textContent=long(day)+' at '+clock(time).replace(' ','\u00a0'); form.elements.date.value=iso(day); }
     else { $('[data-title]').textContent='Send a message'; form.elements.date.value=''; }
     root.scrollIntoView({block:'start',behavior:still.matches?'auto':'smooth'});
     form.elements['first-name'].focus({preventScroll:true});
