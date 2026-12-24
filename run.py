@@ -178,38 +178,39 @@ def spotonly(p, d, n):
     note(d, 'after-row', n, c); f = d['after-row']['extra']['frame']
     if f: M.press(f[0] + f[2] - 21 + M.OFF[0], f[1] + f[3] - 26 + M.OFF[1]); time.sleep(6); note(d, 'after-press', n, c); time.sleep(3); note(d, 'after-press-3s', n, c)
     d['x-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
-ST = "()=>{const s=document.querySelector('.um'),g=s.querySelector('.um-stage').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),c=s.querySelector('canvas'),b=[...s.querySelectorAll('ol button')];return{y:Math.round(scrollY),ih:innerHeight,iw:innerWidth,stage:[g.top,g.height].map(Math.round),list:[o.top,o.bottom].map(Math.round),cls:s.className,names:s.dataset.names,num:s.querySelector('.um-num').textContent,word:s.querySelector('.um-word').textContent,end:s.hasAttribute('data-end'),pick:b.findIndex(x=>x.hasAttribute('data-on')),now:s.querySelector('.um-now').innerText.replace(/\\n/g,' | '),cv:[c.width,c.height],n:b.length}}"
+ST = "()=>{const s=document.querySelector('.um'),m=s.querySelector('.um-map').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),g=s.getBoundingClientRect(),c=s.querySelector('canvas'),b=[...s.querySelectorAll('ol>li')],R=l=>{const q=document.createRange();q.selectNodeContents(l.firstChild);const r=q.getBoundingClientRect();return[r.left,r.right]};return{y:Math.round(scrollY),ih:innerHeight,iw:innerWidth,stage:[g.top,g.height].map(Math.round),map:[m.top,m.height,m.width].map(Math.round),list:[o.top,o.bottom].map(Math.round),cls:s.className,num:s.querySelector('.um-num').textContent,word:s.querySelector('.um-word').textContent,lit:b.filter(x=>x.hasAttribute('data-lit')).length,pick:b.findIndex(x=>x.hasAttribute('data-on')),fs:getComputedStyle(b[0]).fontSize,ends:[Math.round(Math.min(...b.map(x=>R(x)[0]))),Math.round(Math.max(...b.map(x=>R(x)[1])))],cv:[c.width,c.height],n:b.length}}"
 def cst(): return js('return (' + ST + ')()')
+OFFJ = 'return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]'
+def edge():
+    if JOB.get('side'): M.OFF[:] = js(OFFJ, M.size()['width'], M.size()['height'])
 def cmap(p, d, n):
-    """The college map: comes on by itself once, with the thumb still free, then every name pressed."""
+    """The college section with big names: comes on by itself once, with the thumb still free, then every name pressed."""
     go(PATH[p]); time.sleep(4); note(d, 'load', n, ST)
-    js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-innerHeight*1.05,behavior:'instant'})"); time.sleep(3); note(d, 'before', n, ST)
-    js("const s=document.querySelector('.um'),n=s.querySelector('.um-num'),L=window.__m=[],t0=performance.now();let l='';const f=()=>{const v=[Math.round(scrollY),n.textContent,s.hasAttribute('data-end'),Math.round(s.querySelector('.um-stage').getBoundingClientRect().top)],k=v.join();if(k!==l){l=k;L.push([Math.round(performance.now()-t0),...v])}requestAnimationFrame(f)};f();window.__g0=__probe.gaps.length")
+    js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-innerHeight*1.02,behavior:'instant'})"); time.sleep(3); note(d, 'before', n, ST)
+    js("const s=document.querySelector('.um'),n=s.querySelector('.um-num'),L=window.__m=[],t0=performance.now();let l='';const f=()=>{const v=[Math.round(scrollY),n.textContent,s.querySelectorAll('[data-lit]').length,Math.round(s.querySelector('.um-map').getBoundingClientRect().top)],k=v.join();if(k!==l){l=k;L.push([Math.round(performance.now()-t0),...v])}requestAnimationFrame(f)};f();window.__g0=__probe.gaps.length")
     with Film(n + 'plays'):
-        swipe(.5, ms=500); time.sleep(.5); swipe(.32, ms=500); time.sleep(.2)
-        for _ in range(4):
-            if cst()['num'] == '1' and cst()['stage'][0] > 90: swipe(.25, ms=400, hold=200); time.sleep(.4)
-        a = cst(); swipe(.2, ms=350); b = cst(); swipe(.2, up=False, ms=350); time.sleep(.3); c = cst(); d['free'] = [a, b, c]; time.sleep(7)
+        for _ in range(9):
+            swipe(.2, ms=400, hold=250); time.sleep(.3)
+            if cst()['lit'] > 0: break
+        a = cst(); swipe(.14, ms=350); b = cst(); swipe(.14, up=False, ms=350); time.sleep(.3); c = cst(); d['free'] = [a, b, c]; time.sleep(7)
     d['plays'] = js('return __m'); d['playgaps'] = js('return __probe.gaps.slice(__g0).map(g=>g[1])'); note(d, 'lit', n, ST)
-    js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().bottom-innerHeight,behavior:'instant'})"); time.sleep(1); note(d, 'lit-end', n, ST)
+    js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-document.querySelector('.top').offsetHeight,behavior:'instant'})"); time.sleep(1); note(d, 'top', n, ST)
+    js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().bottom-innerHeight,behavior:'instant'})"); time.sleep(1); note(d, 'bottom', n, ST)
     d['names'] = []
     for i in range(32):
-        if JOB.get('side'): js("const r=document.querySelectorAll('.um ol button')[arguments[0]].getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.7); M.OFF[:] = js('return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]', M.size()['width'], M.size()['height'])
-        r = js("const b=document.querySelectorAll('.um ol button')[arguments[0]],r=b.getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect().bottom;return[r.top,r.bottom,innerHeight,t,b.textContent]", i)
-        k = tap('.um ol button', i, scroll=not JOB.get('side') and not (r[0] > r[3] + 4 and r[1] < r[2] - 60)); time.sleep(.45); x = cst(); d['names'].append([i, r[4], x['pick'], x['now'], k['w'], k['h'], k['clear'], x['stage'][0]])
-        if i in (0, 9, 18, 27, 31): shot(n + 'name%02d' % i)
-    bad = [q for q in d['names'] if q[0] != q[2] or q[1].split('  ')[0].split(' 20')[0].rsplit(' ', 1)[0].lower() not in q[3].lower()]; print('   names wrong', bad, flush=True)
-    d['lights'] = []; js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-document.querySelector('.top').getBoundingClientRect().bottom,behavior:'instant'})"); time.sleep(1.2)
-    for i in (0, 27, 28, 14, 16):
-        if JOB.get('side'): M.OFF[:] = js('return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]', M.size()['width'], M.size()['height'])
-        q = js("return import(location.pathname+'map/campus-core.js?v=cbd93b97').then(M=>{const s=document.querySelector('.um'),r=s.querySelector('.um-stage').getBoundingClientRect(),h=s.querySelector('.um-head').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),F=s.dataset.names==='list'?M.frame(r.width,r.height,'list',h.bottom-r.top+12,o.top-r.top-30):M.frame(r.width,r.height,'map'),c=M.colleges[arguments[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
-        M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); d['lights'].append([q, cst()['now']]); shot(n + 'light%02d' % i)
+        js("const r=document.querySelectorAll('.um ol>li')[arguments[0]].getBoundingClientRect();if(r.top<100||r.bottom>innerHeight-70)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.6); edge()
+        k = tap('.um ol>li', i, scroll=False); time.sleep(.45); x = cst(); d['names'].append([i, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", i), x['pick'], '', k['w'], k['h'], k['clear'], x['stage'][0]])
+        if i in (0, 5, 15, 31): shot(n + 'name%02d' % i)
+    print('   names wrong', [q for q in d['names'] if q[0] != q[2]], flush=True)
+    d['lights'] = []; js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge()
+    for i in (0, 5, 12, 20, 29):
+        q = js("return import(location.pathname+'map/campus-core.js?v=696f4d44').then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
+        M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); g = cst()['pick']; d['lights'].append([i, q, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", g) if g >= 0 else None]); shot(n + 'light%02d' % i)
     print('   lights', d['lights'], flush=True)
-    js("scrollTo({top:0,behavior:'instant'})"); time.sleep(1.5); js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-80,behavior:'instant'})"); time.sleep(1); note(d, 'back', n, ST)
+    js("scrollTo({top:0,behavior:'instant'})"); time.sleep(1.5); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-80,behavior:'instant'})"); time.sleep(1); note(d, 'back', n, ST)
     if not JOB.get('side'):
-        M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(3); note(d, 'turned', n, ST)
-        js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, 'turned-map', n, ST)
-        M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(3); note(d, 'turned-back', n, ST)
+        for k, o in (('turned', 'LANDSCAPE'), ('turned-back', 'PORTRAIT')):
+            M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, ST)
     d.update(js('return __probe.all()'))
 def sect(p, d, n):
     """Level Up's one-line section: into view, a thumb-length at a time."""
