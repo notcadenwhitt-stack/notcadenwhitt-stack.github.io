@@ -59,3 +59,7 @@
   .un-say{display:flex;flex-direction:column-reverse}.un-say p{font-size:1.5rem;line-height:1.28;text-wrap:pretty}
   
 }
+
+@media (max-width:59.99rem){.un-open{height:calc(100svh - 4rem - 6px + var(--tail,0px));border-bottom:var(--tail,0px) solid var(--uu-ink)}}
+
+@media (max-width:59.99rem) and (max-height:30rem){.un-open{min-height:0}.un-open h1{font-size:min(6.1vw,12svh);white-space:nowrap}.un-logo{left:auto;right:var(--edge)}}

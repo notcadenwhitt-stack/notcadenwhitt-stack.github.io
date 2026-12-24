@@ -102,4 +102,10 @@
 @media (max-width:39.99rem){.sp-film{aspect-ratio:4/3;margin-inline:calc(var(--edge)*-1);border-radius:0}.sp-play{left:var(--edge);bottom:var(--edge)}}
 @media (prefers-reduced-motion:reduce){.sp-open{height:calc(100svh - var(--bar))}}
 
-@media (max-width:59.99rem){.sp-say .lead{margin-top:max(1.375rem,3vw)}}
+@media (max-width:59.99rem){.sp-say .lead{margin-top:max(1.375rem,3vw)}}@media (max-width:59.99rem) and (max-height:30rem){.sp-v1 p{font-size:min(4.2vw,9svh)}}
+
+/* small and sideways phones: the opener takes its own height, no hold, so nothing covers the next part or colors Safari's bar */
+@media (max-width:59.99rem) and (max-height:38rem){.sp-open{height:auto}.sp-stage{position:relative;top:0;min-height:0;height:calc(100svh - var(--bar))}}
+@media (max-width:59.99rem) and (max-height:30rem){.sp-stage{height:auto;min-height:calc(100svh - var(--bar));justify-content:flex-end}.sp-rooms{position:absolute;inset:0}.sp-rooms img{object-position:var(--at,50% 40%)}.sp-rooms::after{background:linear-gradient(rgba(5,24,29,.2),rgba(5,24,29,.86) 62%)}}
+@media (min-width:36rem) and (max-width:59.99rem) and (max-height:30rem){.sp-row{flex-direction:row;align-items:center;justify-content:space-between}.sp-row .btn{min-height:2.75rem}}
+

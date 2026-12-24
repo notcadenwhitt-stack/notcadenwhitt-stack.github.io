@@ -46,4 +46,5 @@
 .bkp .bk-form:focus{outline:0}
 .bkp-h{scroll-margin-top:calc(var(--bar) + 1.25rem)}
 /* a phone held sideways: no room for the photo, the calendar comes first */
-@media (max-width:59.99rem) and (max-height:30rem){.bkp-pic{display:none}}
+@media (max-width:59.99rem) and (max-height:30rem){.bkp-pic{display:none}.bkp .bk-days>*{aspect-ratio:auto;min-height:0;height:2.75rem}}
+@media (max-width:59.99rem){.bk-write .link{min-height:2.75rem}}

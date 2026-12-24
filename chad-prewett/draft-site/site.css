@@ -308,3 +308,12 @@
   .l1{top:auto;bottom:calc(8svh + 4.6rem + 1.15em)}.l2{left:var(--edge);right:auto;bottom:calc(8svh + 4.6rem)}
   .h2-stage .btn{left:var(--edge);right:auto;bottom:8svh;min-height:2.75rem}
 }
+/* A tap never leaves the keyboard's outline behind. Text boxes keep theirs */
+.by-touch :focus-visible:not(input,select,textarea),.by-touch .bk-kind label:has(:focus-visible){outline:none!important}
+/* iPhone Safari. The strip behind the clock takes the page's own color, so the page is green and the content brings its paper.
+   --tail is how much more of the page shows behind the address bar than 100svh: nothing on a computer. The opener's dark runs on behind it */
+:root{--tail:0px}@supports (height:100lvh){:root{--tail:calc(100lvh - 100svh)}}
+body{background:var(--pond)}main{background:var(--paper);isolation:isolate}
+.hero2{padding-bottom:var(--tail)}
+.h2-crowd picture{display:contents}.h2-crowd img,.end-crowd img{position:absolute;inset:0;width:100%;height:100%}.end-crowd picture{display:contents}
+@media (max-width:59.99rem) and (min-height:30.01rem){@supports (height:100lvh){:root{--tail:calc(100lvh - 100svh + 4rem)}}}

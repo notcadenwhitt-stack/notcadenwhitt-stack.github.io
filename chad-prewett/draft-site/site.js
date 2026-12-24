@@ -1,4 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// the keyboard outline is for the keyboard: a tap turns it off, a key brings it back
+addEventListener('pointerdown',()=>document.documentElement.classList.add('by-touch'),true);addEventListener('keydown',()=>document.documentElement.classList.remove('by-touch'),true);
 const menu=$('.menu'),nav=$('.top nav');
 let shut=()=>{};
 if(menu){const set=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu';menu.setAttribute('aria-label',o?'Close the menu':'Menu');document.documentElement.classList.toggle('menu-open',o)};shut=()=>set(false);menu.onclick=()=>set(!nav.classList.contains('open'));nav.addEventListener('click',e=>e.target.closest('a')&&set(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);menu.focus()}})}
@@ -7,7 +9,7 @@ $$('.rise').forEach(e=>io.observe(e));
 // Load the rest of the photos once the page is up, so nothing is blank further down.
 addEventListener('load',()=>setTimeout(()=>{const L=$$('img[loading=lazy]');if(innerWidth>=960)return L.forEach(i=>i.loading='eager');
 // on a phone, only what is coming up in the next few screens
-const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}}),{rootMargin:'300% 0px'});L.forEach(i=>near.observe(i))},400));
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}}),{rootMargin:'2400px 0px'});L.forEach(i=>near.observe(i))},400));
 // The menu bar. Scrolling up slides it away. It slides back down as a section lands under it, and stays while that section holds.
 (()=>{
 const top=$('.top');if(!top)return;const hero=$('.hero2'),secs=$$('main>section,main>.over>section'),wide=matchMedia('(min-width:60rem)');

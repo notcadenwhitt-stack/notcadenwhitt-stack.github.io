@@ -4,28 +4,28 @@
 (()=>{
 const D=document,R=D.documentElement,hero=D.querySelector('.hero2');if(!hero)return;
 const stage=hero.querySelector('.h2-stage'),cv=hero.querySelector('canvas'),crowd=hero.querySelector('.h2-crowd img'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let live=false,t0=0,arrive=1,arriveAt=0;
+let live=false,t0=0,arrive=1,arriveAt=0,L=5;
 const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
 
 // ---- the crowd is lit by crowd.js
 const keep=/[?&]frame=/.test(location.search);let C,ready=false;
-if(!still&&window.Crowd){C=Crowd(cv,crowd.dataset.light,keep);C.ready.then(()=>ready=true).catch(e=>{console.warn('crowd light off',e);cv.remove()})}
+if(!still&&window.Crowd){C=Crowd(cv,Crowd.pic(crowd),keep);C.ready.then(()=>ready=true).catch(e=>{console.warn('crowd light off',e);cv.remove();C=0})}
 
 // ---- scroll and mouse
 let sc=0,mx=0,my=0,tx=0,ty=0,seen=true;
-const scroll=()=>{sc=still?0:Math.min(1,Math.max(0,scrollY/stage.offsetHeight));if(live)stage.style.setProperty('--p',sc.toFixed(4))};
-if(!still&&matchMedia('(hover:hover) and (min-width:60rem)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1},{passive:true});
+const scroll=()=>{sc=still?0:Math.min(1,Math.max(0,scrollY/stage.offsetHeight));if(live)stage.style.setProperty('--p',sc.toFixed(4));kick()};
+if(!still&&matchMedia('(hover:hover) and (min-width:60rem)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;kick()},{passive:true});
 !keep&&new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe(stage);
 let raf=0;const kick=()=>{if(!raf&&!still)raf=requestAnimationFrame(frame)};
 function frame(now){raf=0;if(!seen||D.hidden)return;
   mx+=(tx-mx)*.045;my+=(ty-my)*.045;if(live){stage.style.setProperty('--mx',mx.toFixed(3));stage.style.setProperty('--my',my.toFixed(3))}
   if(arrive<1)arrive=arriveAt?Math.min(1,(now-arriveAt)/1350):0;
-  if(ready)C.draw({mx,my,t:live?(now-t0)/1000:0,ar:ease(arrive)*.25+arrive*.75,sc});
-  raf=requestAnimationFrame(frame)}
+  const s=live?(now-t0)/1000:0;if(ready&&C)C.draw({mx,my,t:Crowd.settle(s,L),ar:ease(arrive)*.25+arrive*.75,sc});
+  if(!live||arrive<1||(C&&!ready)||s<L||Math.abs(tx-mx)+Math.abs(ty-my)>.002)raf=requestAnimationFrame(frame)}
 D.addEventListener('visibilitychange',kick);addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);
 
 // ---- starts
-const rest=()=>{if(live)return;live=true;arrive=1;t0=performance.now();hero.classList.remove('dark','arrive');hero.classList.add('live');scroll();kick()};
+const rest=()=>{if(live)return;live=true;arrive=1;L=arriveAt?2.7:5;t0=performance.now();hero.classList.remove('dark','arrive');hero.classList.add('live');scroll();kick()};
 window.heroLand=rest;addEventListener('hero:land',rest);
 const opener=()=>{if(live)return;hero.classList.remove('dark');hero.classList.add('arrive');arriveAt=performance.now();kick();setTimeout(rest,2300)};
 if(still){live=true;return}

@@ -68,3 +68,5 @@
   .j-note{width:82vw;width:min(82vw,max(18rem,calc((100svh - 10.5rem)*3.28)));margin-bottom:2.25rem}.j-glass p{bottom:var(--s4)}
 }
 .j-stop .say :focus-visible,.j-mirror .say :focus-visible,.j-net .say :focus-visible{outline-color:var(--ink)}
+
+.say-t .link{padding-block:.75rem;margin-block:-.75rem}

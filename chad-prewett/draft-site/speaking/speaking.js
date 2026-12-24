@@ -4,8 +4,8 @@ const open=q('.sp-open');if(!open)return;
 const stage=q('.sp-stage'),rooms=a('.sp-rooms figure'),tabs=a('.sp-tabs button'),n=rooms.length;let at=0;
 const show=i=>{if(i===at)return;at=i;rooms.forEach((f,k)=>f.classList.toggle('on',k===i));tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 const run=()=>open.offsetHeight-stage.offsetHeight;
-tabs.forEach((b,i)=>b.onclick=()=>{if(still||run()<20)return show(i);const top=open.offsetTop-q('.top').offsetHeight;scrollTo({top:top+run()*(i+.5)/n*(i?1:0),behavior:'smooth'})});
-function go(){const r=run();if(!still&&r>20){const p=(q('.top').offsetHeight-open.getBoundingClientRect().top)/r;show(Math.max(0,Math.min(n-1,Math.floor(p*n))))}}
+tabs.forEach((b,i)=>b.onclick=()=>{picked=true;return show(i);const top=open.offsetTop-q('.top').offsetHeight;scrollTo({top:top+run()*(i+.5)/n*(i?1:0),behavior:'smooth'})});
+let picked=false;function go(){if(picked)return;const r=run();if(!still&&r>20){const p=(q('.top').offsetHeight-open.getBoundingClientRect().top)/r;show(Math.max(0,Math.min(n-1,Math.floor(p*n))))}}
 let t=0;const ask=()=>{if(!t)t=requestAnimationFrame(()=>{t=0;go()})};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);go();
 const box=q('.sp-clip');if(!box||!box.showModal)return;const v=q('.sp-clip-v',box);
 a('[data-clip]').forEach(l=>l.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const d=l.dataset;
