@@ -1,6 +1,6 @@
 [
  {
-  "name": "countsmallfix",
+  "name": "countsmallgood",
   "device": "small",
   "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
@@ -13,7 +13,7 @@
   "fix": "count"
  },
  {
-  "name": "countnormalfix",
+  "name": "countnormalgood",
   "device": "normal",
   "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
