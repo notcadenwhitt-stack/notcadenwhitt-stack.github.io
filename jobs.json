@@ -1,29 +1,12 @@
 [
 {
-"name": "trysmall",
-"device": "small",
-"try": 1,
-"modes": [
-"ends"
-],
-"pages": [
-"homenogl",
-"speaking",
-"home",
-"uniteus"
-]
-},
-{
-"name": "tryside",
+"name": "hometaps",
 "device": "normal",
-"side": 1,
-"try": 1,
 "modes": [
-"tour"
+"taps"
 ],
 "pages": [
-"speaking",
-"uniteus"
+"home"
 ]
 }
 ]

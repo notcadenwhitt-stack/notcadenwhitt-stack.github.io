@@ -55,7 +55,12 @@ def menu(d, n):
 def podcast(d, n):
     c = "()=>({open:!document.querySelector('.dk-wrap').hidden,say:document.querySelector('.dk-say').textContent,clock:document.querySelector('.dk-clock b').textContent})"
     d['pod-tap'] = tap('.tr'); time.sleep(6); note(d, 'pod-playing', n, c); time.sleep(2); note(d, 'pod-2s-later', n, c); tap('.dk-x'); time.sleep(.8); note(d, 'pod-shut', n, "()=>document.querySelector('.dk-wrap').hidden")
-def t_home(d, n): swipe(.6); time.sleep(.5); swipe(.6); time.sleep(1.2); menu(d, n); podcast(d, n)
+def t_home(d, n):
+    c = "()=>({open:document.querySelector('.top nav').classList.contains('open'),clicks:__probe.click.slice(-3).map(x=>x[1]),touch:__probe.touch.slice(-2).map(x=>[x[0],x[2],x[3]]),bar:__probe.now().bar})"
+    for k, y in (('top', 0), ('bruce', 900), ('lights', 2900)):                 # the menu, from three places on the page
+        js('scrollTo({top:arguments[0],behavior:"instant"})', y); time.sleep(2.5); note(d, f'at-{k}', n, c); tap('.menu', scroll=False); time.sleep(1); note(d, f'menu-{k}', n, c)
+        if js("return document.querySelector('.top nav').classList.contains('open')"): tap('.menu', scroll=False); time.sleep(1); note(d, f'shut-{k}', n, c)
+    swipe(.5); time.sleep(.7); tap('.menu', scroll=False); time.sleep(1); note(d, 'menu-right-after-a-swipe', n, c); js("if(document.querySelector('.top nav').classList.contains('open'))document.querySelector('.menu').click()"); time.sleep(1); podcast(d, n)
 def t_book(d, n):
     menu(d, n); d['month-tap'] = tap('[data-next]'); note(d, 'next-month', n, "()=>[document.querySelector('[data-month]').textContent,document.querySelector('[data-day]').textContent]")
     d['day-tap'] = tap('.bk-days button', 7); time.sleep(1); note(d, 'day', n, "()=>document.querySelector('[data-day]').textContent"); d['time-tap'] = tap('.bk-slots button', 1); time.sleep(1.4)
