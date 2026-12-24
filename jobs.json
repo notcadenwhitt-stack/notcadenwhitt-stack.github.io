@@ -1,32 +1,11 @@
 [
 {
-"name": "fixes2",
+"name": "moving",
 "device": "normal",
-"try": 1,
 "modes": [
-"ends"
+"intro"
 ],
 "pages": [
-"story",
-"level-up",
-"book",
-"speaking",
-"home"
-]
-},
-{
-"name": "fixes2side",
-"device": "normal",
-"side": 1,
-"try": 1,
-"modes": [
-"ends"
-],
-"pages": [
-"story",
-"level-up",
-"book",
-"speaking",
 "home"
 ]
 }

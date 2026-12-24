@@ -69,12 +69,15 @@ def js(code, *args, t=25):
         time.sleep(.02)
     raise Silent('the page did not answer for %d s' % t)
 def openurl(u): return sim('openurl', U, u)
-def go(path, wait='complete', t=40):
-    k = len(loads); openurl(f'http://127.0.0.1:{PORT}/{path}'); e = time.time() + t
-    while len(loads) == k:
+GO = [0]
+def go(path, wait='complete', t=60):
+    """Open a page and wait until that very load has checked in."""
+    GO[0] += 1; k = f'go={GO[0]}'; openurl(f"http://127.0.0.1:{PORT}/{path}{'&' if '?' in path else '?'}{k}"); e = time.time() + t
+    while not (loads and loads[-1][2].endswith(k)):
         if time.time() > e: raise Silent('Safari never opened ' + path)
         time.sleep(.05)
-    while wait and js('return document.readyState') != wait:
+    cur[0] = loads[-1][1]
+    while wait and js('return document.readyState', t=t) != wait:
         if time.time() > e: raise Silent('never finished loading ' + path)
         time.sleep(.2)
 SHOTS = []

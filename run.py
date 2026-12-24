@@ -41,7 +41,7 @@ def slow(p, d, n):
     try:
         go(PATH[p].replace('?intro=0', '') + '?intro=0', None); [shot(n + f'{i:02d}') for i in range(7)]
         for _ in range(60):
-            if js('return document.readyState') == 'complete': break
+            if js('return document.readyState', t=60) == 'complete': break
             time.sleep(.4)
         time.sleep(1); d.update(js('return __probe.all()'))
     finally: M.pace['on'] = False
@@ -85,7 +85,9 @@ for k in range(3):
     except M.Silent as e: print(e, flush=True); shot(D + '-safari-late')
 time.sleep(4); shot(D + '-safari-first') 
 if JOB.get('side'): M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(2)
-M.calibrate()
+for k in range(3):
+    try: M.calibrate(); break
+    except Exception as e: print('again:', e, flush=True); time.sleep(5)
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
