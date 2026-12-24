@@ -1,84 +1,104 @@
 [
  {
-  "name": "sqsmall",
+  "name": "n16small",
   "device": "small",
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
   "modes": [
-   "again",
-   "mirrors"
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 3
+   "home",
+   "speaking",
+   "story",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
  },
  {
-  "name": "sqsmallside",
+  "name": "p16small",
   "device": "small",
-  "side": 1,
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
   "modes": [
-   "again",
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 2
- },
- {
-  "name": "sqnormal",
-  "device": "normal",
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
-  "modes": [
-   "again",
    "mirrors",
-   "intro"
+   "player"
   ],
   "pages": [
-   "home"
+   "home",
+   "watch"
   ],
-  "times": 3
+  "times": 2
  },
  {
-  "name": "sqnormalside",
+  "name": "n16normal",
   "device": "normal",
-  "side": 1,
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
   "modes": [
-   "again",
-   "mirrors"
+   "walk"
   ],
   "pages": [
-   "home"
+   "home",
+   "speaking",
+   "story",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
+ },
+ {
+  "name": "p16normal",
+  "device": "normal",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
+  "modes": [
+   "mirrors",
+   "player"
+  ],
+  "pages": [
+   "home",
+   "watch"
   ],
   "times": 2
  },
  {
-  "name": "sqlarge",
+  "name": "n16large",
   "device": "large",
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
   "modes": [
-   "again",
-   "mirrors"
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 3
+   "home",
+   "speaking",
+   "story",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
  },
  {
-  "name": "sqlargeside",
+  "name": "p16large",
   "device": "large",
-  "side": 1,
-  "ref": "4afe3196bfa4160ee6854aab071c0f89f814847a",
+  "ref": "8769d9987daa121d164fcea9e2b3b866271c9bf8",
   "modes": [
-   "again",
+   "mirrors",
+   "player"
+  ],
+  "pages": [
+   "home",
+   "watch"
+  ],
+  "times": 2
+ },
+ {
+  "name": "oldmirror",
+  "device": "normal",
+  "ref": "a663f22f7c1e4f313e9914872c41b69238b0be16",
+  "modes": [
    "mirrors"
   ],
   "pages": [
    "home"
   ],
-  "times": 2
+  "times": 4
  }
 ]

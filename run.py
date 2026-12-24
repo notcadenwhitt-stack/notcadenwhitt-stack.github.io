@@ -152,7 +152,22 @@ def opener(p, d, n):
         with Film(n + k): go(u, None); time.sleep(10.5)
         note(d, k + '-end', n, seen)
     swipe(.4); time.sleep(1.2); note(d, 'after-swipe', n, seen)
-MODES = dict(opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def player(p, d, n):
+    """The podcast player: nothing picked, picked, playing, paused, playing again, skip, switch to a Spotify one and back, close."""
+    c = """()=>{const w=document.querySelector('.dk-wrap'),k=document.querySelector('.deck').getBoundingClientRect(),l=document.querySelector('.tracks').getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect();return{open:!w.hidden,cls:document.querySelector('.deck').className,title:document.querySelector('.dk-t h3').textContent,say:document.querySelector('.dk-say').textContent,clock:document.querySelector('.dk-clock b').textContent,deck:[Math.round(k.top),Math.round(k.bottom)],list:[Math.round(l.top),Math.round(l.bottom)],menu:Math.round(t.bottom),room:innerHeight,wide:document.scrollingElement.scrollWidth-innerWidth,spot:!document.querySelector('.dk-spot').hidden,errors:__probe.errors.length}}"""
+    go(PATH[p]); time.sleep(3); E = js("return JSON.parse(document.querySelector('.dk-data').textContent).map(e=>[e.title,!!e.audio])"); print('  ', E, flush=True)
+    js("const r=document.querySelector('.tracks').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:'instant'})"); time.sleep(1.5); note(d, 'none', n, c)
+    a = next(i for i, e in enumerate(E) if e[1]); b = next((i for i, e in enumerate(E) if not e[1]), None); o = next((i for i, e in enumerate(E) if e[1] and i != a), None)
+    with Film(n + 'pick'): d['pick-tap'] = tap('.tr', a); time.sleep(1.5); note(d, 'picked', n, c); time.sleep(4)
+    time.sleep(3); note(d, 'playing', n, c); time.sleep(3); note(d, 'playing-3s-later', n, c)
+    d['pause-tap'] = tap('.dk-play', scroll=False); time.sleep(1); note(d, 'paused', n, c); time.sleep(2.5); note(d, 'paused-still', n, c)
+    d['again-tap'] = tap('.dk-play', scroll=False); time.sleep(3); note(d, 'playing-again', n, c); d['skip-tap'] = tap('[data-skip="30"]', scroll=False); time.sleep(3); note(d, 'skipped-30', n, c)
+    if b is not None:
+        with Film(n + 'switch'): d['spot-tap'] = tap('.tr', b, scroll=False); time.sleep(1.5); note(d, 'switched-spotify', n, c); time.sleep(6)
+        note(d, 'spotify-later', n, c)
+    if o is not None: d['back-tap'] = tap('.tr', o, .7); time.sleep(6); note(d, 'switched-file', n, c)
+    d['close-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
+MODES = dict(player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -165,6 +180,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
+        if mode == 'mirrors' and not p.startswith('home'): continue
         t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side', 'walk') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
         except Exception as e: traceback.print_exc(); d['error'] = str(e); shot(n + 'ERROR')
