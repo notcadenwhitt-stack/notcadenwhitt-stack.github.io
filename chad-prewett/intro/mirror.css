@@ -4,6 +4,7 @@
 .mi-cover::before{content:"";position:absolute;inset:0;background:#0B2329;transition:opacity 160ms linear}
 .mi-cover.clear::before,.mi-cover.gone::before{opacity:0}
 .mi-skip{position:absolute;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));min-width:44px;min-height:44px;padding:.5rem 1rem;border:0;border-radius:6px;background:rgba(4,21,26,.62);color:#fff;font:500 .9375rem/1 "Libre Franklin",Arial,sans-serif;cursor:pointer;transition:opacity 180ms}
+@media (min-aspect-ratio:21/20){.mi-skip{right:max(calc(clamp(14px,4vmin,32px) + 2.5rem),env(safe-area-inset-right));bottom:calc(clamp(14px,4vmin,32px) + 2.5rem)}} /* inside the wide mirror, clear of its frame */
 .mi-skip:hover{background:rgba(4,21,26,.85)}
 .mi-skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mi-cover.landing .mi-skip,.mi-cover.gone .mi-skip{opacity:0}
