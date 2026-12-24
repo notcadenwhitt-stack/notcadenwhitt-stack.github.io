@@ -1,0 +1,98 @@
+{
+ "job": {
+  "name": "mace",
+  "on": "macos-15",
+  "local": 1,
+  "swap": [
+   [
+    "intro/mirror.js",
+    "console.warn('mirror intro off:',e.message)",
+    "console.warn('mirror intro off:',e.name,e.message,e.stack,e.line,e.column)"
+   ]
+  ],
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "mirror": "error",
+    "cls": "js has-intro roll",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"alpha\":false,\"antialias\":false,\"preserveDrawingBuffer\":false,\"powerPreference\":\"high-performance\",\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "createPattern threw InvalidStateError: The object is in an invalid state. on CANVAS 1130x640 with CANVAS 640x640, string",
+     "mirror intro off: InvalidStateError The object is in an invalid state. createPattern@[native code]\n@http://127.0.0.1:8123/chad-prewett/:6:277\nbuild@http://127.0.0.1:8123/chad-prewett/intro/mirror.js:73:73\nplay@http://127.0.0.1:8123/chad-prewett/intro/mirror.js:102:9 6 277",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett (opening: error)",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  },
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 1145,
+    "height": 692
+   },
+   "inner": [
+    1145,
+    640
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "mirror": "error",
+    "cls": "js has-intro roll",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"alpha\":false,\"antialias\":false,\"preserveDrawingBuffer\":false,\"powerPreference\":\"high-performance\",\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "createPattern threw InvalidStateError: The object is in an invalid state. on CANVAS 1130x640 with CANVAS 640x640, string",
+     "mirror intro off: InvalidStateError The object is in an invalid state. createPattern@[native code]\n@http://127.0.0.1:8123/chad-prewett/:6:277\nbuild@http://127.0.0.1:8123/chad-prewett/intro/mirror.js:73:73\nplay@http://127.0.0.1:8123/chad-prewett/intro/mirror.js:102:9 6 277",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett (opening: error)",
+    "h": 640,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 1145
+   }
+  }
+ ]
+}
