@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    The country as small dots, thick where people live, with the state lines. The events are the big white dots; they come on once, in the order the names are set. One is always held, by a gold bubble that stretches and bounces from dot to dot. */
-import {total,loose,dots,land,lines,events} from './data.js?v=79476d0d';
+import {total,loose,dots,land,lines,events} from './data.js?v=dcf7ed93';
 export {total,events};
 export const N=events.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,INK='#121417',CX=events.map(e=>e[3]),CY=events.map(e=>e[4]);
@@ -46,6 +46,6 @@ export const around=(i,m)=>events.map((_,k)=>[Math.hypot(CX[k]-CX[i],CY[k]-CY[i]
 /* the bubble's body: it springs to its dot with one small bounce, long and thin while it's fast, squashed for a blink when it lands */
 export const body=()=>({x:CX[0],y:CY[0],vx:0,vy:0,s:1,vs:0,dir:0,i:0,a:0,lock:0,hint:-1});
 export function spring(b,dt){const tx=CX[b.i],ty=CY[b.i];for(let s=dt;s>0;s-=.008){const h=Math.min(s,.008);b.vx+=((tx-b.x)*230-b.vx*20)*h;b.vy+=((ty-b.y)*230-b.vy*20)*h;b.x+=b.vx*h;b.y+=b.vy*h;
-    const v=Math.hypot(b.vx,b.vy);if(v>60)b.dir=Math.atan2(b.vy,b.vx);b.vs+=((1+Math.min(.55,v/1500)-b.s)*620-b.vs*17)*h;b.s=clamp(b.s+b.vs*h,.72,1.7)}
+    const v=Math.hypot(b.vx,b.vy);if(v>60)b.dir=Math.atan2(b.vy,b.vx);b.vs+=((1+Math.min(.4,v/1500)-b.s)*620-b.vs*17)*h;b.s=clamp(b.s+b.vs*h,.72,1.7)}
   const still=Math.abs(tx-b.x)+Math.abs(ty-b.y)<.05&&Math.abs(b.vx)+Math.abs(b.vy)<.5&&Math.abs(b.s-1)+Math.abs(b.vs)<.01;if(still)rest(b);return !still}
 export function rest(b){b.x=CX[b.i];b.y=CY[b.i];b.vx=b.vy=b.vs=0;b.s=1}
