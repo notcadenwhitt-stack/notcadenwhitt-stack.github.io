@@ -1,28 +1,14 @@
 [
  {
-  "name": "livenormal",
-  "device": "normal",
-  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
-  "modes": [
-   "live"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "storysmall",
+  "name": "playsmall",
   "device": "small",
   "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
-   "walk"
+   "player"
   ],
   "pages": [
-   "story:1",
-   "story:2",
-   "story:3",
-   "home:1",
-   "home:2"
+   "home",
+   "watch"
   ]
  }
 ]

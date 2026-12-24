@@ -110,7 +110,9 @@ def calibrate():
     except Exception as e: print('tip', e, flush=True)
     press(r['width'] / 2, r['height'] / 2); time.sleep(.6); t = js('return __probe.touch[0]||null')
     if not t: press(r['width'] / 2, r['height'] * .45); time.sleep(1); t = js('return __probe.touch[0]'); r = dict(r, height=r['height'] * .9)
-    OFF[:] = [r['width'] / 2 - t[2], r['height'] / 2 - t[3]]; print('screen', r, 'page starts at', OFF, js('return __probe.now()'), flush=True)
+    OFF[:] = [r['width'] / 2 - t[2], r['height'] / 2 - t[3]];
+    if OFF[1] < 0 and not GO[0] > 900: GO[0] += 1000; print('touch landed oddly, once more', OFF, flush=True); return calibrate()
+    GO[0] %= 1000; print('screen', r, 'page starts at', OFF, js('return __probe.now()'), flush=True)
 def tap(sel, i=0, at=.45, scroll=True):
     """Bring something into view and press it with a finger."""
     if scroll: js('const r=document.querySelectorAll(arguments[0])[arguments[1]].getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight*arguments[2],behavior:"instant"})', sel, i, at); time.sleep(.7)
