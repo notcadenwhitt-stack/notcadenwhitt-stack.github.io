@@ -1,7 +1,7 @@
 /* The campus map on the page. The words are real text; only the lights are drawn. Loaded by uniteus-page.js when the section is near. */
-import * as M from './campus-core.js?v=4d5e0828';import {SIDE} from './labels.js?v=4d5e0828';
+import * as M from './campus-core.js?v=97f14e99';import {SIDE} from './labels.js?v=97f14e99';
 const {N,clamp,smooth,mix,colleges}=M,still=matchMedia('(prefers-reduced-motion:reduce)');
-const LEAD=140,EACH=46,GLOW=170,NAMES=330,REST=230; // px of scroll: before the 2nd light, for each light, to the glow, to the names, and a rest at the end
+const LEAD=140,EACH=46,GLOW=170,NAMES=330; // px of scroll: before the 2nd light, for each light, then to the glow and to the names. With a rest of 230 at the end that's the 2126px in campus-map.css
 export function start(sec){
   const run=sec.querySelector('.um-run'),stage=sec.querySelector('.um-stage'),cv=sec.querySelector('canvas'),c=cv.getContext('2d',{alpha:false}),num=sec.querySelector('.um-num'),word=sec.querySelector('.um-word'),now=sec.querySelector('.um-now'),ol=sec.querySelector('ol'),li=[...ol.children];
   const mk=(w,h)=>{const e=document.createElement('canvas');e.width=w;e.height=h;return e},P=M.makePoints(mk),G=M.sprites(mk),sh=new M.Show();
@@ -20,7 +20,7 @@ export function start(sec){
     else far=null;
     if(mode==='map'){const f=cam(N-1);li.forEach((l,i)=>{const [n,,x,y]=colleges[i],[d,dx,dy]=SIDE[n];l.style.left=L.box.x+L.box.w/2+(x-f.x)*f.z+(d==='l'?-dx:dx)+'px';l.style.top=L.box.y+L.box.h/2+(y-f.y)*f.z+dy-4.5+'px';l.dataset.side=d})}
     else li.forEach(l=>l.removeAttribute('style'));
-    (mode==='below'?sec:stage).append(ol);if(still.matches)run.style.height='';else run.style.height=h+LEAD+EACH*(N-1)+GLOW+NAMES+REST+'px';
+    (mode==='below'?sec:stage).append(ol);
     go()}
   const view=()=>{const a=cam(sh.cam-1),k=smooth(e2),oy=L.box.y+L.box.h/2,ox=L.box.x+L.box.w/2;return far?{x:mix(a.x,far.x,k),y:mix(a.y,far.y,k),z:mix(a.z,far.z,k),ox:mix(ox,w/2,k),oy:mix(oy,far.oy,k)}:{...a,ox,oy}};
   function read(){if(still.matches)return {to:N,end:1,names:1};const s=stage.getBoundingClientRect().top-run.getBoundingClientRect().top;const a=(s-LEAD)/EACH;return {to:clamp(1+Math.max(0,a+1),1,N),end:s>LEAD+EACH*(N-1)+GLOW?1:0,names:s>LEAD+EACH*(N-1)+NAMES?1:0}}
