@@ -4,11 +4,14 @@
 .j-mirror,.j-stop,.j-net{--mono:"Geist Mono",ui-monospace,Menlo,monospace;--say:6.5rem;padding:0;position:relative}
 .j-mirror,.j-stop{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:max(30rem,calc(100vh - 4.5rem));min-height:max(30rem,calc(100svh - 4.5rem));overflow:hidden}
 /* The mirror */
-.j-glass{position:relative;display:grid;place-items:center;background:#12333a url(img/glass.jpg) center/cover;color:#fff}
-.j-glass picture,.j-pen{grid-area:1/1}
-.j-note{display:block;width:82vw;width:min(82vw,calc((100svh - 17rem)*3.1));height:auto}
+/* A real mirror, the same one as the opening on home: story.js hangs it (glass.py brings the drawing over). */
+.j-glass{position:relative;display:grid;place-items:center;background:#22343a;color:#fff}
+.j-room{position:absolute;inset:0;width:100%;height:100%}
+.j-glass picture,.j-pen{grid-area:1/1;position:relative}
+.j-note{display:block;width:76vw;width:min(76vw,calc((100svh - 19rem)*3.28));height:auto;margin-right:2.5vw}
 .inkwait img.j-note{opacity:0}
-.j-glass p{position:absolute;left:var(--edge);right:var(--edge);bottom:var(--s5);font-size:var(--t-lead)}
+@media (max-aspect-ratio:1/1){.j-glass{padding-top:2.5rem}
+  .j-note{width:84vw;width:min(84vw,calc((100svh - 17rem)*.95));margin:0}}
 /* His voice */
 .say{position:relative;z-index:2;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:var(--s5);align-items:center;min-height:var(--say);padding:var(--s4) var(--edge);background:var(--paper);color:var(--ink)}
 .say-go{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:var(--r);background:var(--barn);transition:background var(--quick)}
@@ -68,7 +71,6 @@
   .say-clock{font-size:1.375rem;min-width:3.2ch;letter-spacing:-.04em}
   .say-from{grid-column:1/-1;margin-top:.75rem;border-top:1px solid var(--line);font-size:1rem}.say-from .link{display:inline-block;padding-block:.75rem;color:var(--barn);text-decoration-color:currentColor}
   .j-mirror,.j-stop{min-height:min(50rem,calc(100vh - 8rem));min-height:min(50rem,calc(100svh - 4rem))}
-  .j-note{width:84vw;width:min(84vw,calc((100svh - 17rem)*.95))}
   .j-stop h2{font-size:min(14vw,7rem);line-height:1}
   .j-full .j-pic{object-position:9% 50%}.j-unite .j-pic{object-position:50% 50%}
   .j-hs .j-in>div+div{margin-top:var(--s7)}.j-board .j-num{display:none}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
@@ -94,12 +96,11 @@
 @media (max-width:59.99rem) and (max-aspect-ratio:1/1) and (max-height:38rem){
   .j-hs h2{margin-top:.625rem;font-size:12vw}.j-hs .j-p{margin-top:.625rem;font-size:1.125rem}.j-hs .j-in>div+div{margin-top:1rem}.j-row{padding:.4rem 0}.j-num{font-size:28vw}.j-goal .j-ticks{margin-top:1rem}
 }
-@media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say-t{font-size:1rem}}
-@media (max-width:22.6rem){.j-glass p{text-wrap:balance}}
+@media (max-width:24.4rem){.say-t{font-size:1rem}}
 /* A phone held sideways: the mirror takes the whole first screen and the clip strip comes after it, so the note can be read */
 @media (max-width:59.99rem) and (max-height:32rem) and (min-aspect-ratio:1/1){
   .j-mirror{min-height:0;grid-template-rows:auto auto}.j-glass{min-height:max(15rem,calc(100vh - 4.5rem));min-height:max(15rem,calc(100svh - 4.5rem))}
-  .j-note{width:82vw;width:min(82vw,max(18rem,calc((100svh - 10.5rem)*3.28)))}
+  .j-note{width:76vw;width:min(76vw,max(20rem,calc((100svh - 10rem)*3.28)))}
   /* Schools and the net: two columns, so a stop fits the short screen */
   .j-hs .j-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7);align-items:center;align-self:center;padding-block:var(--s5)}
   .j-hs .j-in>div+div{margin-top:0}.j-hs h2{margin-top:.5rem;font-size:min(6.6vw,3.5rem)}.j-hs .j-p{margin-top:.75rem;font-size:1.0625rem}
@@ -108,6 +109,11 @@
   .j-scene{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
   .j-cut{grid-column:1;grid-row:1/span 2;align-self:stretch;height:calc(100vh - 4rem);height:calc(100svh - 4rem);min-height:17rem}.j-cut img{height:100%;object-fit:cover;object-position:50% 8%}
   .j-a,.j-b{grid-column:2;padding:0 var(--edge) 0 var(--s6)}.j-a{align-self:end;padding-bottom:var(--s5)}.j-b{align-self:start}
+  /* Auburn and UniteUS: the photo fills the screen, the words keep to its bottom edge, off the faces */
+  .j-full{min-height:calc(100vh - 4rem + var(--say));min-height:calc(100svh - 4rem + var(--say))}
+  .j-full .j-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s6);align-items:end;padding-block:0 1.25rem}.j-full .j-yrs{grid-column:1/-1;color:#fff}
+  .j-full h2{margin-top:.375rem;font-size:min(6.8vw,3.75rem)}.j-full .j-p{margin:0;font-size:1.0625rem}.j-unite h2 img{width:min(28vw,15rem)}
+  .j-full .j-in::before{inset:-3rem 0 0}.j-full .j-pic{object-position:50% 18%}.j-unite .j-pic{object-position:50% 40%}
   .j-net h2{font-size:min(5vw,2.75rem);white-space:nowrap}.j-net .j-p{margin-top:.5rem;font-size:1.0625rem}
 }
 .j-stop .say :focus-visible,.j-mirror .say :focus-visible,.j-net .say :focus-visible{outline-color:var(--ink)}
