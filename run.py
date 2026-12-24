@@ -197,7 +197,7 @@ def cmap(p, d, n):
     js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-document.querySelector('.top').offsetHeight,behavior:'instant'})"); time.sleep(1); note(d, 'top', n, ST)
     js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().bottom-innerHeight,behavior:'instant'})"); time.sleep(1); note(d, 'bottom', n, ST)
     d['names'] = []
-    for i in range(32):
+    for i in range(0, 32, JOB.get('every', 1)):
         js("const r=document.querySelectorAll('.um ol>li')[arguments[0]].getBoundingClientRect();if(r.top<100||r.bottom>innerHeight-70)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.6); edge()
         k = tap('.um ol>li', i, scroll=False); time.sleep(.9); x = cst(); d['names'].append([i, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", i), x['pick'], [x['label'], x['photo'], x['none']], k['w'], k['h'], k['clear'], x['stage'][0]])
         if i in (0, 5, 15, 31): shot(n + 'name%02d' % i)

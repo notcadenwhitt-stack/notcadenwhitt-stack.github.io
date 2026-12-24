@@ -53,5 +53,19 @@
     "@media (min-width:43.75rem),(min-width:35rem) and (orientation:landscape){\n  .um-stage{display:grid"
    ]
   ]
+ },
+ "slide": {
+  "uniteus-page.css": [
+   [
+    "@media (min-width:43.75rem){\n  .um-stage{display:grid",
+    "@media (min-width:43.75rem),(min-width:35rem) and (orientation:landscape){\n  .um-stage{display:grid"
+   ]
+  ],
+  "campus-map.js": [
+   [
+    "  let down=null;\n",
+    "  let down=null,from=[0,0],slide=false;\n  // a finger that starts sideways holds the page still until it lifts, so a crooked slide keeps following\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];from=[q.clientX,q.clientY];slide=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-from[0]),b=Math.abs(q.clientY-from[1]);if(a>6&&a>b)slide=true;if(slide&&e.cancelable)e.preventDefault()},{passive:false});\n"
+   ]
+  ]
  }
 }

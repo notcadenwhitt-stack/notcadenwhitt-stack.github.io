@@ -1,8 +1,8 @@
 [
  {
-  "name": "dotsmall",
+  "name": "slidesmall",
   "device": "small",
-  "ref": "eec86898816b9ec91176687a696c839954a31e60",
+  "ref": "237ebd0770276c8a73d6d8dc144a13c7d12cd06b",
   "site": "site/chad-prewett",
   "modes": [
    "cmap"
@@ -10,36 +10,13 @@
   "pages": [
    "map"
   ],
-  "fix": "big"
+  "fix": "slide",
+  "every": 8
  },
  {
-  "name": "dotnormal",
+  "name": "slidenormal",
   "device": "normal",
-  "ref": "eec86898816b9ec91176687a696c839954a31e60",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ]
- },
- {
-  "name": "dotlarge",
-  "device": "large",
-  "ref": "eec86898816b9ec91176687a696c839954a31e60",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ]
- },
- {
-  "name": "dotsmallside",
-  "device": "small",
-  "ref": "eec86898816b9ec91176687a696c839954a31e60",
+  "ref": "237ebd0770276c8a73d6d8dc144a13c7d12cd06b",
   "site": "site/chad-prewett",
   "modes": [
    "cmap"
@@ -47,20 +24,7 @@
   "pages": [
    "map"
   ],
-  "side": true,
-  "fix": "big"
- },
- {
-  "name": "dotnormalside",
-  "device": "normal",
-  "ref": "eec86898816b9ec91176687a696c839954a31e60",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "side": true
+  "fix": "slide",
+  "every": 8
  }
 ]
