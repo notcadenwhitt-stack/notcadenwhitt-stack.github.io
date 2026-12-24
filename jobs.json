@@ -28,7 +28,8 @@
 "speaking",
 "level-up",
 "uniteus",
-"watch"
+"watch",
+"privacy"
 ]
 },
 {
@@ -58,9 +59,8 @@
 "book",
 "story",
 "speaking",
-"level-up",
-"uniteus",
-"watch"
+"watch",
+"level-up"
 ]
 },
 {
@@ -82,14 +82,15 @@
 "pages": [
 "home",
 "story",
+"speaking",
 "level-up",
-"uniteus",
-"speaking"
+"uniteus"
 ]
 },
 {
 "name": "sideways",
 "device": "normal",
+"side": 1,
 "modes": [
 "side"
 ],
@@ -104,25 +105,10 @@
 ]
 },
 {
-"name": "slow",
+"name": "slowstill",
 "device": "normal",
 "modes": [
-"slow"
-],
-"pages": [
-"home",
-"book",
-"story",
-"speaking",
-"level-up",
-"uniteus",
-"watch"
-]
-},
-{
-"name": "still",
-"device": "normal",
-"modes": [
+"slow",
 "still"
 ],
 "pages": [

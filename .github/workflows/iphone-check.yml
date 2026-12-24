@@ -6,9 +6,6 @@ on:
     branches: [claude/iphone-check]
 permissions:
   contents: read
-concurrency:
-  group: iphone-check
-  cancel-in-progress: true
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -30,31 +27,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: What this runner has
         run: sw_vers; sysctl -n hw.ncpu; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
-      - name: Start the iPhone
-        run: python3 sim.py boot "${{ matrix.job.device }}" & sleep 1
-      - id: kept
-        uses: actions/cache@v4
+      - uses: actions/checkout@v4
         with:
-          path: |
-            ~/ap
-            ~/.appium
-            wda
-          key: appium-3-a
-      - name: Get Appium
+          ref: main
+          path: site
+          sparse-checkout: chad-prewett/draft-site
+      - name: Get the thumb (WebDriverAgent)
         run: |
-          if [ ! -x ~/ap/node_modules/.bin/appium ]; then
-            mkdir -p ~/ap && npm i --prefix ~/ap appium@3 --silent --no-audit --no-fund
-            PATH=~/ap/node_modules/.bin:$PATH
-            appium driver install xcuitest
-            appium driver run xcuitest download-wda-sim --outdir="$PWD/wda" --platform=ios || true
-          fi
-          PATH=~/ap/node_modules/.bin:$PATH
-          ls wda || true
-          nohup appium --port 4723 --log appium.log --log-level info > /dev/null 2>&1 &
+          mkdir wda && curl -fsSL -o wda.zip https://github.com/appium/appium-ios/releases/download/appium-webdriveragent@16.17.7/WebDriverAgentRunner-Build-Sim-arm64.zip
+          unzip -q wda.zip -d wda && ls wda && git -C site log -1 --format='site: %h %cd %s'
+      - name: Start the iPhone
+        run: time python3 sim.py boot "${{ matrix.job.device }}"
       - name: Test
-        run: python3 sim.py boot "${{ matrix.job.device }}" && python3 run.py '${{ toJSON(matrix.job) }}'
-      - if: always()
-        run: cp appium.log out/ 2>/dev/null || true; tail -40 appium.log || true
+        run: python3 -u run.py '${{ toJSON(matrix.job) }}'
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -1,86 +1,90 @@
-import base64, json, os, signal, subprocess, sys, time, traceback, urllib.request, urllib.error
-JOB = json.loads(sys.argv[1]); SIM = json.load(open('sim.json')); OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
-BASE = JOB.get('base', 'https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/'); AP = 'http://127.0.0.1:4723'
-PATH = dict(home='?intro=0', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/')
-CB = str(int(time.time())); R = dict(job=JOB, sim=SIM, pages={}); JS = open('probe.js').read()
-def call(m, p, b=None, t=240):
-    q = urllib.request.Request(AP + p, method=m, data=None if b is None else json.dumps(b).encode(), headers={'Content-Type': 'application/json'})
-    try: return json.load(urllib.request.urlopen(q, timeout=t))['value']
-    except urllib.error.HTTPError as e: raise RuntimeError(p.split('/')[-1] + ': ' + json.loads(e.read())['value']['message'][:400])
-for _ in range(60):
-    try: call('GET', '/status', t=3); break
-    except Exception: time.sleep(1)
-caps = {'platformName': 'iOS', 'browserName': 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': SIM['udid'], 'appium:deviceName': SIM['name'], 'appium:platformVersion': '.'.join(SIM['version'].split('.')[:2]), 'appium:noReset': True, 'appium:connectHardwareKeyboard': False, 'appium:forceSimulatorSoftwareKeyboardPresence': True, 'appium:wdaLaunchTimeout': 400000, 'appium:wdaConnectionTimeout': 400000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 60000, 'appium:webviewConnectRetries': 30, 'appium:safariInitialUrl': 'about:blank', 'appium:showXcodeLog': False}
-app = [d for d in (os.listdir('wda') if os.path.isdir('wda') else []) if d.endswith('.app')]
-if app: caps.update({'appium:usePreinstalledWDA': True, 'appium:prebuiltWDAPath': os.path.abspath('wda/' + app[0])})
-def new():
-    t0 = time.time(); v = call('POST', '/session', {'capabilities': {'alwaysMatch': caps}}, 700); print('session', round(time.time() - t0), 's', flush=True); return '/session/' + v['sessionId']
-try: S = new()
-except RuntimeError as e:
-    print('first try:', e, flush=True); [caps.pop(k, None) for k in ('appium:usePreinstalledWDA', 'appium:prebuiltWDAPath')]; S = new()
-W = [None]
-def ctx(k):
-    if W[0] == k: return
-    c = 'NATIVE_APP' if k == 'nat' else next(x for x in call('GET', S + '/contexts') if 'WEBVIEW' in x); call('POST', S + '/context', {'name': c}); W[0] = k
-def js(code, *a):
-    ctx('web'); f = lambda c, *a: call('POST', S + '/execute/sync', {'script': c, 'args': list(a)})
-    if '__probe' in code and '__probe=' not in code:
-        w = f('return [!!window.__probe,location.href]')
-        if not w[0]: print('  !! the page was replaced while testing, now at', w[1], flush=True); R.setdefault('replaced', []).append([time.time(), w[1]]); f(JS + ';__probe.start()')
-    return f(code, *a)
-def go(u): ctx('web'); call('POST', S + '/url', {'url': u})
-def shot(n):
-    subprocess.run(['xcrun', 'simctl', 'io', SIM['udid'], 'screenshot', '--type=jpeg', OUT + n + '.jpg'], capture_output=True)
-def size(): ctx('nat'); return call('GET', S + '/window/rect')
-def drag(x1, y1, x2, y2, ms=260, hold=0):
-    ctx('nat'); a = [{'type': 'pointerMove', 'duration': 0, 'x': int(x1), 'y': int(y1)}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'duration': ms, 'x': int(x2), 'y': int(y2)}]
-    if hold: a.append({'type': 'pause', 'duration': hold})
-    call('POST', S + '/actions', {'actions': [{'type': 'pointer', 'id': 'f', 'parameters': {'pointerType': 'touch'}, 'actions': a + [{'type': 'pointerUp', 'button': 0}]}]})
-def swipe(f=.5, up=True, ms=260, hold=0):
-    r = size(); x = r['width'] * .62; a, b = r['height'] * (.5 + f / 2), r['height'] * (.5 - f / 2); drag(x, *((a, x, b) if up else (b, x, a)), ms, hold)
-def tapxy(x, y): drag(x, y, x, y, 40)
-def find(pred, all=False):
-    ctx('nat'); r = call('POST', S + '/elements', {'using': '-ios predicate string', 'value': pred}); ids = [list(e.values())[0] for e in r]; return ids if all else (ids or [None])[0]
-def tap(pred):
-    for e in find(pred, True)[:4]:
-        r = call('GET', f'{S}/element/{e}/rect')
-        if r['height'] > 1 and r['width'] > 1: tapxy(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2); return r
-    print('  nothing to tap:', pred, flush=True); return None
-class Film:
-    def __init__(s, n): s.n = n
-    def __enter__(s): s.p = subprocess.Popen(['xcrun', 'simctl', 'io', SIM['udid'], 'recordVideo', '--codec=h264', '--force', OUT + s.n + '.mp4'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5); return s
-    def __exit__(s, *a): s.p.send_signal(signal.SIGINT); s.p.wait(60)
-def url(p, q=''): u = BASE + PATH[p]; return u + ('&' if '?' in u else '?') + 'cb=' + CB + q
-def opened(p, q=''):
-    go(url(p, q)); t = time.time()
-    while time.time() - t < 30 and not js('return document.readyState=="complete"&&location.href.includes(arguments[0])', CB): time.sleep(.3)
-    js(JS + ';__probe.start()')
-def tour(p, tag, film=False):
-    """Swipe down the whole page with a thumb, a picture after each swipe. The page keeps its own record of where it was."""
-    d = R['pages'].setdefault(p + '-' + tag, {}); n = f'{tag}-{p}-'; opened(p); time.sleep(1.2); d['first'] = f = js('return __probe.now()'); d['shots'] = []
-    def snap(k): d['shots'].append([k, time.time()]); shot(n + k)
-    r = size(); per = r['height'] * .46 * 1.25; left = f['doc'] - f['ih']; snap('00'); i = 0
+import json, sys, time, traceback
+import phone as M
+from phone import js, go, shot, swipe, tap, Film, sim, SIM
+JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']
+PATH = dict(home='?intro=0', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
+def note(d, k, n, code='()=>null'):
+    shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
+def tour(p, d, n, q=''):
+    go(PATH[p] + q); time.sleep(3); f = d['first'] = js('return __probe.now()'); shot(n + '00'); H = M.size()['height']; left = f['doc'] - f['ih']; per = H * .58; i = 0
     for rnd in range(4):
-        for _ in range(min(40, int(left / per) + 1)): i += 1; swipe(.46); time.sleep(.9); snap(f'{i:02d}')
-        s = js('return __probe.now()'); left = s['doc'] - s['ih'] - s['y']
-        if left < 4: break
-        if i: per = max(60, s['y'] / i)
-    d['end'] = s
-    for k in range(3): swipe(.4, False); time.sleep(.7)
-    snap('up'); d['up'] = js('return __probe.now()'); d['audit'] = js('return __probe.audit()'); d['log'] = js('return __probe.log')
-def film(p, tag):
-    """Slow steady thumb scrolling, on video, to see the moving parts."""
-    d = R['pages'].setdefault(p + '-film', {}); opened(p); time.sleep(1); f = js('return __probe.now()'); r = size(); k = int((f['doc'] - f['ih']) / (r['height'] * .42)) + 2
-    with Film(f'film-{p}'):
-        for i in range(min(k, 34)): swipe(.42, True, 650, 120); time.sleep(.25)
-    d['log'] = js('return __probe.log')
-MODES = dict(tour=tour, film=film)
-try:
-    from extra import *  # page taps and special checks, when present
-except ImportError: pass
+        for _ in range(min(36, int(left / per) + 1)): i += 1; swipe(.46); time.sleep(.8); shot(n + f'{i:02d}')
+        s = d['end'] = js('return __probe.now()'); left = s['doc'] - s['ih'] - s['y']
+        if left < 4 or i > 40: break
+        per = max(80, s['y'] / i)
+    for k in range(3): swipe(.4, False); time.sleep(.6)
+    shot(n + 'up'); d['up'] = js('return __probe.now()'); d.update(js('return __probe.all()'))
+def film(p, d, n):
+    go(PATH[p]); time.sleep(3); f = js('return __probe.now()'); k = int((f['doc'] - f['ih']) / (M.size()['height'] * .42)) + 2
+    with Film(n + 'scroll'):
+        for i in range(min(k, 32)): swipe(.42, True, 600, 100)
+    d.update(js('return __probe.all()'))
+def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror')})")
+def intro(p, d, n):
+    for k, q in (('plays', 'intro=1&a'), ('skip', 'intro=1&b'), ('swipe', 'intro=1&c'), ('nogl', 'intro=1&nogl=1')):
+        go('__blank'); time.sleep(.8)
+        with Film(n + k):
+            go('?' + q, None)
+            if k == 'plays':
+                for i in range(12): shot(n + f'plays-{i:02d}')
+            elif k == 'skip': time.sleep(1.8); d['skip-tap'] = tap('.mi-skip', scroll=False)
+            elif k == 'swipe': time.sleep(1.8); swipe(.4)
+            time.sleep(2); stage(d, k + '-end', n); 
+            if k in ('plays', 'nogl'): swipe(.4); time.sleep(1); stage(d, k + '-after-swipe', n)
+        x = js('return __probe.all()'); d[k + '-log'] = {a: x[a] for a in ('log', 'gaps', 'errors')}
+def still(p, d, n): tour(p, d, n); d['on'] = js("return matchMedia('(prefers-reduced-motion:reduce)').matches")
+def slow(p, d, n):
+    go('__blank'); time.sleep(.5); M.pace['on'] = True
+    try:
+        go(PATH[p].replace('?intro=0', '') + '?intro=0', None); [shot(n + f'{i:02d}') for i in range(7)]
+        for _ in range(60):
+            if js('return document.readyState') == 'complete': break
+            time.sleep(.4)
+        time.sleep(1); d.update(js('return __probe.all()'))
+    finally: M.pace['on'] = False
+def real(p, d, n):
+    """The published address itself, no probe: just to see it open, and the YouTube videos after a press."""
+    M.openurl('https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/' + PATH[p] + ('&' if '?' in PATH[p] else '?') + 'c=' + str(int(time.time()))); time.sleep(9); shot(n + '0')
+# ---- taps
+def menu(d, n):
+    d['menu-tap'] = tap('.menu', scroll=False); time.sleep(.6); note(d, 'menu-open', n, "()=>{const v=document.querySelector('.top nav'),r=v.getBoundingClientRect();return{open:v.classList.contains('open'),top:r.top,bottom:r.bottom,links:[...v.querySelectorAll('a')].map(a=>{const b=a.getBoundingClientRect();return[a.textContent,Math.round(b.top),Math.round(b.height)]})}}")
+    swipe(.3); time.sleep(.6); note(d, 'menu-open-swiped', n); tap('.menu', scroll=False); time.sleep(.6); note(d, 'menu-shut', n, "()=>document.querySelector('.top nav').classList.contains('open')")
+def podcast(d, n):
+    c = "()=>({open:!document.querySelector('.dk-wrap').hidden,say:document.querySelector('.dk-say').textContent,clock:document.querySelector('.dk-clock b').textContent})"
+    d['pod-tap'] = tap('.tr'); time.sleep(6); note(d, 'pod-playing', n, c); time.sleep(2); note(d, 'pod-2s-later', n, c); tap('.dk-x'); time.sleep(.8); note(d, 'pod-shut', n, "()=>document.querySelector('.dk-wrap').hidden")
+def t_home(d, n): swipe(.6); time.sleep(.5); swipe(.6); time.sleep(1.2); menu(d, n); podcast(d, n)
+def t_book(d, n):
+    menu(d, n); d['month-tap'] = tap('[data-next]'); note(d, 'next-month', n, "()=>[document.querySelector('[data-month]').textContent,document.querySelector('[data-day]').textContent]")
+    d['day-tap'] = tap('.bk-days button', 7); time.sleep(1); note(d, 'day', n, "()=>document.querySelector('[data-day]').textContent"); d['time-tap'] = tap('.bk-slots button', 1); time.sleep(1.4)
+    note(d, 'form', n, "()=>({step:document.querySelector('[data-booking]').dataset.step,focus:document.activeElement.id})")
+    see = "()=>{const r=document.activeElement.getBoundingClientRect(),v=visualViewport;return{focus:document.activeElement.id,top:Math.round(r.top-v.offsetTop),bottom:Math.round(r.bottom-v.offsetTop),room:Math.round(v.height),value:document.activeElement.value}}"
+    for f in ('first', 'email', 'note'):
+        d[f + '-tap'] = tap('#bk-' + f, 0, .4); time.sleep(1.4); note(d, 'keyboard-' + f, n, see)
+        try: M.wda('POST', M.S[0] + '/wda/keys', {'value': list('Test')}); time.sleep(.5); note(d, 'typed-' + f, n, see)
+        except RuntimeError as e: d['keys-error'] = str(e)
+    js('document.activeElement.blur()'); time.sleep(.8); js('document.querySelector(".bk-send").scrollIntoView({block:"center"})'); time.sleep(.5); note(d, 'form-end', n)
+def t_story(d, n):
+    for i in (0, 4):
+        c = "()=>{const s=document.querySelectorAll('.say')[%d];return{live:s.className,t:s.clip&&s.clip.au&&s.clip.au.currentTime,clock:s.querySelector('.say-clock').textContent}}" % i
+        d[f'say{i}-tap'] = tap('.say-go', i, .6); time.sleep(6); note(d, f'voice{i}', n, c); time.sleep(2); note(d, f'voice{i}-2s-later', n, c)
+    tap('.say-go', 4, .6); time.sleep(.5); note(d, 'voice-paused', n, c)
+def t_speaking(d, n):
+    d['tab-tap'] = tap('.sp-tabs button', 1, scroll=False); time.sleep(1.5); note(d, 'room2', n, "()=>[...document.querySelectorAll('.sp-tabs button')].map(b=>b.getAttribute('aria-pressed'))")
+    d['clip-tap'] = tap('.sp-film'); time.sleep(8); note(d, 'clip', n, "()=>{const b=document.querySelector('.sp-clip'),r=b.getBoundingClientRect(),x=b.querySelector('.sp-x').getBoundingClientRect();return{open:b.open,box:[r.left,r.top,r.right,r.bottom],close:[x.width,x.height],frame:!!b.querySelector('iframe')}}"); tap('.sp-x', scroll=False); time.sleep(.6); note(d, 'clip-shut', n, "()=>document.querySelector('.sp-clip').open")
+def t_watch(d, n):
+    c = "()=>({cls:document.querySelector('.cine').className,clock:document.querySelector('.cv-clock').textContent,say:document.querySelector('.cv-say').textContent})"
+    d['play-tap'] = tap('.cv-go'); time.sleep(9); note(d, 'video', n, c); time.sleep(2); note(d, 'video-2s-later', n, c); d['moment-tap'] = tap('.cv-m button', 1); time.sleep(4); note(d, 'moment', n, c); d['row-tap'] = tap('.cv-row .cr', 2); time.sleep(7); note(d, 'swapped', n, c); podcast(d, n)
+def taps(p, d, n): go(PATH[p]); time.sleep(3); globals().get('t_' + p, menu)(d, n); d.update(js('return __probe.all()'))
+MODES = dict(tour=tour, film=film, intro=intro, still=still, slow=slow, real=real, taps=taps, side=tour)
+t0 = time.time(); M.start(); go('__blank'); shot(D + '-safari-first'); 
+if JOB.get('side'): M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(2)
+M.calibrate()
 for mode in JOB['modes']:
+    if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        t0 = time.time()
-        try: MODES[mode](p, mode if mode != 'tour' else JOB['device']); print(mode, p, 'ok', round(time.time() - t0), 's', flush=True)
-        except Exception as e: traceback.print_exc(); R['pages'].setdefault(p, {})[mode + '-error'] = str(e); shot(f'{mode}-{p}-ERROR')
-        json.dump(R, open(OUT + 'results.json', 'w'))
+        t = time.time(); d = R['pages'].setdefault(f'{p}-{mode}', {}); n = f'{D}-{p}-' + ('' if mode in ('tour', 'side') else mode + '-'); k = len(M.loads)
+        try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
+        except Exception as e: traceback.print_exc(); d['error'] = str(e); shot(n + 'ERROR')
+        d['loads'] = M.loads[k:]; d['t'] = [t, time.time()]
+        R['shots'] = M.SHOTS; R['off'] = M.OFF; R['size'] = M.SZ; R['missing'] = M.served; json.dump(R, open(M.OUT + 'results.json', 'w'))
+print('all done in', round(time.time() - t0), 's')
