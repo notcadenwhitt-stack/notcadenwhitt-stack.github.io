@@ -1,38 +1,111 @@
 [
  {
-  "name": "solidnormal",
-  "device": "normal",
-  "fix": "solid",
-  "modes": [
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 8
- },
- {
-  "name": "solidlarge",
-  "device": "large",
-  "fix": "solid",
-  "modes": [
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 8
- },
- {
-  "name": "solidsmall",
+  "name": "r2small",
   "device": "small",
-  "fix": "solid",
   "modes": [
-   "mirrors"
+   "tour"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "r2normal",
+  "device": "normal",
+  "modes": [
+   "tour"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch",
+   "book",
+   "privacy",
+   "terms",
+   "accessibility"
+  ]
+ },
+ {
+  "name": "r2large",
+  "device": "large",
+  "modes": [
+   "tour"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "r2side",
+  "device": "normal",
+  "side": 1,
+  "modes": [
+   "tour"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "r2taps",
+  "device": "normal",
+  "modes": [
+   "taps"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "r2mirror",
+  "device": "normal",
+  "modes": [
+   "mirrors",
+   "intro"
   ],
   "pages": [
    "home"
   ],
-  "times": 8
+  "times": 5
+ },
+ {
+  "name": "r2film",
+  "device": "normal",
+  "modes": [
+   "film"
+  ],
+  "pages": [
+   "home",
+   "level-up",
+   "uniteus",
+   "story"
+  ]
  }
 ]
