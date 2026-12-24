@@ -37,6 +37,7 @@
 .cv-row .cur{display:none}
 .cr{display:grid;grid-template-columns:min(36%,calc(var(--row)*1.5)) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:0 var(--s3);align-items:center;height:var(--row);color:#fff;text-decoration:none}
 .cr-i{grid-row:1/3;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}.cr-i img{width:100%;height:100%;object-fit:cover}
+.cr-p{display:none}
 .cr-t{align-self:end;font-family:var(--serif);font-weight:var(--w-head);font-size:1.0625rem;line-height:1.15;letter-spacing:-.01em}
 .cr-s{align-self:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;color:var(--mist);font-size:.9375rem;line-height:1.3}
 @media (hover:hover){.cr:hover .cr-t{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.2em}}
@@ -52,6 +53,20 @@
 .on-paper .tr-a{box-shadow:0 0 0 1px var(--line)}
 @media (hover:hover){.on-paper .tr:hover{background:var(--paper)}.on-paper .tr:hover .tr-n{color:var(--ink)}.on-paper .tr:hover .tr-p svg{fill:#fff}
   .on-paper .on .tr:hover{background:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}}
+
+/* On a computer: four pictures in a line, title and show under each. The space under a picture always holds two lines of title, so the page below stays put when you pick one */
+@media (min-width:60rem){
+  .cv-row{--ct:1rem;gap:var(--s5);margin-top:var(--s6)}
+  .cr{grid-template-columns:minmax(0,1fr) 0;grid-template-rows:auto auto 1fr;align-content:start;align-items:start;gap:0;height:auto}
+  .cr::after{content:"";grid-area:2/2/4/3;height:calc(var(--ct)*2.4 + 2.25rem)}
+  .cr-i{position:relative;grid-area:1/1}
+  .cr-p{position:absolute;right:.5rem;bottom:.5rem;display:grid;place-items:center;width:2.25rem;height:1.75rem;border-radius:var(--r);background:var(--barn);transition:background var(--quick)}
+  .cr-p svg{width:1.125rem;height:1.125rem;fill:#fff}
+  .cr-t{grid-area:2/1;align-self:start;margin-top:.75rem;font-size:var(--ct);line-height:1.2;text-wrap:balance}
+  .cr-s{grid-area:3/1;margin-top:.25rem}
+}
+@media (min-width:80rem){.cv-row{--ct:1.0625rem}}@media (min-width:110rem){.cv-row{--ct:1.25rem}}
+@media (min-width:60rem) and (hover:hover){.cr:hover .cr-p{background:var(--barn-deep)}}
 
 /* The moments fill the space down to the bottom of the video */
 @media (min-width:60rem){.cv-m{flex:1;display:grid;grid-auto-rows:minmax(min-content,1fr);max-height:21rem}.cv-m li>*{height:100%}}
