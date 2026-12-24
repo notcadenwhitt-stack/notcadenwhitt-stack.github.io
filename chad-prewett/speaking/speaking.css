@@ -1,0 +1,111 @@
+/* Speaking. Replaces the "Speaking" block in pages.css (.k-open, .reel, .talks, .said-by and their phone rules). Every class here starts with sp-. */
+
+/* 1. The opener fills the screen under the menu and holds while the room changes behind the words */
+.sp-open{--bar:4.5rem;position:relative;height:calc(100svh - var(--bar) + 30svh);background:var(--night);color:#fff}
+.sp-stage{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:28rem;overflow:hidden;isolation:isolate;background:var(--night)}
+.sp-rooms,.sp-rooms figure{position:absolute;inset:0}
+.sp-rooms{z-index:-1}
+.sp-rooms figure{opacity:0;transition:opacity 420ms ease}
+.sp-rooms figure.on{opacity:1}
+.sp-rooms img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 30%)}
+.sp-rooms::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,24,29,0) 30%,rgba(5,24,29,.62) 62%,rgba(5,24,29,.94))}
+.sp-say{position:absolute;inset:auto var(--edge) clamp(1.5rem,5.5svh,3.5rem)}
+.sp-say h1{font-size:min(8.4vw,17svh,11rem);line-height:.95;white-space:nowrap}
+.sp-say .lead{margin-top:clamp(.75rem,2svh,1.25rem);max-width:44rem;text-wrap:balance}
+.sp-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);margin-top:clamp(1.25rem,4svh,2.25rem)}
+.sp-tabs{display:flex;gap:var(--s6)}
+.sp-tabs button{position:relative;min-height:2.75rem;padding:0;border:0;background:none;color:var(--mist);font-size:1.0625rem;font-weight:500;cursor:pointer;transition:color var(--quick)}
+.sp-tabs button::after{content:"";position:absolute;inset:auto 0 .3rem;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform 420ms var(--ease)}
+.sp-tabs [aria-pressed=true]{color:#fff}.sp-tabs [aria-pressed=true]::after{transform:none}
+@media (hover:hover){.sp-tabs button:hover{color:#fff}}
+
+/* 2. The story, on video */
+.sp-tell{display:grid;align-content:center;min-height:calc(100svh - 4.5rem);padding:clamp(2.25rem,6.5svh,5rem) var(--edge);background:var(--glass)}
+.sp-tell .big-h{max-width:12.500em;font-size:min(5.4vw,10.5svh,6rem)}
+.sp-tell-in{display:grid;grid-template-columns:min(60vw,calc((100svh - 4.5rem - 21svh - 2*clamp(2.25rem,6.5svh,5rem) - 5svh)*16/9)) minmax(16rem,1fr);gap:var(--s7);align-items:start;margin-top:5svh}
+.sp-film{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border-radius:var(--r);background:var(--night);color:#fff;text-decoration:none}
+.sp-film img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:scale 1.2s var(--ease)}
+.sp-play{position:absolute;left:var(--s5);bottom:var(--s5);display:flex;align-items:center;gap:var(--s3);min-height:3.75rem;padding:var(--s3) var(--s5) var(--s3) var(--s4);border-radius:var(--r);background:var(--barn);transition:background var(--quick)}
+.sp-play svg,.sp-hear svg{width:1.75rem;height:1.75rem;fill:currentColor;flex:none}
+.sp-play b{font-weight:var(--w-strong)}.sp-play i,.sp-hear i{font-style:normal;font-variant-numeric:tabular-nums}
+.sp-tell-t{display:grid;gap:var(--s4)}
+@media (hover:hover){.sp-film:hover .sp-play{background:var(--barn-deep)}.sp-film:hover img{scale:1.02}}
+
+/* 3. The talks: one screen each, a real photo down the left edge and the talk beside it */
+.sp-talks{background:var(--paper)}
+.sp-th{padding:clamp(2.25rem,6.5svh,4.5rem) var(--edge) clamp(1.25rem,3.6svh,2.5rem)}
+.sp-th ul{display:flex;flex-wrap:wrap;gap:0 var(--s6);margin-top:clamp(.75rem,2svh,1.5rem)}
+.sp-th a{display:flex;align-items:center;min-height:2.75rem;color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.35em}
+@media (hover:hover){.sp-th a:hover{text-decoration-color:var(--barn)}}
+.sp-talks article{position:relative;isolation:isolate;display:grid;grid-template-columns:50vw minmax(0,1fr);min-height:max(29rem,calc(90svh - 4.5rem))}
+.sp-talks figure{position:relative;overflow:hidden;background:var(--pond)}
+.sp-talks figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%)}
+.sp-t{display:grid;align-content:center;justify-items:start;gap:clamp(1rem,3.2svh,2rem);padding:var(--s6) var(--edge) var(--s6) clamp(2rem,4.6vw,5rem)}
+.sp-t h3{font-size:min(4.7vw,9.4svh,5.25rem);line-height:1;letter-spacing:var(--track-display)}
+.sp-t blockquote p{max-width:20em;font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,.7rem + 1.75vw,2.75rem);line-height:1.2;letter-spacing:-.016em;text-wrap:balance}
+.sp-t>p{max-width:30rem;font-size:var(--t-lead);line-height:var(--lh-lead);text-wrap:pretty}
+.sp-flip{grid-template-columns:minmax(0,1fr) 58vw!important}
+.sp-flip figure{order:1}.sp-flip .sp-t{padding:var(--s6) clamp(1.5rem,2.6vw,4rem) var(--s6) var(--edge)}
+/* two of the five fill the screen with the photo */
+.sp-talks .sp-full{grid-template-columns:minmax(0,1fr);min-height:max(32rem,calc(100svh - 4.5rem));color:#fff}
+.sp-full figure{position:absolute;inset:0;z-index:-1}
+.sp-full figure::after{content:"";position:absolute;inset:0;background:linear-gradient(80deg,rgba(5,24,29,.8),rgba(5,24,29,.46) 38%,rgba(5,24,29,0) 66%),linear-gradient(rgba(5,24,29,0) 34%,rgba(5,24,29,.82))}
+.sp-full .sp-t{align-content:end;gap:clamp(.875rem,2.4svh,1.5rem);padding:var(--s8) var(--edge) clamp(1.75rem,5.5svh,3.5rem)}
+.sp-full .sp-t blockquote p{max-width:26em}.sp-full .sp-t>p{max-width:38rem}
+.sp-full :focus-visible{outline-color:var(--lamp)}
+.sp-hear{justify-self:start;display:flex;align-items:center;gap:var(--s3);min-height:3.25rem;padding:var(--s2) var(--s5) var(--s2) var(--s4);border-radius:var(--r);background:var(--barn);color:#fff;font-weight:var(--w-strong);text-decoration:none;transition:background var(--quick)}
+.sp-hear i{font-weight:400;white-space:nowrap}.sp-hear span{text-wrap:balance}
+@media (hover:hover){.sp-hear:hover{background:var(--barn-deep)}}
+
+/* 4. People who vouch for him */
+.sp-vouch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:var(--s7) var(--s9);align-items:end;padding:clamp(3rem,8.5svh,5.5rem) var(--edge)}
+.sp-vouch p{font-family:var(--serif);text-wrap:balance}
+.sp-v1 p{font-weight:var(--w-head);font-size:min(3.5vw,6.8svh,4.25rem);line-height:1.1;letter-spacing:-.028em}
+.sp-v2 p{font-weight:500;font-size:var(--t-h3);line-height:1.3}
+.sp-vouch footer{margin-top:var(--s5);color:var(--mist)}.sp-vouch footer b{display:block;color:#fff;font-weight:var(--w-strong)}
+
+/* The clip player */
+.sp-clip{width:min(92vw,calc((100svh - 11rem)*16/9),76rem);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:#fff}
+.sp-clip::backdrop{background:rgba(5,24,29,.94)}
+.sp-clip-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s3)}
+.sp-clip-top p{font-family:var(--serif);font-weight:var(--w-head);font-size:var(--t-h3);line-height:1.15}
+.sp-x{min-height:2.75rem;padding:0 var(--s4);border:1px solid var(--mist);border-radius:var(--r);background:none;color:#fff;font-weight:var(--w-strong);cursor:pointer}
+.sp-clip-v{aspect-ratio:16/9;overflow:hidden;border-radius:var(--r);background:#000}
+.sp-clip iframe{display:block;width:100%;height:100%;border:0}
+.sp-clip .link{display:inline-block;margin-top:var(--s3);color:#fff}
+.sp-clip :focus-visible{outline-color:var(--lamp)}.sp-clip .sp-x:focus-visible{outline-offset:-5px}
+
+@media (max-width:59.99rem){
+  .sp-open{--bar:4rem;height:calc(100svh - var(--bar) + 30svh)}
+  .sp-stage{min-height:34rem;display:flex;flex-direction:column}
+  .sp-rooms{position:relative;inset:auto;flex:1;min-height:0}
+  .sp-rooms::after{background:linear-gradient(rgba(5,24,29,0) 74%,var(--night))}
+  .sp-rooms img{object-position:var(--at-phone,50% 30%)}
+  .sp-say{position:static;padding:var(--s3) var(--edge) var(--s5)}
+  .sp-say h1{font-size:min(15vw,9svh);line-height:.98;white-space:normal;max-width:6em}
+  .sp-say .lead{font-size:1.0625rem;line-height:1.4;margin-top:clamp(.75rem,2.2vw,1.5rem)}
+  .sp-row{flex-direction:column-reverse;align-items:stretch;gap:var(--s3);margin-top:var(--s3)}
+  .sp-row .btn{min-height:3.5rem}
+  .sp-tabs{justify-content:space-between;gap:var(--s3)}.sp-tabs button{font-size:.9375rem}
+  .sp-tell{display:block;min-height:0;padding-block:var(--s8)}.sp-tell .big-h{font-size:clamp(2.5rem,1rem + 5vw,6rem)}
+  .sp-tell-in{margin-top:var(--s6);grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .sp-vouch{grid-template-columns:minmax(0,1fr);gap:var(--s8)}.sp-th ul{gap:0 var(--s5)}
+  .sp-talks article,.sp-flip{grid-template-columns:minmax(0,1fr)!important;min-height:0}
+  .sp-talks article figure{order:0;aspect-ratio:1.1}
+  .sp-t,.sp-flip .sp-t,.sp-full .sp-t{gap:var(--s4);padding:var(--s6) var(--edge) var(--s8)}
+  .sp-t h3{font-size:clamp(2.125rem,9.6vw,4rem)}
+  .sp-talks .sp-full{min-height:0;color:inherit}.sp-full figure{position:relative;z-index:auto}.sp-full figure::after{content:none}
+  .sp-talks .sp-full figure img{object-position:var(--at-phone,50% 50%)}.sp-full :focus-visible{outline-color:var(--ink)}
+  .sp-hear{justify-self:stretch;min-height:3.5rem;padding-inline:var(--s4)}
+  .sp-v1 p{font-size:clamp(2rem,8.2vw,4rem)}
+}
+@media (max-width:39.99rem){.sp-film{aspect-ratio:4/3;margin-inline:calc(var(--edge)*-1);border-radius:0}.sp-play{left:var(--edge);bottom:var(--edge)}}
+@media (prefers-reduced-motion:reduce){.sp-open{height:calc(100svh - var(--bar))}}
+
+@media (max-width:59.99rem){.sp-say .lead{margin-top:max(1.375rem,3vw)}}@media (max-width:59.99rem) and (max-height:30rem){.sp-v1 p{font-size:min(4.2vw,9svh)}}
+
+/* small and sideways phones: the opener takes its own height, no hold, so nothing covers the next part or colors Safari's bar */
+@media (max-width:59.99rem) and (max-height:38rem){.sp-open{height:auto}.sp-stage{position:relative;top:0;min-height:0;height:calc(100svh - var(--bar))}}
+@media (max-width:59.99rem) and (max-height:30rem){.sp-stage{height:auto;min-height:calc(100svh - var(--bar));justify-content:flex-end}.sp-rooms{position:absolute;inset:0}.sp-rooms img{object-position:var(--at,50% 40%)}.sp-rooms::after{background:linear-gradient(rgba(5,24,29,.2),rgba(5,24,29,.86) 62%)}}
+@media (min-width:36rem) and (max-width:59.99rem) and (max-height:30rem){.sp-row{flex-direction:row;align-items:center;justify-content:space-between}.sp-row .btn{min-height:2.75rem}}
+

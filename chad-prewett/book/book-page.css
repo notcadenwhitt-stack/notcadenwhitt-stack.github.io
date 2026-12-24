@@ -1,0 +1,50 @@
+/* Book: Chad fills the left side, the calendar has the rest. On a computer the whole pick fits one window */
+.bkp{background:var(--paper)}
+.bkp-pic{height:62vw;max-height:26rem;overflow:hidden}.bkp-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.bkp-main{padding:var(--s6) var(--edge) var(--s8)}
+.bkp-h{font-family:var(--serif);font-weight:600;font-size:clamp(2.5rem,1.4rem + 2.6vw,4rem);line-height:1;letter-spacing:var(--track-display)}
+.bkp-lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.45}
+.bkp .bk{margin-top:var(--s5);border:0;border-radius:0;overflow:visible;background:none;grid-template-columns:minmax(0,1fr)}
+.bkp .bk>*{padding:0;border:0}
+.bkp .bk-about{grid-column:1/-1;grid-row:auto;gap:var(--s2) var(--s5);margin-bottom:var(--s5)}
+.bkp .bk-when{white-space:pre-line;font-size:1.125rem;line-height:1.4}
+.bkp .bk h3{font-size:1.375rem;line-height:1.2}
+.bkp [data-step=pick] h3{display:none}
+.bkp [data-step=pick] .bk-about>.quiet{order:2}
+.bkp .bk-kind{margin-top:0}
+.bkp .bk-talks{margin-top:var(--s4)}
+.bkp .bk-month{margin-bottom:var(--s5)}
+.bkp .bk-month .bk-bar,.bkp .bk-times .bk-bar{margin-bottom:var(--s2)}
+.bkp .bk-write{margin-top:var(--s4)}
+.bkp .bk-talks select{width:100%}
+.bkp .field.wide{padding:0}
+@media (min-width:60rem){
+  .bkp{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);min-height:calc(100svh - var(--bar,4.5rem))}
+  .bkp-pic{position:sticky;top:var(--bar,4.5rem);height:calc(100svh - var(--bar,4.5rem));max-height:none}
+  .bkp-main{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:end;column-gap:var(--s6);padding:min(4.4svh,2.5rem) var(--edge) min(4.4svh,2.5rem) clamp(2.5rem,4.4vw,5rem)}
+  .bkp-main>.bk,.bkp-main>.bk-write{grid-column:1/-1}
+  .bkp-lead{margin:0 0 .2em;max-width:23rem;font-size:1rem}
+  .bkp .bk{margin-top:min(3.4svh,2rem);grid-template-columns:minmax(0,1fr) 14rem;column-gap:clamp(1.5rem,3vw,3rem)}
+  .bkp .bk[data-step=form]{grid-template-columns:minmax(0,1fr)}
+  .bkp [data-step=pick] .bk-about{grid-template-columns:minmax(16rem,24rem) minmax(0,1fr);align-items:center;margin-bottom:min(2.6svh,1.5rem)}
+  .bkp [data-step=pick] .bk-about>[data-choices]{display:contents}
+  .bkp [data-step=pick] .bk-talks{order:2;margin-top:0}
+  .bkp .bk-kind label{min-height:2.75rem}
+  .bkp .bk-bar{min-height:2.5rem}
+  .bkp .bk-week{margin-bottom:.25rem}
+  .bkp .bk-days>*{aspect-ratio:auto;min-height:0;height:clamp(2.25rem,5.9svh,3.5rem)}
+  .bkp .bk-month{margin:0}
+  .bkp .bk-times{position:relative}
+  .bkp .bk-slots{position:static;grid-template-columns:1fr 1fr;align-content:start;gap:var(--s2);padding:0;overflow:visible}
+  .bkp .bk-slots button{min-height:min(2.75rem,6.2svh)}
+  .bkp .bk-write{margin-top:min(2.4svh,1.25rem)}
+  .bkp .bk-form{max-width:44rem}
+  .bkp .bk-fields{gap:var(--s4) var(--s5)}
+  .bkp .bk-fields textarea{min-height:5.5rem}
+}
+.bkp-main:has([data-step=form]) .bkp-lead span{display:none}
+.bkp .bk-form:focus{outline:0}
+.bkp-h{scroll-margin-top:calc(var(--bar) + 1.25rem)}
+/* a phone held sideways: no room for the photo, the calendar comes first */
+@media (max-width:59.99rem) and (max-height:30rem){.bkp-pic{display:none}.bkp .bk-days>*{aspect-ratio:auto;min-height:0;height:2.75rem}}
+@media (max-width:59.99rem){.bk-write .link{min-height:2.75rem}}

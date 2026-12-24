@@ -1,0 +1,115 @@
+/* The inner Level Up page, in Level Up's own brand: black, steel grey and silver, Anton, Oswald, Inter. Values match the home section (part-level-up).
+   The menu and the ending stay Chad's. Nothing here is hidden without the script. */
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.lu{--lu-black:#050506;--lu-bg:#121214;--lu-line:#2b2b31;--lu-text:#f4f4f7;--lu-mute:#b4b4bd;--lu-silver:#d8d8df;--lu-orange:#f26b2a;--lu-bar:7.5rem;
+  --lu-chrome:linear-gradient(160deg,#fff 0,#d2d2d9 34%,#8d8d97 74.5%,#efeff4 86%,#e9e9ef 100%);
+  position:relative;background:var(--lu-bg);color:var(--lu-text);font-family:"Inter",Arial,sans-serif}
+.lu-in{width:100%;max-width:100rem;margin-inline:auto;padding-inline:var(--edge)}
+.lu h1,.lu h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1.1;text-wrap:balance}
+.lu h2{font-size:clamp(2.375rem,1.35rem + 3.1vw,4.5rem)}
+.lu h1 span,.lu-year h2 span,.lu-n{background:var(--lu-chrome);-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lu-lead{font-size:var(--t-lead);line-height:1.5;text-wrap:pretty}
+.lu :focus-visible{outline-color:#fff}
+.lu-date :focus-visible,.lu-men :focus-visible{outline-color:#121214}
+
+/* The opener: Chad and the room, with the date bar sitting under it on the first screen */
+.lu-open{overflow:hidden;background:var(--lu-black);height:calc(100svh - 4.5rem - var(--lu-bar));min-height:27rem;max-height:62rem}
+.lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 36%}
+.lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.88) 34%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 70%)}
+.lu-open .lu-in{position:relative;z-index:1;height:100%;display:grid;align-items:center}
+.lu-copy{width:min(64vw,62rem)}
+.lu-logo{width:auto;height:clamp(6rem,18svh,11.5rem);margin-left:-.25rem}
+.lu h1{margin-top:clamp(.75rem,2.4svh,1.5rem);font-size:min(4.15vw,9svh,4.75rem);line-height:1.12}
+.lu-open .lu-lead{margin-top:clamp(.75rem,2svh,1.25rem);max-width:31rem}
+
+/* The date: brushed silver, like the buttons on their site */
+.lu-date{background:linear-gradient(100deg,#f4f4f7 0,#d2d2d9 30%,#b9b9c2 62%,#e3e3e9 88%,#d8d8df 100%);color:#121214}
+.lu-date .lu-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s4) var(--s7);align-items:center;min-height:var(--lu-bar);padding-block:var(--s4)}
+.lu-date h2{font-size:clamp(2rem,3.7vw,3.5rem);white-space:nowrap}
+.lu-date p{padding-left:var(--s5);border-left:2px solid var(--lu-orange);font-size:1.0625rem;line-height:1.5}
+.lu-date b{font-weight:650}
+.lu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 var(--s5);border-radius:var(--r);background:#121214;color:#fff;font:600 1rem/1 "Oswald",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background var(--quick) var(--ease),transform var(--quick) var(--ease)}
+.lu-btn:active{transform:translateY(1px)}
+@media (hover:hover){.lu-btn:hover{background:#36363a}}
+
+/* One percent a day. It holds while the line is drawn */
+.lu-year{background:linear-gradient(118deg,#4a4a50 0,#37373b 40%,#2c2c30 100%)}
+.lu-hold{display:grid;align-items:center;min-height:calc(100svh - 4.5rem);padding-block:clamp(2rem,6svh,5rem)}
+.lu-hold .lu-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+.lu-chart{--x:1;--y:1;position:relative;height:min(66svh,40rem);min-height:22rem;margin-bottom:2rem}
+.lu-chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;border-bottom:1px solid #55555e}
+.lu-x{position:absolute;z-index:1;left:0;top:0;line-height:.8}
+.lu-n{display:inline-block;padding:.12em .06em .06em 0;margin-top:-.12em;font-family:"Anton",Impact,sans-serif;font-size:min(20vw,40svh,21rem);line-height:.98;letter-spacing:-.01em}
+.lu-dot{position:absolute;left:calc(var(--x)*100%);top:calc((1 - var(--y))*100%);width:.875rem;height:.875rem;margin:-.4375rem;border-radius:50%;background:var(--lu-orange)}
+.lu-days{position:absolute;inset:100% 0 auto;display:flex;justify-content:space-between;padding-top:var(--s3);font:600 1rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lu-mute);font-variant-numeric:tabular-nums}
+.lu-year h2{text-indent:-.42em;font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
+.lu-words .lu-lead{margin-top:var(--s5)}
+@media (min-width:60rem) and (min-height:34rem){
+  .lu-year.lu-go{height:calc(100svh - 4.5rem + 65svh)}
+  .lu-go .lu-hold{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
+}
+
+/* Chad there: his color photo fills the window under the menu. The stage behind him is black, so the photo runs into black on the left and the words sit there, clear of him */
+.lu-chad{overflow:hidden;background:#040405;color:#fff;height:calc(100svh - 4.5rem);min-height:28rem;max-height:66rem}
+.lu-him{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:50% 4%}
+.lu-chad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040405 18%,rgba(4,4,5,.82) 32%,rgba(4,4,5,.3) 44%,rgba(4,4,5,0) 52%)}
+.lu-chad .lu-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2.5rem,9svh,6rem)}
+.lu-chad h2{font-size:min(8.4vw,17svh,9rem);line-height:1.08}
+.lu-chad .lu-lead{margin-top:var(--s5);max-width:min(25rem,38vw)}
+
+.lu-men{background:#dededf;color:#121214;padding-block:clamp(2.5rem,8svh,6rem)}
+.lu-men img{width:100%;height:min(64vw,calc(100svh - 4.5rem - 2*clamp(2.5rem,8svh,6rem) - 2.25rem));min-height:22rem;object-fit:cover;object-position:50% 12%;border-radius:var(--r)}
+.lu-men figcaption{color:#4b4b54}
+
+@media (max-width:59.99rem){
+  /* The photo takes what the words leave, so logo, headline and the line under it fit the first screen. His head starts 25% down the picture, 36.5% of its width, so the offset keeps it just under the menu at any width */
+  .lu-open{--lu-ph:clamp(12.5rem,calc(100svh - 12.5rem - 62vw),105vw);height:auto;min-height:0;max-height:none;padding-bottom:var(--s5)}
+  .lu-room{position:static;display:block;width:100%;height:var(--lu-ph);object-position:72% calc(1.75rem - 36.5vw)}
+  .lu-open::after{inset:0 0 auto;height:var(--lu-ph);background:linear-gradient(rgba(5,5,6,0) 60%,var(--lu-black))}
+  .lu-open .lu-in{height:auto}
+  .lu-copy{width:auto;margin-top:-3.5rem}
+  .lu-logo{height:5.5rem}
+  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/9),4.5rem);margin-top:var(--s4)}
+  .lu-date .lu-in{grid-template-columns:minmax(0,1fr);padding-block:var(--s6)}
+  .lu-date h2{font-size:min(calc((100vw - 2*var(--edge))/9.1),4rem)}
+  .lu-btn{min-height:3.5rem;margin-top:var(--s2)}
+  .lu-hold{min-height:0;padding-block:var(--s8)}
+  .lu-hold .lu-in{grid-template-columns:minmax(0,1fr)}
+  .lu-hold .lu-in{gap:var(--s7)}
+  .lu-chart{height:min(82vw,30rem);min-height:0}
+  .lu-n{font-size:min(38vw,13rem)}
+  .lu-him{width:100%;object-position:50% 0}
+  .lu-chad::after{background:linear-gradient(rgba(4,4,5,0) 45%,rgba(4,4,5,.86) 72%,#040405)}
+  .lu-chad .lu-in{padding-bottom:var(--s7)}
+  .lu-chad h2{font-size:min(17vw,14svh,8rem)}
+  .lu-chad .lu-lead{max-width:30rem;margin-top:var(--s4)}
+  .lu-men img{height:auto;min-height:0;aspect-ratio:1.3}
+}
+@media (min-width:37.5rem) and (max-width:59.99rem){.lu-open{--lu-ph:clamp(12.5rem,calc(100svh - 37.5rem),105vw)}.lu-open .lu-lead{max-width:none}}
+/* Phone held sideways: words left, him on the right, as on a laptop */
+@media (max-width:59.99rem) and (max-height:31.25rem) and (orientation:landscape){
+  .lu-open,.lu-chad{height:calc(100svh - 4.5rem);min-height:16rem;padding-bottom:0}
+  .lu-room,.lu-him{position:absolute;width:60%;height:100%}
+  .lu-room{object-position:50% calc(1.25rem - 21.9vw)}
+  .lu-him{object-position:50% calc(1.25rem - 10.7vw)}
+  .lu-open::after,.lu-chad::after{inset:0;height:auto;background:linear-gradient(90deg,var(--lu-black) 40%,rgba(5,5,6,.6) 54%,rgba(5,5,6,0) 68%)}
+  .lu-open .lu-in{height:100%}
+  .lu-copy{width:66vw;margin-top:0}
+  .lu-logo{height:4.5rem}
+  .lu h1{font-size:min(4.2vw,2.5rem);margin-top:.5rem}
+  .lu-open .lu-lead{margin-top:.375rem}
+  .lu-chad .lu-in{padding-bottom:var(--s6)}
+  .lu-chad h2{font-size:min(8vw,19svh)}
+  .lu-chad .lu-lead{max-width:42vw;margin-top:var(--s3)}
+}
+
+/* Caden: an orange bar under the menu, so the green and the grey don't touch. It sits inside the menu's own height, so nothing below moves and it slides away and back with the menu.
+   This file only loads on this page, so no other page gets it. */
+.top{--lu-orange:#f26b2a}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--lu-orange)}
+.top>.wrap{padding-bottom:6px}
+.top nav a[aria-current=page]:not(.btn){text-decoration-color:var(--lu-orange)}
+@media (hover:hover){.top nav a:not(.btn):hover{text-decoration-color:var(--lu-orange)}}
+@media (max-width:59.99rem){.top:has(nav.open)::after{display:none}.top nav.open{border-bottom:6px solid var(--lu-orange)}} /* phone menu open: the bar goes to the bottom of the panel */

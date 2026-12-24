@@ -28,18 +28,26 @@ void main(){
  gl_FragColor=vec4(c,1.);}`;
 const gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:!!keep}),tex=new Image();let U;
 const size=()=>{const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);gl.uniform2f(U.rs,w,h)}};
-const start=()=>{const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+// A photo can be loaded and still draw as nothing in Safari. So draw it once into a plain canvas, look, and try again until it is really there.
+const solid=async i=>{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});for(let n=0;n<30;n++){x.drawImage(i,0,0);if(x.getImageData(0,h>>1,w,1).data.some(v=>v))return c;await new Promise(r=>setTimeout(r,50))}return null};
+const start=pic=>{const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
   const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
   U={};['tx','rs','im','mo','t','ar','sc'].forEach(k=>U[k]=gl.getUniformLocation(P,k));
-  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,tex);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,pic);
   for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   gl.uniform2f(U.im,tex.naturalWidth,tex.naturalHeight)};
-return{ready:new Promise((ok,no)=>{if(!gl)return no('no webgl');tex.onload=()=>{try{start();ok()}catch(e){no(e)}};tex.onerror=()=>no('photo');tex.src=url}),
+return{ready:new Promise((ok,no)=>{if(!gl)return no('no webgl');tex.onload=async()=>{try{const pic=await solid(tex);if(!pic)throw'the photo never drew';start(pic);ok()}catch(e){no(e)}};tex.onerror=()=>no('photo');tex.src=url}),
   draw(o){size();gl.uniform2f(U.mo,o.mx||0,o.my||0);gl.uniform1f(U.t,o.t||0);gl.uniform1f(U.ar,o.ar??1);gl.uniform1f(U.sc,o.sc||0);gl.drawArrays(gl.TRIANGLES,0,3);cv.classList.add('on')}}};
-// The ending: starts when it comes near, rests when it's out of view
+// The lights ease in and out and are still after L seconds (WCAG 2.2.2)
+Crowd.settle=(s,L)=>{const x=Math.min(1,Math.max(0,s/L));return 1.2*L*x*x*(3-2*x)};
+// upright phones light the cropped photo
+Crowd.pic=i=>matchMedia('(max-width:59.99rem) and (max-aspect-ratio:1/1)').matches&&i.dataset.lightM||i.dataset.light;
+// The ending: gets ready when it comes near, plays once when it's on screen, then holds still
 (()=>{const box=document.querySelector('.end-crowd');if(!box||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const cv=box.querySelector('canvas');let c,on=false,raf=0,t=0,last=0;
-const frame=n=>{raf=0;if(!on||document.hidden){last=0;return}t+=last?Math.min(.1,(n-last)/1000):0;last=n;c.draw({t:t+20});raf=requestAnimationFrame(frame)},kick=()=>{if(c&&on&&!raf)raf=requestAnimationFrame(frame)};
-new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!c){const k=Crowd(cv,box.querySelector('img').dataset.light);k.ready.then(()=>{c=k;kick()}).catch(()=>cv.remove())}kick()},{rootMargin:'300px'}).observe(box);
-document.addEventListener('visibilitychange',kick)})();
+const cv=box.querySelector('canvas');const L=5;let c,on=false,raf=0,t=0,last=0;
+const paint=()=>c&&c.draw({t:20+Crowd.settle(t,L)}),frame=n=>{raf=0;if(!on||document.hidden){last=0;return}t+=last?Math.min(.1,(n-last)/1000):0;last=n;paint();if(t<L)raf=requestAnimationFrame(frame)},kick=()=>{if(c&&on&&!raf&&t<L)raf=requestAnimationFrame(frame)};
+const near=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;near.disconnect();const k=Crowd(cv,Crowd.pic(box.querySelector('img')));k.ready.then(()=>{c=k;paint();kick()}).catch(()=>cv.remove())},{rootMargin:'300px'});near.observe(box);
+new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;kick()}).observe(box);
+addEventListener('resize',paint);document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();kick()}})})();
+
