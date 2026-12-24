@@ -17,7 +17,7 @@
 .un-open h1{font-size:min(6.1vw,12svh);white-space:nowrap}.un-open h1 span{display:block}
 .un-open .lead{margin-top:var(--s5);max-width:41rem;text-wrap:balance}
 
-.un figcaption{color:var(--uu-grey)}
+.un-first figcaption{margin-top:var(--s4);font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);font-weight:550;line-height:1.4;color:var(--uu-ink);text-wrap:balance}
 
 /* UniteUS gold where this page meets Chad's green: under the menu and above the ending. Same line as the home section */
 .un{border-block:6px solid var(--uu-gold)}
@@ -28,10 +28,9 @@
 .un-when{margin-top:var(--s2);font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);line-height:1.4}
 .un-fact{margin-top:clamp(.875rem,2.8svh,2rem);padding-top:clamp(.875rem,2.8svh,2rem);border-top:1px solid rgba(18,20,23,.2);font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);line-height:1.4}
 .un-fact b{display:block;margin-bottom:.35rem;font-weight:750;font-size:clamp(3rem,min(5.4vw,9.4svh),6rem);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
-.un-left{margin-top:clamp(1.25rem,3.6svh,2.5rem);max-width:32em;font-size:clamp(1.0625rem,.9rem + .45vw,1.375rem);font-weight:550;line-height:1.4;text-wrap:balance}
 .un-first h2{font-size:clamp(1.375rem,1.1rem + .85vw,1.875rem)}
-.un-first .link{display:inline-block;margin-top:var(--s2);padding-block:var(--s2)}
-.un-first figure img{display:block;width:100%;aspect-ratio:717/872;object-fit:cover;border-radius:var(--r)}
+.un-first .link{display:inline-block;margin-top:clamp(.75rem,2.4svh,1.5rem);padding-block:var(--s2)}
+.un-first figure img{display:block;width:100%;height:auto;border-radius:var(--r)}
 
 /* Chad's words over the students he said them about. Fills the window under the menu, no hold */
 .un-say{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 4.5rem);min-height:33rem;max-height:58rem}
@@ -80,9 +79,7 @@
   .un-fact b{font-size:min(13vw,3.75rem)}
   .un-first .link{display:none}.un-first figure .link{display:inline-block;margin-top:var(--s3)}
   .un-first figure{max-width:none;margin-top:2.25rem}
-  .un-first figure img{aspect-ratio:1/1.04;object-position:50% 0}
-  .un-first figcaption{margin-top:var(--s4);color:var(--uu-ink)}
-  .un-first figcaption .un-tall{font-size:1.25rem;font-weight:500;line-height:1.38;letter-spacing:-.015em;text-wrap:balance}
+  .un-first figcaption{font-size:1.25rem;font-weight:500;line-height:1.38;letter-spacing:-.015em;text-wrap:balance}
   /* his line over the dark of the stands, their faces under it, all on one screen */
   .un-say{display:block;height:calc(100svh - 4rem);min-height:31rem;max-height:48rem}
   .un-say img{position:absolute;inset:auto 0 0;height:min(121.9vw,86%);margin:0;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
