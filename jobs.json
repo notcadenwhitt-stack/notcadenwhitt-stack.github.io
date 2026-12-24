@@ -1,8 +1,44 @@
 [
  {
-  "name": "rbnormalA",
+  "name": "rcnormalB",
   "device": "normal",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "modes": [
+   "hero",
+   "intro"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "rcsmallB",
+  "device": "small",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "modes": [
+   "hero",
+   "intro"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "heroold",
+  "device": "normal",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "site": "site/chad-prewett",
+  "modes": [
+   "hero"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "rcnormalA",
+  "device": "normal",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
   "modes": [
    "walk",
    "blank"
@@ -17,21 +53,9 @@
   ]
  },
  {
-  "name": "rbnormalB",
+  "name": "rcnormalC",
   "device": "normal",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
-  "modes": [
-   "hero",
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "rbnormalC",
-  "device": "normal",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
   "modes": [
    "player",
    "taps"
@@ -42,51 +66,9 @@
   ]
  },
  {
-  "name": "rbsmallA",
-  "device": "small",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
-  "modes": [
-   "walk",
-   "blank"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch"
-  ]
- },
- {
-  "name": "rbsmallB",
-  "device": "small",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
-  "modes": [
-   "hero",
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "rbsmallC",
-  "device": "small",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
-  "modes": [
-   "player",
-   "taps"
-  ],
-  "pages": [
-   "home",
-   "watch"
-  ]
- },
- {
-  "name": "rbnormalD",
+  "name": "rcnormalD",
   "device": "normal",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
   "modes": [
    "taps",
    "count"
@@ -96,10 +78,10 @@
   ]
  },
  {
-  "name": "rbnormalside",
+  "name": "rcnormalside",
   "device": "normal",
   "side": true,
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
   "modes": [
    "walk",
    "hero"
@@ -109,15 +91,33 @@
   ]
  },
  {
-  "name": "heroold",
-  "device": "normal",
-  "ref": "2c603232278839874dc2b82a4e6370c0fad1f54d",
-  "site": "site/chad-prewett",
+  "name": "rcsmallA",
+  "device": "small",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
   "modes": [
-   "hero"
+   "walk",
+   "blank"
   ],
   "pages": [
-   "home"
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
+ },
+ {
+  "name": "rcsmallC",
+  "device": "small",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "modes": [
+   "player",
+   "taps"
+  ],
+  "pages": [
+   "home",
+   "watch"
   ]
  }
 ]
