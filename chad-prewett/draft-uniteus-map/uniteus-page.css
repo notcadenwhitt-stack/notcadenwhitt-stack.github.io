@@ -125,7 +125,7 @@ body{background:#121417}
 .um-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transform:scale(1.06);transition:opacity 0s .22s,transform 0s .22s,visibility 0s .22s}.um-card[data-wait] img:not([data-on]){transition:opacity .12s,visibility 0s .12s}
 .um-card img[data-on]{opacity:1;visibility:visible;transform:none;z-index:1;transition:opacity .2s,transform .45s cubic-bezier(.3,1.5,.5,1)}
 .um-card::after{content:"";position:absolute;inset:60% 0 0;z-index:2;background:linear-gradient(rgba(18,20,23,0),rgba(18,20,23,.82));transition:opacity .2s}.um-card[data-none]::after{opacity:0}
-.um-card b{position:absolute;left:0;bottom:0;z-index:3;padding:.4rem .55rem;font-size:.8125rem;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}.um-card[data-none] b{background:var(--uu-ink)}
+.um-card b{position:absolute;left:0;bottom:0;z-index:3;padding:.4rem .55rem;font-size:.8125rem;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}.um-card[data-none] b{background:var(--uu-ink);border-radius:4px;box-shadow:inset 0 0 0 1.25px var(--uu-gold)}
 .um li button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}.um li button:focus-visible{outline:2px solid var(--uu-gold);outline-offset:.12em;border-radius:2px}
 .um.live ol{margin-top:.75rem}
 .um.live li{color:#8B8C89}.um.live li[data-lit]{color:var(--uu-off)}.um.live li[data-on]{color:var(--uu-gold);transition-duration:.2s}

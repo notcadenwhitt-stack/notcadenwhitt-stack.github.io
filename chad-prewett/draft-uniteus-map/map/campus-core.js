@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    The country as small dots. 32 bigger ones, the colleges, come on once in the order the names are set. One is always picked: a ring holds it, and the dots near it catch light. */
-import {loose,dots,colleges} from './data.js?v=0b9ee9f7';
+import {loose,dots,colleges} from './data.js?v=d4d99884';
 export {colleges};
 export const N=colleges.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,CX=colleges.map(c=>c[2]),CY=colleges.map(c=>c[3]);
@@ -35,6 +35,8 @@ export function pick(c,v,f){
 export function frame(w,h,b){const z=Math.min((w-2*b)/960,(h-2*b)/580);return {z,x:w/2-487*z,y:h/2-311*z,k:clamp(.62+z*.75,.85,1.5)}}
 /* the closest college to a point in map units. It holds on to the one it has until another is clearly closer, so it never flickers between two */
 export function closest(x,y,now,t=99){let b=now,d=1e9;for(let k=0;k<N;k++){if(WHEN[k]>t)continue;const e=Math.hypot(CX[k]-x,CY[k]-y)*(k===now?.8:1)-(k===now?3:0);if(e<d){d=e;b=k}}return b}
+/* the ring leans a little toward the mouse, never so far that it lets go of its college */
+export function lean(x,y,hand){if(!hand)return [x,y];const a=hand[0]-x,b=hand[1]-y,d=Math.hypot(a,b)||1,m=Math.min(5,d*.14)/d;return [x+a*m,y+b*m]}
 /* the ring's spring: quick, with one small bounce */
 export function spring(f,tx,ty,dt){for(let s=dt;s>0;s-=.008){const h=Math.min(s,.008);f.vx+=((tx-f.x)*260-f.vx*19)*h;f.vy+=((ty-f.y)*260-f.vy*19)*h;f.x+=f.vx*h;f.y+=f.vy*h}
   const still=Math.abs(tx-f.x)+Math.abs(ty-f.y)+Math.abs(f.vx)+Math.abs(f.vy)<.3;if(still){f.x=tx;f.y=ty;f.vx=f.vy=0}return !still}

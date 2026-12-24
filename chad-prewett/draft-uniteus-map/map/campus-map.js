@@ -1,6 +1,6 @@
 /* The campus section. The 32 names are real text; each goes from grey to white as its dot comes on. Then the map holds on to the college closest to the mouse or the finger, and shows its photo.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=0b9ee9f7';
+import * as M from './campus-core.js?v=d4d99884';
 const {N,DONE,lit,colleges}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='2d53b8',GAP=28; // GAP: room around the map, same as --b in the css
 export function start(sec){
   const $=s=>sec.querySelector(s),cv=$('canvas'),c=cv.getContext('2d',{alpha:false}),box=$('.um-map'),card=$('.um-card'),label=$('.um-card b'),num=$('.um-num'),word=$('.um-word'),li=[...sec.querySelectorAll('ol>li')];
@@ -39,7 +39,7 @@ export function start(sec){
     if(t>=0&&t<99){t+=dt;busy=true;if(t>DONE+.6)t=99}
     const n=t<0?0:lit(t);if(n!==on){on=n;const s=Math.max(1,n);num.textContent=s;word.textContent=s>1?'colleges':'college';li.forEach((l,i)=>l.toggleAttribute('data-lit',i<n))}
     if(t===99){if(!fresh){M.base(bc,v,99);fresh=true}c.setTransform(1,0,0,1,0,0);c.drawImage(back,0,0)}else M.base(c,v,t);
-    const [,,cx,cy]=colleges[ring.i],lean=hand?.14:0,x=cx+lean*((hand?.[0]??0)-cx),y=cy+lean*((hand?.[1]??0)-cy);
+    const [,,cx,cy]=colleges[ring.i],[x,y]=M.lean(cx,cy,hand);
     if(still.matches){ring.x=cx;ring.y=cy}else if(M.spring(ring,x,y,dt))busy=true;
     ring.a=t<0?0:M.clamp((t-.15)/.5);const px=v.x+ring.x*v.z,py=v.y+ring.y*v.z;ring.from=[M.clamp(px,edge[0],edge[2]),M.clamp(py,edge[1],edge[3])];
     M.pick(c,v,ring);if(busy)go();else last=0}
