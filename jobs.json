@@ -1,26 +1,28 @@
 [
  {
-  "name": "spotnormal",
+  "name": "livenormal",
   "device": "normal",
-  "ref": "d5fad8db81c2e8f9323e45195f89cfae81e0ad42",
+  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
-   "spotonly"
+   "live"
   ],
   "pages": [
-   "home",
-   "watch"
+   "home"
   ]
  },
  {
-  "name": "spotsmall",
+  "name": "storysmall",
   "device": "small",
-  "ref": "d5fad8db81c2e8f9323e45195f89cfae81e0ad42",
+  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
   "modes": [
-   "spotonly"
+   "walk"
   ],
   "pages": [
-   "home",
-   "watch"
+   "story:1",
+   "story:2",
+   "story:3",
+   "home:1",
+   "home:2"
   ]
  }
 ]

@@ -1,6 +1,6 @@
 [
  {
-  "name": "sqchrome",
+  "name": "chrlive",
   "on": "macos-latest",
   "browser": "chrome",
   "flags": [
@@ -9,15 +9,11 @@
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
     "how": "shot"
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/?intro=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
     "how": "shot"
    }
   ]

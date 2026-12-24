@@ -178,7 +178,14 @@ def spotonly(p, d, n):
     note(d, 'after-row', n, c); f = d['after-row']['extra']['frame']
     if f: M.press(f[0] + f[2] - 21 + M.OFF[0], f[1] + f[3] - 26 + M.OFF[1]); time.sleep(6); note(d, 'after-press', n, c); time.sleep(3); note(d, 'after-press-3s', n, c)
     d['x-tap'] = tap('.dk-x', scroll=False); time.sleep(1.5); note(d, 'closed', n, c); d.update(js('return __probe.all()'))
-MODES = dict(spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def live(p, d, n):
+    """The published address itself, as anyone gets it: filmed from the tap."""
+    L = 'https://notcadenwhitt-stack.github.io/chad-prewett/'
+    for k, u in (('first', L), ('intro', L + '?intro=1'), ('again', L + '?intro=1&n=2')):
+        with Film(n + k): M.openurl(u); time.sleep(15)
+        shot(n + k + '-end')
+    for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
+MODES = dict(live=live, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
