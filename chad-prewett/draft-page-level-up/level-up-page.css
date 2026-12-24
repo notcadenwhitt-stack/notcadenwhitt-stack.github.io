@@ -16,8 +16,8 @@
 
 /* The opener: Chad and the room, with the date bar sitting under it on the first screen */
 .lu-open{overflow:hidden;background:var(--lu-black);height:calc(100svh - 4.5rem - var(--lu-bar));min-height:27rem;max-height:62rem}
-.lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 30%}
-.lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.9) 32%,rgba(5,5,6,.42) 50%,rgba(5,5,6,0) 64%)}
+.lu-room{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:100% 36%}
+.lu-open::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lu-black) 18%,rgba(5,5,6,.86) 32%,rgba(5,5,6,.36) 48%,rgba(5,5,6,0) 62%)}
 .lu-open .lu-in{position:relative;z-index:1;height:100%;display:grid;align-items:center}
 .lu-copy{width:min(46vw,46rem)}
 .lu-logo{width:auto;height:clamp(6rem,19svh,11.5rem);margin-left:-.25rem}
@@ -44,17 +44,15 @@
 .lu-n{display:inline-block;padding:.12em .06em .06em 0;margin-top:-.12em;font-family:"Anton",Impact,sans-serif;font-size:min(20vw,40svh,21rem);line-height:.98;letter-spacing:-.01em}
 .lu-dot{position:absolute;left:calc(var(--x)*100%);top:calc((1 - var(--y))*100%);width:.875rem;height:.875rem;margin:-.4375rem;border-radius:50%;background:var(--lu-orange)}
 .lu-days{position:absolute;inset:100% 0 auto;display:flex;justify-content:space-between;padding-top:var(--s3);font:600 1rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lu-mute);font-variant-numeric:tabular-nums}
+.lu-year h2{font-size:clamp(2.5rem,4.3vw,4.25rem);white-space:nowrap}
 .lu-words .lu-lead{margin-top:var(--s5)}
-.lu-words blockquote{margin-top:var(--s5);padding-left:var(--s5);border-left:2px solid var(--lu-orange)}
-.lu-words blockquote p{font-size:1.0625rem;line-height:1.55}
-.lu-words footer{margin-top:var(--s2);font-size:1rem;color:var(--lu-mute)}
 @media (min-width:60rem) and (min-height:34rem){
   .lu-year.lu-go{height:calc(100svh - 4.5rem + 65svh)}
   .lu-go .lu-hold{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);padding-block:0}
 }
 
 /* The two days */
-.lu-two{background:#dfdfe5;color:#121214;padding-block:var(--section)}
+.lu-two{background:#dededf;color:#121214;padding-block:var(--section)}
 .lu-two .lu-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--gutter) var(--s8)}
 .lu-plan{align-self:center}
 .lu-plan div{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid #a9a9b3}
@@ -73,7 +71,7 @@
   .lu-open .lu-in{height:auto}
   .lu-copy{width:auto;margin-top:-3.5rem}
   .lu-logo{height:7rem}
-  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/6.6),6rem);margin-top:var(--s4)}
+  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/7.7),6rem);margin-top:var(--s4)}
   .lu-date .lu-in{grid-template-columns:minmax(0,1fr);padding-block:var(--s6)}
   .lu-date h2{font-size:min(calc((100vw - 2*var(--edge))/8.6),4rem)}
   .lu-btn{min-height:3.5rem;margin-top:var(--s2)}

@@ -2,7 +2,9 @@
 @font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .listen{--mono:"Geist Mono",ui-monospace,Menlo,monospace;padding-block:clamp(4.5rem,11svh,7rem) clamp(3.5rem,6svh,4.5rem)}
 .listen .big-h{margin-bottom:var(--s6);font-size:clamp(2.5rem,1rem + 4vw,5rem)}
-.listen{overflow-anchor:none}
+.listen{overflow-anchor:none;overflow-x:clip}
+/* No title: the list starts the section. All four rows fit under the menu in a short laptop window */
+.listen.bare{padding-top:3rem}@media (min-width:60rem){.listen.bare{padding-top:clamp(2rem,28svh - 9rem,7.5rem)}}
 .deck{position:relative;z-index:1;isolation:isolate}
 .dk-bg{position:absolute;inset:0;z-index:-1;border:1px solid var(--line-pond);border-radius:var(--r);background:var(--night)}
 .dk-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s6);align-items:center;padding:var(--s5)}
@@ -10,7 +12,7 @@
 .dk-art img{display:block;width:100%;height:100%;object-fit:cover}
 .dk-show{font-weight:var(--w-strong)}.dk-show span{margin-left:var(--s4);color:var(--mist);font-weight:400}
 .dk-t h3{margin-top:var(--s2);font-size:clamp(1.875rem,1rem + 2.3vw,3.5rem);line-height:1.04;letter-spacing:var(--track-h2);text-wrap:balance}
-.dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem}
+.dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem;text-wrap:balance}
 .swap{animation:swap 420ms var(--ease)}@keyframes swap{from{opacity:0;transform:translateX(18px)}}
 .dk-clock{align-self:end;display:grid;justify-content:start;grid-template-columns:auto auto;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .dk-clock b{font-weight:400;font-size:clamp(3.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.07em}
@@ -46,6 +48,8 @@
 .tr-a{overflow:hidden;width:5.5rem;aspect-ratio:1;border-radius:var(--r)}.tr-a img{width:100%;height:100%;object-fit:cover}
 .tr-s{display:grid;gap:2px;line-height:1.35}.tr-s b{font-weight:var(--w-strong);font-size:var(--t-lead)}.tr-s span{color:var(--mist)}
 .tr-t{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(1.75rem,1rem + 1.9vw,3rem);line-height:1.05;letter-spacing:var(--track-h2)}
+.tr-w{display:grid;gap:.4rem;min-width:0}
+.tr-d{color:var(--mist);line-height:1.4}
 .tr-n{font-family:var(--mono);font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--mist);transition:color var(--quick)}
 .tr-p{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-pond);transition:background var(--quick),box-shadow var(--quick)}
 .tr-p svg{width:1.5rem;height:1.5rem;fill:#fff}
@@ -56,11 +60,12 @@
 @media (hover:hover){.dk-x:hover{background:var(--pond-up)}}
 .dk-art,.dk-t h3,.tr-a,.tr-t,.tr-n{transform-origin:0 0}
 /* One is playing: it is the main one, and the rest line up small under it */
-.tracks.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--s4);margin-top:var(--s4);border-top:0}
+.tracks.on{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--s4);margin-top:var(--s4);border-top:0}
 .on li{border:0}.on .open{display:none}
 .on .tr{grid-template-columns:4rem minmax(0,1fr);grid-template-rows:1fr auto;gap:0 var(--s4);height:100%;padding:var(--s3);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line-pond)}
-.on .tr-a{width:4rem;grid-row:1/3}.on .tr-s,.on .tr-p{display:none}
-.on .tr-t{align-self:center;font-size:1.125rem;line-height:1.15;letter-spacing:-.01em}
+.on .tr-a{width:4rem;grid-row:1/3}.on .tr-s,.on .tr-p,.on .tr-d{display:none}
+.on .tr-w{align-self:center}
+.on .tr-t{font-size:1.125rem;line-height:1.15;letter-spacing:-.01em}
 .on .tr-n{font-size:.9375rem}
 @media (hover:hover){.on .tr:hover{padding-left:var(--s3);background:var(--night);box-shadow:inset 0 0 0 1px var(--mist)}}
 .listen .more{margin-top:var(--s5)}
@@ -75,11 +80,11 @@
   .dk-t{padding-right:var(--s7)}
   .tr-s span{display:none}
   .tr{grid-template-columns:4.5rem minmax(0,1fr) auto;gap:2px var(--s4);padding-right:0}
-  .tr-a{width:4.5rem;grid-row:1/4}.tr-s,.tr-t,.tr-n{grid-column:2}.tr-s{grid-row:1;grid-template-columns:auto 1fr;gap:var(--s3)}.tr-s b{font-size:1rem}.tr-t{grid-row:2;font-size:1.375rem;line-height:1.12}.tr-n{grid-row:3;font-size:1rem}
+  .tr-a{width:4.5rem;grid-row:1/4}.tr-s,.tr-w,.tr-n{grid-column:2}.tr-s{grid-row:1;grid-template-columns:auto 1fr;gap:var(--s3)}.tr-s b{font-size:1rem}.tr-w{grid-row:2}.tr-d{font-size:1rem}.tr-t{font-size:1.375rem;line-height:1.12}.tr-n{grid-row:3;font-size:1rem}
   .tr-p{grid-column:3;grid-row:1/4;width:3rem;height:3rem}
   .tracks.on{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s2)}.on li:not(:last-child){border-bottom:1px solid var(--line-pond)}
   .on .tr{grid-template-columns:3rem minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:var(--s2) 0;box-shadow:none}
-  .on .tr-a{width:3rem;grid-row:1}.on .tr-t{grid-row:1;grid-column:2;font-size:1.0625rem}.on .tr-n{grid-row:1;grid-column:3}
+  .on .tr-a{width:3rem;grid-row:1}.on .tr-w{grid-row:1;grid-column:2}.on .tr-t{font-size:1.0625rem}.on .tr-n{grid-row:1;grid-column:3}
 }
 @media (prefers-reduced-motion:reduce){.swap{animation:none}}
 /* Short windows, like a laptop with the browser's bars showing: the whole player fits under the menu */

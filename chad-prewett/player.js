@@ -18,14 +18,14 @@ function note(t){say.textContent=t}
 function fail(){want=false;state(false);note('It won’t play here.');deck.classList.add('lost')}
 function state(p){live=p;deck.classList.toggle('live',p);q('.dk-play').setAttribute('aria-label',p?'Pause':'Play');note('');if(p)tick();
   if(p&&'mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:e.title,artist:'Chad Prewett on '+e.show,artwork:[{src:base+e.art}]});const M=navigator.mediaSession;M.setActionHandler('play',play);M.setActionHandler('pause',pause);M.setActionHandler('seekbackward',()=>jump(pos-15));M.setActionHandler('seekforward',()=>jump(pos+30))}}
-function play(){want=true;deck.classList.remove('lost');if(!eng)eng=e.audio?fileEngine():spotEngine();note('Loading');eng.play()}
+function play(){document.dispatchEvent(new CustomEvent('oneplays',{detail:S}));want=true;deck.classList.remove('lost');if(!eng)eng=e.audio?fileEngine():spotEngine();note('Loading');eng.play()}
 function pause(){want=false;eng&&eng.pause()}
 function jump(t){pos=Math.min(e.len-1,Math.max(0,t));eng&&eng.seek(pos);glide()}
 // Pick an episode: it grows into the player and the others shrink into a line under it. Pick another and they trade places. Close puts the list back.
 // Every cover, title and length slides from where it was to where it is going, so you can follow each one.
 document.documentElement.style.overflowAnchor='none'; // the page must not shift itself while the parts move
 const list=q('.tracks'),box=list.parentNode,parts=()=>{const P={},put=(k,x)=>{if(x&&x.offsetWidth)P[k]=x};
-  rows.forEach((r,i)=>{if(i===n)return;put('a'+i,r.querySelector('.tr-a'));put('t'+i,r.querySelector('.tr-t'));put('n'+i,r.querySelector('.tr-n'));put('p'+i,r.querySelector('.tr-p'));put('s'+i,r.querySelector('.tr-s'))});
+  rows.forEach((r,i)=>{if(i===n)return;put('a'+i,r.querySelector('.tr-a'));put('t'+i,r.querySelector('.tr-t'));put('n'+i,r.querySelector('.tr-n'));put('p'+i,r.querySelector('.tr-p'));put('s'+i,r.querySelector('.tr-s'));put('d'+i,r.querySelector('.tr-d'))});
   if(n>=0){put('a'+n,q('.dk-art'));put('t'+n,q('.dk-t h3'))}return P};
 const where=()=>{const M={},P=parts();for(const k in P){const r=P[k].getBoundingClientRect();M[k]={x:r.left,y:r.top+scrollY,w:r.width/(k[0]==='a'?1:P[k].offsetWidth||1)*(k[0]==='a'?1:parseFloat(getComputedStyle(P[k]).fontSize))}}return M};
 let moves=[];
@@ -36,11 +36,11 @@ function move(change,from){const old=where(),h=box.offsetHeight,bg=from!=null&&n
     if(n>=0){const d=deck.getBoundingClientRect();if(bg)go(q('.dk-bg'),[{inset:`${bg.top+by-d.top-scrollY}px 0 ${d.bottom+scrollY-bg.bottom-by}px 0`},{inset:'0px'}]);
       for(const s of bg?['.dk-show','.dk-line','.dk-clock','.dk-tape','.dk-bar','.dk-x']:['.dk-show','.dk-line','.dk-clock'])go(q(s),[{opacity:0},{opacity:0,offset:.3},{opacity:1}],{easing:'linear'})}}
   const lo=bar()+16,b=box.getBoundingClientRect(),w=n>=0?wrap.getBoundingClientRect():b,end=n>=0?list.getBoundingClientRect().bottom:b.bottom,room=innerHeight-16;
-  let d=0;if(n>=0){const top=w.top,bot=top+wrap.offsetHeight+list.offsetHeight+16;d=bot-top>room-lo||top<lo?top-lo:bot>room?Math.min(bot-room,top-lo):0}else if(b.top<lo-200)d=b.top-lo;
+  let d=0;if(n>=0){const top=w.top,bot=top+wrap.offsetHeight+list.offsetHeight+16;const hh=q('.big-h'),hd=hh?hh.getBoundingClientRect().top:1e6;d=bot-top>room-lo||top<lo?top-lo:bot>room?Math.min(bot-room,top-lo):0;if(d>0&&hd-d<bar()+8)d=top-lo}else if(b.top<lo-200)d=b.top-lo;
   if(Math.abs(d)>1)scrollBy({top:d,behavior:RM?'instant':'smooth'})}
 function open(i){if(i===n){live||play();return}
   stop();move(()=>{n=i;e=E[i];pos=shown=e.start;
-  const im=q('.dk-art img'),nu=im.cloneNode();nu.src=base+e.art;im.replaceWith(nu);
+  const im=q('.dk-art img'),nu=rows[i].querySelector('img').cloneNode();nu.loading='eager';nu.decoding='sync';im.replaceWith(nu); // the row's own picture, already loaded, so the wrong cover never shows
   q('.dk-show').firstChild.data=e.show;q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
   const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
   rows.forEach((r,k)=>r.parentNode.classList.toggle('open',k===i));list.classList.add('on');wrap.hidden=false;q('.dk-spot').hidden=!!e.audio;marks();size()},i);
@@ -71,4 +71,6 @@ S.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>jump(pos+ +b.dataset.
 rate.onclick=()=>{speed=speed===1?1.25:speed===1.25?1.5:speed===1.5?2:1;rate.textContent=speed+'x';rate.setAttribute('aria-label','Speed, '+speed+' times');eng&&eng.rate(speed)};
 rows.forEach((r,i)=>{r.setAttribute('role','button');r.setAttribute('aria-label','Play '+E[i].title+', '+E[i].show);r.onclick=v=>{v.preventDefault();open(i)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
 q('.dk-x').onclick=close;deck.addEventListener('keydown',v=>{if(v.key==='Escape')close()});
+// only one thing plays at a time, across every player and video on the page
+document.addEventListener('oneplays',v=>{if(v.detail!==S&&(live||want))pause()});
 new ResizeObserver(()=>{if(n>=0)size()}).observe(tape)});
