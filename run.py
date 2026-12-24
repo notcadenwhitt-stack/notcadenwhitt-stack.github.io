@@ -118,12 +118,19 @@ def t_book(d, n):
     d['back-tap'] = tap('[data-back]', scroll=False); time.sleep(1); note(d, 'back-to-day', n, s)
     d['talk-tap'] = tap('.bk-kind label', 1); time.sleep(.8); note(d, 'talk-day', n, s); tap('.bk-days button', 5); time.sleep(1.2); d['time-tap'] = tap('.bk-slots button', 1); time.sleep(1.4); note(d, 'form', n, s)
     for f in ('first', 'email', 'note'):
-        time.sleep(1.5); d[f + '-tap'] = tap('#bk-' + f, 0, .4); time.sleep(1.6); note(d, 'keyboard-' + f, n, see)
+        js('document.activeElement.blur()'); time.sleep(1.2); d[f + '-tap'] = tap('#bk-' + f, 0, .4); time.sleep(1.6); note(d, 'keyboard-' + f, n, see)
         try: M.wda('POST', M.S[0] + '/wda/keys', {'value': list('Test')}); time.sleep(.5); note(d, 'typed-' + f, n, see)
         except RuntimeError as e: d['keys-error'] = str(e)
     js('document.activeElement.blur()'); time.sleep(.8)
     for k, q in (('form-middle', '#bk-talk'), ('form-end', '.bk-send')): js('document.querySelector(arguments[0]).scrollIntoView({block:"center"})', q); time.sleep(.5); note(d, k, n, s)
-    js('history.back()'); time.sleep(1); note(d, 'swipe-back', n, s); menu(d, n)
+    js('history.back()'); time.sleep(1); note(d, 'swipe-back', n, s)
+    tap('[data-back]'); time.sleep(1.2); note(d, 'day-again', n, s); d['write-tap'] = tap('[data-write-btn]'); time.sleep(1.6); note(d, 'message', n, s)
+    for f in ('email', 'note'):
+        js('document.activeElement.blur()'); time.sleep(1.2); d['m-' + f + '-tap'] = tap('#bk-' + f, 0, .4); time.sleep(1.6)
+        try: M.wda('POST', M.S[0] + '/wda/keys', {'value': list('Test')}); time.sleep(.5); note(d, 'message-typed-' + f, n, see)
+        except RuntimeError as e: d['keys-error'] = str(e)
+    js('document.activeElement.blur()'); time.sleep(.8); js('document.querySelector(".bk-send").scrollIntoView({block:"center"})'); time.sleep(.8); note(d, 'message-end', n, "()=>({send:document.querySelector('.bk-send .btn').textContent,done:!document.querySelector('[data-done]').hidden,wide:document.documentElement.scrollWidth-innerWidth})")
+    js('history.back()'); time.sleep(1); note(d, 'message-back', n, s); menu(d, n)
 def t_story(d, n):
     for i in (0, 4):
         c = "()=>{const s=document.querySelectorAll('.say')[%d];return{live:s.className,t:s.clip&&s.clip.au&&s.clip.au.currentTime,clock:s.querySelector('.say-clock').textContent}}" % i

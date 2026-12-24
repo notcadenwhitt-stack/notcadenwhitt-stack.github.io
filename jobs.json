@@ -1,40 +1,38 @@
 [
  {
-  "name": "oplargeside2",
-  "device": "large",
-  "side": 1,
-  "ref": "da7f73414a876482dea447b8c0e90e8224442481",
+  "name": "bk14small",
+  "device": "small",
+  "ref": "a663f22f7c1e4f313e9914872c41b69238b0be16",
   "modes": [
-   "opener"
+   "taps",
+   "walk"
   ],
   "pages": [
-   "story"
+   "book"
   ]
  },
  {
-  "name": "homelargeside",
-  "device": "large",
-  "side": 1,
-  "ref": "da7f73414a876482dea447b8c0e90e8224442481",
+  "name": "bk14normal",
+  "device": "normal",
+  "ref": "a663f22f7c1e4f313e9914872c41b69238b0be16",
   "modes": [
-   "mirrors"
+   "taps",
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 3
+   "book"
+  ]
  },
  {
-  "name": "homenormalside",
-  "device": "normal",
-  "side": 1,
-  "ref": "da7f73414a876482dea447b8c0e90e8224442481",
+  "name": "bk14large",
+  "device": "large",
+  "ref": "a663f22f7c1e4f313e9914872c41b69238b0be16",
   "modes": [
-   "mirrors"
+   "taps",
+   "walk"
   ],
   "pages": [
-   "home"
-  ],
-  "times": 3
+   "book"
+  ]
  }
 ]
