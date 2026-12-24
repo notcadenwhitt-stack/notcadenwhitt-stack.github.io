@@ -1,0 +1,61 @@
+{
+ "job": {
+  "name": "macn",
+  "on": "macos-15",
+  "local": 1,
+  "w": 700,
+  "h": 800,
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "shot"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "shot",
+   "error": "{\"value\":{\"error\":\"session not created\",\"message\":\"Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible local Safari and waiting for its RWIApplication to appear and become ready.\",\"stacktrace\":\"\"}}"
+  },
+  {
+   "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+   "how": "film",
+   "window": {
+    "y": 30,
+    "x": 0,
+    "width": 700,
+    "height": 852
+   },
+   "inner": [
+    700,
+    800
+   ],
+   "rec": "IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver\n",
+   "end": {
+    "mirror": "error",
+    "cls": "js has-intro",
+    "skip": false,
+    "warn": [
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "lost",
+     "webgl {\"alpha\":false,\"antialias\":false,\"preserveDrawingBuffer\":false,\"powerPreference\":\"high-performance\",\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384",
+     "mirror intro off: The object is in an invalid state.",
+     "lost",
+     "webgl {\"failIfMajorPerformanceCaveat\":true} true units 32/16 size 16384"
+    ],
+    "y": 0,
+    "title": "Chad Prewett (opening: error)",
+    "h": 800,
+    "dpr": 1,
+    "gl": "Apple GPU",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+    "w": 700
+   }
+  }
+ ]
+}
