@@ -260,3 +260,17 @@
 }
 /* phones: closer on Chad */
 @media (max-width:47.99rem) and (min-height:30.01rem){.wh-bg img{transform:scale(1.28);transform-origin:98% 6%}}
+/* no title on screen, and the short lines are back (Caden, Dec 24): the names start where the title was */
+.wh-list{margin-top:var(--s7)}.wh-list p{text-wrap:balance}
+@media (min-width:60rem) and (min-aspect-ratio:3/2){
+  .wh-list{margin-top:0;padding-top:8svh}
+  .roll .wh-list{top:8svh;padding:0}
+  .roll .wh-list p{max-width:22em;font-size:max(var(--t-lead),min(1.45vw,2.6svh,1.75rem))}
+}
+/* phones: the line sits under its name, the whole row is still the button */
+@media (max-width:47.99rem) and (min-height:30.01rem){
+  .wh-list{margin-top:var(--s5)}
+  .wh-list li{padding-block:.875rem 1rem}
+  .wh-list h3{min-height:0}
+  .wh-list p{display:block;margin-top:.375rem;font-size:1rem;line-height:1.4;color:#C9D6D7}
+}
