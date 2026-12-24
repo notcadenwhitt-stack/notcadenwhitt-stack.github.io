@@ -18,6 +18,7 @@
 .cv-side{display:flex;flex-direction:column;min-width:0}
 .cv-show{font-weight:var(--w-strong)}.cv-show span{margin-left:var(--s3);white-space:nowrap;color:var(--mist);font-weight:400}
 .cv-side h2{margin-top:var(--s2);font-size:clamp(1.625rem,.7rem + 1.55vw,2.625rem);line-height:1.08}
+.cv-side h2.long{font-size:clamp(1.375rem,.7rem + 1.1vw,2rem)}
 .cv-line{display:grid;margin-top:var(--s3)}.cv-line>*{grid-area:1/1}
 .cv-line p{color:var(--mist);line-height:1.45;text-wrap:balance;transition:opacity 240ms}
 .cv-clock{align-self:center;display:flex;align-items:baseline;gap:var(--s3);font-family:var(--mono);font-variant-numeric:tabular-nums;opacity:0;transition:opacity 240ms}
@@ -26,7 +27,8 @@
 .cv-live .cv-line p{opacity:0}.cv-live .cv-clock{opacity:1}
 .cv-m{margin-top:auto;padding-top:var(--s3)}
 .cv-m li{border-top:1px solid var(--line-pond)}
-.cv-m button{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:var(--s2);align-items:center;width:100%;min-height:clamp(2.375rem,5.4svh,3.25rem);padding:var(--s1) 0;border:0;background:none;color:#fff;text-align:left;font-size:1rem;line-height:1.25;cursor:pointer}
+.cv-m li>*{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:var(--s2);align-items:center;width:100%;min-height:clamp(2.375rem,5.4svh,3.25rem);padding:var(--s1) 0;border:0;background:none;color:#fff;text-align:left;font-size:1rem;line-height:1.25}
+.cv-m button{cursor:pointer}.cv-m span{text-wrap:balance}
 .cv-m b{font-family:var(--mono);font-weight:400;font-size:.9375rem;color:var(--mist);font-variant-numeric:tabular-nums}
 .cv-m .now{color:var(--lamp)}.cv-m .now b{color:var(--lamp)}
 @media (hover:hover){.cv-m button:hover span{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.25em}}
@@ -40,16 +42,16 @@
 @media (hover:hover){.cr:hover .cr-t{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.2em}}
 .cv-pic,.cv-side h2,.cr-i,.cr-t{transform-origin:0 0}
 
-/* The podcasts here sit on white. The player that opens is the same dark one as on home */
-.listen.on-paper{--line-pond:var(--line);background:var(--paper)}
+/* The podcasts here sit on the pale glass. The player that opens is the same dark one as on home */
+.listen.on-paper{--line-pond:var(--line);background:var(--glass)}
 .on-paper .deck{--line-pond:#2A4B51;color:#fff}
 .on-paper .deck .link{color:#fff;text-decoration-color:var(--barn)}
 .on-paper .deck :focus-visible{outline-color:var(--lamp)}
 .on-paper .tr{color:var(--ink)}.on-paper .tr-s span,.on-paper .tr-d,.on-paper .tr-n{color:var(--steel)}
 .on-paper .tr-p{box-shadow:inset 0 0 0 1px var(--line-field)}.on-paper .tr-p svg{fill:var(--ink)}
 .on-paper .tr-a{box-shadow:0 0 0 1px var(--line)}
-@media (hover:hover){.on-paper .tr:hover{background:var(--glass)}.on-paper .tr:hover .tr-n{color:var(--ink)}.on-paper .tr:hover .tr-p svg{fill:#fff}
-  .on-paper .on .tr:hover{background:var(--glass);box-shadow:inset 0 0 0 1px var(--steel)}}
+@media (hover:hover){.on-paper .tr:hover{background:var(--paper)}.on-paper .tr:hover .tr-n{color:var(--ink)}.on-paper .tr:hover .tr-p svg{fill:#fff}
+  .on-paper .on .tr:hover{background:var(--paper);box-shadow:inset 0 0 0 1px var(--steel)}}
 
 @media (max-width:59.99rem){
   .cine{--pad:0rem;--row:auto;padding-bottom:var(--s7)}
@@ -57,7 +59,7 @@
   .cv-screen{margin-inline:calc(var(--edge)*-1)}.cv-screen,.cv-pic,.cv-pic img,.cv-frame,.cv-frame>*,.cv-frame iframe{border-radius:0}
   .cv-go{padding:var(--s4) var(--edge)}.cv-go span{width:4.5rem;height:3.25rem}
   .cv-side h2{font-size:1.75rem}
-  .cv-m{margin-top:var(--s3)}.cv-m button{min-height:3rem;font-size:1.0625rem}
+  .cv-m{margin-top:var(--s3)}.cv-m li>*{min-height:3rem;font-size:1.0625rem}
   .cv-row{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s6);border-top:1px solid var(--line-pond)}
   .cv-row li{border-bottom:1px solid var(--line-pond)}
   .cr{grid-template-columns:8rem minmax(0,1fr);padding-block:var(--s3)}.cr-t{font-size:1.125rem}

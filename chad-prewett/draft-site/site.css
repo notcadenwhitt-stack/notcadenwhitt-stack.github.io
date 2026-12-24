@@ -247,3 +247,5 @@
 /* Book Chad is the same red button in every menu */
 .home .top:not(.on) nav .btn{margin-top:var(--s5)}
 @media (max-width:59.99rem){.top nav .btn{margin-top:var(--s4)}}
+/* The menu button says Menu on every page */
+@media (max-width:59.99rem){.menu{display:inline-flex;align-items:center;width:auto;height:2.75rem;padding:0 var(--s2);margin-right:calc(var(--s2)*-1);font-family:var(--sans);font-size:1rem;font-weight:var(--w-strong)}}

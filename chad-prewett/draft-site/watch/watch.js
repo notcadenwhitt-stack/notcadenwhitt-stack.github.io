@@ -27,8 +27,8 @@ const parts=()=>{const P={['i'+n]:q('.cv-pic'),['t'+n]:q('.cv-side h2')};cards.f
 const where=()=>{const M={},P=parts();for(const k in P){const r=P[k].getBoundingClientRect();M[k]={x:r.left,y:r.top+scrollY,w:k[0]==='i'?r.width:parseFloat(getComputedStyle(P[k]).fontSize)}}return M};
 function pick(i){if(i===n)return;stop();const old=where();moves.forEach(a=>a.cancel());moves=[];
   const v=V[i];n=i;const nu=cards[i].querySelector('img').cloneNode();nu.decoding='sync';q('.cv-pic').replaceChildren(nu);
-  q('.cv-show').firstChild.data=v.show;q('.cv-show span').textContent=v.when;q('.cv-side h2').textContent=v.title;q('.cv-line p').textContent=v.line;
-  mom.replaceChildren(...v.m.map(([t,l])=>{const x=document.createElement('li'),b=document.createElement('button'),c=document.createElement('b'),s=document.createElement('span');b.type='button';b.dataset.t=t;c.textContent=fmt(t);s.textContent=l;b.append(c,s);x.append(b);return x}));
+  q('.cv-show').firstChild.data=v.show;q('.cv-show span').textContent=v.when;{const h=q('.cv-side h2');h.textContent=v.title;h.className=v.title.length>40?'long':''}q('.cv-line p').textContent=v.line;
+  mom.replaceChildren(...v.m.map(([t,l])=>{const x=document.createElement('li'),b=document.createElement(v.k==='pando'?'p':'button'),c=document.createElement('b'),s=document.createElement('span');if(v.k!=='pando'){b.type='button';b.dataset.t=t}c.textContent=fmt(t);s.textContent=l;b.append(c,s);x.append(b);return x}));
   go.href=v.url;go.setAttribute('aria-label','Play '+v.title);li.forEach((l,k)=>l.classList.toggle('cur',k===i));
   if(!RM){const now=where(),P=parts();for(const k in P){const a=old[k],b=now[k];if(!a)continue;const up=k.slice(1)==i;P[k].style.zIndex=up?3:1;const m=P[k].animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.w/b.w})`},{transform:'none'}],{duration:520,easing:'cubic-bezier(.25,.8,.25,1)'});m.onfinish=()=>P[k].style.zIndex='';moves.push(m)}
     ['.cv-show','.cv-line','.cv-m'].forEach(s=>moves.push(q(s).animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],520)))}

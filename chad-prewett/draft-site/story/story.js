@@ -1,33 +1,14 @@
 (()=>{const R=document.documentElement,$=(s,r=document)=>r.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)');
-/* 1. The note writes itself on the mirror. Same ink and glass as the opening on home (intro/mirror), without the camera move. */
+/* 1. The note writes itself on the mirror, in the hand and ink of the opening on home. note-*-time.webp holds the moment the pen reaches each point; the finished picture underneath is the same ink, so nothing jumps at the end. */
 (()=>{const box=$('.j-glass');if(!box)return;const show=()=>R.classList.remove('inkwait');if(RM.matches)return show();
-const WRITE=4.2,LEAD=.35,tall=innerWidth<innerHeight,still=$('.j-note'),base=still.src.replace(/note-wide\.webp.*$/,''),n=tall?'tall':'wide';
-const pic=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=base+s});
-const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;varying vec2 v;uniform vec2 px,cov;uniform vec4 b;uniform sampler2D bg,dn,tm;uniform float ti,wr;
-const vec3 SIG=vec3(.62,3.8,4.8),ALB=vec3(.78,.050,.016);
-vec3 lin(vec3 c){return pow(max(c,0.),vec3(2.2));}vec3 enc(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
-float h(vec2 p){p=fract(p*vec2(443.897,441.423));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
-float on(float t){return clamp((ti-t)/.022+.5,0.,1.);}
-float ink(vec2 s){vec2 u=(s-b.xy)/b.zw;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;float d=max(texture2D(dn,u).r*1.5-.03,0.);if(d<.002)return 0.;vec3 k=texture2D(tm,u).rgb;float a=k.r*255./254.*wr,o=on(a),l=a;
- if(k.g<.998){float c=k.g*255./254.*wr,p=on(c);o*=mix(k.b*255./248.,1.,p);l=mix(a,c,step(.5,p));}
- return d*o*(1.+.22*exp(-max(ti-l,0.)/.35));}
-void main(){vec3 c=lin(texture2D(bg,(v-.5)*cov+.5).rgb);float d=.4*ink(v)+.15*(ink(v+vec2(px.x,0.)*.7)+ink(v-vec2(px.x,0.)*.7)+ink(v+vec2(0.,px.y)*.7)+ink(v-vec2(0.,px.y)*.7));
- float key=1.02-.30*v.x-.10*v.y;c=c*exp(-SIG*d)+ALB*1.02*(1.-exp(-1.75*d))*(1.-.42*pow(clamp((d-.55)/.85,0.,1.),1.2))*key;
- vec3 o=enc(c);o+=(h(gl_FragCoord.xy)+h(gl_FragCoord.yx+7.3)-1.)*.0085;gl_FragColor=vec4(o,1.);}`;
-Promise.all([pic('glass.jpg'),pic(`note-${n}-ink.webp`),pic(`note-${n}-time.webp`),still.decode?still.decode().catch(()=>{}):0]).then(([G,D,T])=>{if(!R.classList.contains('inkwait'))return;
-  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');const gl=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl)return show();
-  const r=box.getBoundingClientRect(),s=still.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),W=cv.width=Math.round(r.width*d),H=cv.height=Math.round(r.height*d);
-  const p=gl.createProgram();for(const[k,t]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const x=gl.createShader(k);gl.shaderSource(x,t);gl.compileShader(x);gl.attachShader(p,x)}gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return show();gl.useProgram(p);const u=k=>gl.getUniformLocation(p,k);
-  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);[[G,1],[D,1],[T,0]].forEach(([i,sm],k)=>{gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);for(const f of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,f,sm?gl.LINEAR:gl.NEAREST)});
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  gl.viewport(0,0,W,H);gl.uniform1i(u('bg'),0);gl.uniform1i(u('dn'),1);gl.uniform1i(u('tm'),2);gl.uniform2f(u('px'),1/W,1/H);gl.uniform1f(u('wr'),WRITE);gl.uniform4f(u('b'),(s.left-r.left)/r.width,(s.top-r.top)/r.height,s.width/r.width,s.height/r.height);
-  const k=Math.max(r.width/G.width,r.height/G.height);gl.uniform2f(u('cov'),r.width/k/G.width,r.height/k/G.height);const ti=u('ti');
-  let t=0,last=0;const draw=()=>{gl.uniform1f(ti,t);gl.drawArrays(gl.TRIANGLES,0,3)};draw();box.insertBefore(cv,box.firstChild);
-  const end=()=>{cv.remove();show();removeEventListener('resize',end)};addEventListener('resize',end); // if the window changes size, the finished note takes over
-  const f=n=>{if(!cv.isConnected)return;if(last)t+=Math.min(.1,(n-last)/1e3);last=n;gl.uniform1f(ti,t-LEAD);gl.drawArrays(gl.TRIANGLES,0,3);if(t<LEAD+WRITE+1.5)requestAnimationFrame(f)};
-  requestAnimationFrame(f)}).catch(show);
-})();
+const WRITE=4200,LEAD=350,still=$('.j-note'),pic=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=s});
+const read=i=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height)};
+still.decode().then(()=>{const src=still.currentSrc||still.src;return Promise.all([pic(src),pic(src.replace(/\.webp.*$/,'-time.webp'))])}).then(([N,T])=>{if(!R.classList.contains('inkwait'))return;
+  const ink=read(N),t=read(T).data,d=ink.data,W=ink.width,H=ink.height,A=new Uint8Array(W*H),at=Array.from({length:256},()=>[]);
+  for(let i=0,p=0;i<A.length;i++,p+=4)if(d[p+3]){A[i]=d[p+3];d[p+3]=0;at[t[p]].push(i)}
+  const cv=document.createElement('canvas');cv.className='j-note j-pen';cv.width=W;cv.height=H;cv.setAttribute('aria-hidden','true');const x=cv.getContext('2d');box.append(cv);clearTimeout(window.inkT);
+  let k=0,t0=0;const f=n=>{t0=t0||n;const to=Math.floor((n-t0-LEAD)/WRITE*254);if(to>=k){for(;k<=to&&k<256;k++)for(const i of at[k])d[i*4+3]=A[i];x.putImageData(ink,0,0)}
+    if(k<255)return requestAnimationFrame(f);show();requestAnimationFrame(()=>requestAnimationFrame(()=>cv.remove()))};requestAnimationFrame(f)}).catch(show)})();
 /* 2. Chad's voice. One audio file per episode, played from the show's own address, from the start of the clip to its end. The ruler shows the real place in the episode. */
 const fmt=t=>{t=Math.max(0,t);return(t/60|0)+':'+String(t%60|0).padStart(2,'0')};
 const all=[...document.querySelectorAll('.say')].map(S=>{const a=+S.dataset.s,b=+S.dataset.e,len=b-a,go=$('.say-go',S),cv=$('.say-tape',S),cx=cv.getContext('2d'),ck=$('.say-clock',S),st=$('.sr',S);let au=null,pos=a,want=false,raf=0,W=0,H=0,dead=false;
