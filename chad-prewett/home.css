@@ -243,3 +243,5 @@
 /* after the copy cuts: the Bruce Pearl words sit together, and the quote takes the room */
 @media (min-width:60rem){.br-t{align-content:center;gap:5svh;padding-top:3svh}.br-t blockquote p{font-size:min(.9rem + 1.45vw,4.8svh,2.75rem);text-wrap:balance}}
 .uu-when{display:inline-block}
+/* every podcast title fits one line beside its show, at any computer width */
+@media (min-width:60rem){.tracks:not(.on) .tr-t{font-size:min(clamp(1.5rem,-.35rem + 3.1vw,2.75rem),5.5vw - 2.15rem)}}
