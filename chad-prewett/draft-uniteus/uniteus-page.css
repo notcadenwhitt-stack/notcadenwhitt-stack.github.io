@@ -66,12 +66,12 @@
 /* Upright phones: their own shorter words, one thing on each screen. Everything above stays as it is on computers and tablets */
 .un .un-tall{display:none}.un picture{display:contents}
 @media (max-width:37.49rem){
-  .un .un-wide{display:none}.un .un-tall{display:block}
+  .un .un-wide{display:none}.un .un-tall{display:block}.un br.un-tall{display:inline}
   /* opener: her raised hands both in view, the photo fades out before it ends, two lines of headline */
   .un-pic{height:min(100%,146vw);object-position:50% 0;-webkit-mask:linear-gradient(#000 52%,transparent 97%);mask:linear-gradient(#000 52%,transparent 97%)}
   .un-open::after{background:linear-gradient(rgba(18,20,23,.5) 0,rgba(18,20,23,0) 22%,rgba(18,20,23,0) 48%,rgba(18,20,23,.7) 74%,var(--uu-ink) 94%)}
   .un-open h1{font-size:min(8.7vw,3rem);line-height:1.06;white-space:nowrap}
-  .un-open .lead{margin-top:var(--s3);font-size:1.125rem;line-height:1.45}
+  .un-open .lead{margin-top:var(--s3);font-size:min(4.5vw,1.125rem);line-height:1.45;white-space:nowrap}
   /* the first night: two numbers, then the two of them */
   .un-first{padding-block:2.25rem 2.5rem}
   .un-first .in{display:block}
@@ -82,7 +82,7 @@
   .un-first figure{max-width:none;margin-top:2.25rem}
   .un-first figure img{aspect-ratio:1/1.04;object-position:50% 0}
   .un-first figcaption{margin-top:var(--s4);color:var(--uu-ink)}
-  .un-first figcaption .un-tall{font-size:1.25rem;font-weight:500;line-height:1.38;letter-spacing:-.015em;text-wrap:pretty}
+  .un-first figcaption .un-tall{font-size:1.25rem;font-weight:500;line-height:1.38;letter-spacing:-.015em;text-wrap:balance}
   /* his line over the dark of the stands, their faces under it, all on one screen */
   .un-say{display:block;height:calc(100svh - 4rem);min-height:31rem;max-height:48rem}
   .un-say img{position:absolute;inset:auto 0 0;height:min(121.9vw,86%);margin:0;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 38%);mask:linear-gradient(transparent,#000 38%)}
