@@ -3,27 +3,17 @@
   "name": "mace",
   "on": "macos-15",
   "local": 1,
+  "swap": [
+   [
+    "intro/mirror.js",
+    "console.warn('mirror intro off:',e.message)",
+    "console.warn('mirror intro off:',e.name,e.message,e.stack,e.line,e.column)"
+   ]
+  ],
   "plays": [
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "shot"
-   },
    {
     "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
     "how": "film"
-   }
-  ]
- },
- {
-  "name": "macn",
-  "on": "macos-15",
-  "local": 1,
-  "w": 700,
-  "h": 800,
-  "plays": [
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "shot"
    },
    {
     "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
