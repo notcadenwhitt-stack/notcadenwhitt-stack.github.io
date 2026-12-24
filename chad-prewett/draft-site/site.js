@@ -1,6 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const menu=$('.menu'),nav=$('.top nav');
-if(menu){const set=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};menu.onclick=()=>set(!nav.classList.contains('open'));nav.addEventListener('click',e=>e.target.closest('a')&&set(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);menu.focus()}})}
+let shut=()=>{};
+if(menu){const set=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu';menu.setAttribute('aria-label',o?'Close the menu':'Menu');document.documentElement.classList.toggle('menu-open',o)};shut=()=>set(false);menu.onclick=()=>set(!nav.classList.contains('open'));nav.addEventListener('click',e=>e.target.closest('a')&&set(false));addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){set(false);menu.focus()}})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');}),{threshold:.12});
 $$('.rise').forEach(e=>io.observe(e));
 // Load the rest of the photos once the page is up, so nothing is blank further down.
@@ -21,7 +22,7 @@ function bar(end){
   const y=scrollY,d=y-last,H=top.offsetHeight;last=y;if(d*run<0)run=0;run+=d;
   if(hero){const on=top.classList.contains('on');
     if(inHero()){if(on&&!off){up(true);off=setTimeout(()=>{off=0;if(!inHero())return bar();top.classList.remove('on','up');if(scrollY<H){top.classList.add('back');setTimeout(()=>top.classList.remove('back'),300)}},360)}return}
-    if(!on){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');top.style.transition='none';top.classList.add('up','on');top.getBoundingClientRect();top.style.transition=''}}
+    if(!on){if(nav.classList.contains('open'))shut();top.style.transition='none';top.classList.add('up','on');top.getBoundingClientRect();top.style.transition=''}}
   const T=e=>e.getBoundingClientRect().top;
   if(busy()||y<(hero?8:240))return up(false);
   if(under(H)||holds.some(e=>{const t=T(e);return Math.abs(t-H)<3||(run<0&&t<H&&t>H-260)}))return up(false);

@@ -18,7 +18,9 @@ const long=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'num
 const clock=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
 let day=new Date(first);while(!open(day))day.setDate(day.getDate()+1);
 let month=new Date(day.getFullYear(),day.getMonth(),1),time='',busy=false;
-const program=()=>isCall()?'Call first':`Talk: ${$('[name=bk-talk]').value}`;
+const inMonth=m=>{const l=[];for(const d=new Date(m);d.getMonth()===m.getMonth();d.setDate(d.getDate()+1))if(open(d))l.push(new Date(d));return l};
+const turn=n=>{const m=new Date(month.getFullYear(),month.getMonth()+n,1),l=inMonth(m);if(!l.length)return;month=m;day=l[0];drawMonth();drawTimes()};
+const program=()=>isCall()?'Call first':`Talk: ${$('[name=bk-talk]').value||'Not sure yet'}`;
 
 function about(){
   $('[data-title]').textContent=isCall()?'A 30-minute call':'Have Chad speak';
@@ -27,25 +29,26 @@ function about(){
 }
 function drawMonth(){
   $('[data-month]').textContent=month.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  $('[data-prev]').disabled=month<=new Date(today.getFullYear(),today.getMonth(),1);$('[data-next]').disabled=month>=last;
+  $('[data-prev]').disabled=!inMonth(new Date(month.getFullYear(),month.getMonth()-1,1)).length;$('[data-next]').disabled=month>=last;
   const cells=[];for(let i=0;i<month.getDay();i++)cells.push(document.createElement('span'));
   const n=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
   for(let i=1;i<=n;i++){const d=new Date(month.getFullYear(),month.getMonth(),i),ok=open(d),e=document.createElement(ok?'button':'span');e.textContent=i;
-    if(ok){e.type='button';e.setAttribute('aria-label',long(d));e.setAttribute('aria-pressed',+d===+day);e.onclick=()=>{day=d;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes()}}cells.push(e)}
+    if(ok){e.type='button';e.setAttribute('aria-label',long(d));e.setAttribute('aria-pressed',+d===+day);e.onclick=()=>{day=d;$$('[data-days] button').forEach(b=>b.setAttribute('aria-pressed',b===e));drawTimes();toTimes()}}cells.push(e)}
   $('[data-days]').replaceChildren(...cells);
 }
 function drawTimes(){
   $('[data-day]').textContent=day.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
   $('[data-slots]').replaceChildren(...CAL[isCall()?'call':'talk'].map(t=>{const b=document.createElement('button');b.type='button';b.textContent=clock(t);b.onclick=()=>showForm(t);return b}));
 }
+function toTimes(){if(matchMedia('(min-width:60rem)').matches)return;const b=$('.bk-times').getBoundingClientRect(),y=Math.min(b.bottom-innerHeight+16,b.top-(document.querySelector('.top')?.offsetHeight||0)-12);if(y>0)scrollBy({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function say(t,s=''){status.textContent=t;status.dataset.state=s}
 function showForm(t=''){
   time=t;root.dataset.step='form';$$('[data-pick]').forEach(p=>p.hidden=true);$('[data-choices]').hidden=true;form.hidden=false;write.hidden=true;say('');
   const back=$('[data-back]');back.hidden=false;back.textContent=t?'Change the time':'Pick a time instead';
   $('[data-detail]').hidden=false;$('[data-when]').hidden=!t;const talk=!!t&&!isCall();$('[data-plain]').hidden=!!t;$('[data-talk]').hidden=!talk;$('[data-loc]').hidden=!!t&&!talk;
-  if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':`${$('[name=bk-talk]').value}. Central time.`;form.elements['event-date'].value=iso(day)}
+  if(t){$('[data-when]').textContent=`${long(day)}\n${clock(t)}`;$('[data-detail]').textContent=isCall()?'Central time.':[$('[name=bk-talk]').value,'Central time'].filter(Boolean).join('. ')+'.';form.elements['event-date'].value=iso(day)}
   else{$('[data-title]').textContent='Send a message';$('[data-detail]').textContent='Tell us about your group and we’ll email you back.'}
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;root.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));form.elements['first-name'].focus({preventScroll:true});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;(document.querySelector('.bkp-h')||root).scrollIntoView({block:'start',behavior:still?'auto':'smooth'});form.setAttribute('aria-label',[$('[data-title]').textContent,t&&$('[data-when]').textContent].filter(Boolean).join(', '));if(matchMedia('(pointer:coarse)').matches){form.tabIndex=-1;form.focus({preventScroll:true})}else form.elements['first-name'].focus({preventScroll:true});
 }
 function showPicker(focus){
   if(time)form.elements['event-date'].value='';time='';root.dataset.step='pick';$$('[data-pick]').forEach(p=>p.hidden=false);$('[data-choices]').hidden=false;form.hidden=true;write.hidden=false;$('[data-back]').hidden=true;$('[data-when]').hidden=true;
@@ -71,9 +74,9 @@ form.addEventListener('submit',async e=>{
   }catch{say('That didn’t send. Your answers are still here. Try again in a minute.','bad')}
   finally{busy=false;send.removeAttribute('aria-disabled');send.textContent='Send request'}
 });
-$$('[name=bk-kind]').forEach(r=>r.onchange=()=>{about();while(!open(day))day.setDate(day.getDate()+1);month=new Date(day.getFullYear(),day.getMonth(),1);drawMonth();drawTimes()});
-$('[data-prev]').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);drawMonth()};
-$('[data-next]').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);drawMonth()};
+$$('[name=bk-kind]').forEach(r=>r.onchange=()=>{about();if(!open(day)){const l=inMonth(month);day=l.find(d=>d>day)||l[l.length-1]||day}drawMonth();drawTimes()});
+$('[data-prev]').onclick=()=>turn(-1);
+$('[data-next]').onclick=()=>turn(1);
 $('[data-back]').onclick=()=>showPicker(true);document.querySelector('[data-write-btn]').onclick=()=>showForm();
 send.disabled=false;showPicker();
 })();

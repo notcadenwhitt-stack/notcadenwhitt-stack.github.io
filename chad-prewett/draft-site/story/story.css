@@ -8,7 +8,7 @@
 .j-glass picture,.j-pen{grid-area:1/1}
 .j-note{display:block;width:82vw;width:min(82vw,calc((100svh - 17rem)*3.1));height:auto;margin-bottom:2rem}
 .inkwait img.j-note{opacity:0}
-.j-glass p{position:absolute;left:var(--edge);bottom:var(--s5);font-size:var(--t-lead)}
+.j-glass p{position:absolute;left:var(--edge);right:var(--edge);bottom:var(--s5);font-size:var(--t-lead)}
 /* His voice */
 .say{position:relative;z-index:2;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:var(--s5);align-items:center;min-height:var(--say);padding:var(--s4) var(--edge);background:var(--paper);color:var(--ink)}
 .say-go{display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:var(--r);background:var(--barn);transition:background var(--quick)}
@@ -49,7 +49,7 @@
 .hold .j-stage{position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);display:grid;grid-template-rows:minmax(0,1fr) auto}
 .hold .j-a,.hold .j-b{grid-row:1;align-self:center;transition:opacity 260ms linear}
 .hold .j-cut{grid-row:1;position:absolute;right:0;top:0;width:56vw;will-change:transform}
-.hold .j-b,.hold .left .j-a{opacity:0;visibility:hidden}.hold .left .j-b{opacity:1;visibility:visible}
+.hold .j-b,.hold .left .j-a{opacity:0}.hold .left .j-b{opacity:1}
 @media (max-width:59.99rem){
   .j-mirror,.j-stop,.j-net{--say:9.5rem}
   .say{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3) .875rem}.say-go{width:3.75rem;height:3.75rem}.say-tape{grid-column:1/-1;grid-row:2;height:2.5rem}.say-clock{font-size:2.25rem}
@@ -60,3 +60,10 @@
   .j-hs .j-in>div+div{margin-top:var(--s7)}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
   .j-scene{grid-template-columns:minmax(0,1fr)}.j-cut,.j-a,.j-b{grid-column:1;grid-row:auto}.j-cut{-webkit-mask:none;mask:none}.j-a{padding:var(--s6) var(--edge) 0}.j-b{padding:var(--s7) var(--edge)}
 }
+@media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say .say-t .link{font-size:.875rem}.say-clock{font-size:2rem}}
+/* A phone held sideways: the mirror takes the whole first screen and the clip strip comes after it, so the note can be read */
+@media (max-width:59.99rem) and (max-height:32rem) and (min-aspect-ratio:1/1){
+  .j-mirror{min-height:0;grid-template-rows:auto auto}.j-glass{min-height:max(15rem,calc(100vh - 4.5rem));min-height:max(15rem,calc(100svh - 4.5rem))}
+  .j-note{width:82vw;width:min(82vw,max(18rem,calc((100svh - 10.5rem)*3.28)));margin-bottom:2.25rem}.j-glass p{bottom:var(--s4)}
+}
+.j-stop .say :focus-visible,.j-mirror .say :focus-visible,.j-net .say :focus-visible{outline-color:var(--ink)}

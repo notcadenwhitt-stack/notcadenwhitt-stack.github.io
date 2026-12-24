@@ -243,15 +243,22 @@
 @media (max-width:47.99rem){.end-in{min-height:0;padding-top:3rem}.end-links{margin-top:0;padding-top:var(--s6)}.end.no-act .end-links{padding-top:0}}
 /* end Footer, no headline */
 
+/* Accessibility (page-legal) */
+/* Keyboard outline: the dark one can't be seen on dark sections, so they get the lamp one. White strips inside dark sections go back to the dark one */
+:is(.top,.end,.h2-stage,.wheel,.lost,.sp-open,.un-open,.un-say) :focus-visible{outline-color:var(--lamp)}
+.say :focus-visible{outline-color:var(--ink)}
+/* end Accessibility */
+
 /* Legal pages and their footer links (page-legal) */
 /* The small links beside the credit, on every page. Same quiet type as the credit */
-.end .end-links ul.end-legal{gap:0 var(--s5);justify-content:flex-start}
+.end .end-links ul.end-legal{display:flex;flex-wrap:wrap;gap:0 var(--s5);justify-content:flex-start}
 .end-links .end-legal a{color:var(--mist);font-size:var(--t-small);font-weight:400}
 @media (min-width:48rem){
   .end .end-links ul.end-legal{grid-column:2;order:4;justify-content:flex-end;margin-top:var(--s4)}
   .end .end-links p{grid-column:1}
 }
-@media (max-width:47.99rem){.end .end-links ul.end-legal,.end .end-links p{flex:1 0 100%}.end .end-links ul.end-legal{margin-bottom:calc(var(--s4)*-1)}}
+@media (max-width:59.99rem){.end-links .end-legal li a{display:inline-flex;min-height:2.75rem;font-size:var(--t-small)}.end-links .end-legal{order:2}}
+@media (max-width:47.99rem){.end .end-links ul.end-legal{margin-bottom:calc(var(--s4)*-1)}}
 /* Privacy, terms, accessibility: the title stays beside the text on a computer, everything in one column on a phone */
 .legal{padding:clamp(2.25rem,7svh,5rem) var(--edge) clamp(4rem,11svh,7rem);background:var(--paper)}
 .legal h1{font-family:var(--serif);font-weight:var(--w-head);font-size:clamp(2.375rem,1.3rem + 2.9vw,4rem);line-height:1.02;letter-spacing:var(--track-display);text-wrap:balance}

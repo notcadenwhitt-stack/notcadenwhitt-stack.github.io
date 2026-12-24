@@ -42,3 +42,8 @@
   .bkp .bk-fields{gap:var(--s4) var(--s5)}
   .bkp .bk-fields textarea{min-height:5.5rem}
 }
+.bkp-main:has([data-step=form]) .bkp-lead span{display:none}
+.bkp .bk-form:focus{outline:0}
+.bkp-h{scroll-margin-top:calc(var(--bar) + 1.25rem)}
+/* a phone held sideways: no room for the photo, the calendar comes first */
+@media (max-width:59.99rem) and (max-height:30rem){.bkp-pic{display:none}}

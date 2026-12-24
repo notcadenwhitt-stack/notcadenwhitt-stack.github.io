@@ -289,3 +289,22 @@
 @media (max-width:59.99rem){.menu{display:inline-flex;align-items:center;width:auto;height:2.75rem;padding:0 var(--s2);margin-right:calc(var(--s2)*-1);font-family:var(--sans);font-size:1rem;font-weight:var(--w-strong)}}
 /* On a phone the opening words don't drift, so they never touch the edge or the button */
 @media (max-width:59.99rem){.l1,.l2{transform:none}}
+/* The open phone menu covers the whole screen. The button says Close while it's open */
+@media (max-width:59.99rem){
+  .top nav.open{height:calc(100svh - var(--bar));height:calc(100dvh - var(--bar));overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(var(--s6),env(safe-area-inset-bottom))}
+  .top nav.open a:not(.btn){font-family:var(--serif);font-size:1.5rem;line-height:1.2}
+  .top nav.open .btn{flex:none;min-height:3.25rem;margin-top:var(--s6);justify-content:center}
+  .home .top:has(nav.open){background:var(--pond)}
+  .menu-open{overflow:hidden}
+}
+@media (max-width:59.99rem) and (max-height:30rem){.top nav.open{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s7);align-content:start;align-items:start}.top nav.open a:not(.btn){font-size:1.25rem;padding-block:var(--s3)}.top nav.open .btn{margin-top:var(--s4)}}
+/* Opening words on a phone: one size, both start at the margin */
+@media (max-width:59.99rem){.h2-stage .display{--f:calc((100vw - 2*var(--edge))/9.4)}.l2{left:var(--edge);right:auto}}
+/* A phone held sideways: the whole opener fits, Chad as tall as the screen */
+@media (max-height:30rem){
+  .h2-stage{min-height:0}
+  .h2-stage .display{--f:min(5.6vw,15svh)}
+  .h2-chad{left:auto;right:4vw;bottom:0;height:88svh;translate:none}
+  .l1{top:auto;bottom:calc(8svh + 4.6rem + 1.15em)}.l2{left:var(--edge);right:auto;bottom:calc(8svh + 4.6rem)}
+  .h2-stage .btn{left:var(--edge);right:auto;bottom:8svh;min-height:2.75rem}
+}
