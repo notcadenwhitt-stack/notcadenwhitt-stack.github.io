@@ -1,5 +1,5 @@
 /* The campus map on the page. The words are real text; only the lights are drawn. Loaded by uniteus-page.js when the section is near. */
-import * as M from './campus-core.js?v=97f14e99';import {SIDE} from './labels.js?v=97f14e99';
+import * as M from './campus-core.js?v=416d3c72';import {SIDE} from './labels.js?v=416d3c72';
 const {N,clamp,smooth,mix,colleges}=M,still=matchMedia('(prefers-reduced-motion:reduce)');
 const LEAD=140,EACH=46,GLOW=170,NAMES=330; // px of scroll: before the 2nd light, for each light, then to the glow and to the names. With a rest of 230 at the end that's the 2126px in campus-map.css
 export function start(sec){
@@ -16,7 +16,7 @@ export function start(sec){
     dpr=Math.min(devicePixelRatio||1,w<600?2.5:2);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cam=M.cameraPath(L.box,L);
     if(mode==='list'){const top=sec.querySelector('.um-head').getBoundingClientRect().bottom-r.top,rows=w<600?11:8,row=clamp((h-top-(w<600?245:300))/rows,18.5,w<600?24:34),list=rows*row,bot=h-14-list,line=34,mh=bot-line-top-6;
       sec.style.setProperty('--row',row+'px');sec.style.setProperty('--list',list+'px');sec.style.setProperty('--line',(bot-line+4)+'px');
-      const z=Math.min((w+(w<600?2:-60))/908,mh/565);far={x:481,y:307,z,oy:top+4+mh/2}}
+      const z=Math.min((w+(w<600?2:-60))/908,mh/565);far={x:481,y:307,z,oy:top+7+mh/2}}
     else far=null;
     if(mode==='map'){const f=cam(N-1);li.forEach((l,i)=>{const [n,,x,y]=colleges[i],[d,dx,dy]=SIDE[n];l.style.left=L.box.x+L.box.w/2+(x-f.x)*f.z+(d==='l'?-dx:dx)+'px';l.style.top=L.box.y+L.box.h/2+(y-f.y)*f.z+dy-4.5+'px';l.dataset.side=d})}
     else li.forEach(l=>l.removeAttribute('style'));
