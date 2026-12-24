@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
-   A still map of the lower 48 in fine lines. 32 lights come on once, in the order of the nights. The first, long version is in ../map-long/ */
-import {land,lines,colleges} from './data.js?v=cbd93b97';
+   A still map of the lower 48 in fine lines. 32 lights come on once, in the order the names are set. Earlier versions: ../map-long/, ../map-calm/ */
+import {land,lines,colleges} from './data.js?v=696f4d44';
 export {colleges};
 export const N=colleges.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,CX=colleges.map(c=>c[2]),CY=colleges.map(c=>c[3]);
@@ -22,7 +22,5 @@ export function draw(c,G,s){
   for(let k=0;k<N;k++)if(on[k]){const p=pick===k?1:0,q=clamp((t-WHEN[k])/1.3),f=q<1?Math.sin(q*Math.PI)*.5:0,r=light*(8.5+5*f+7*p),e=light*(1.75+.5*f+.9*p);
     c.globalAlpha=on[k]*(.72+.28*p+.2*f);c.drawImage(G.halo,X(k)-r,Y(k)-r,r*2,r*2);c.globalAlpha=on[k];c.drawImage(G.core,X(k)-e*1.6,Y(k)-e*1.6,e*3.2,e*3.2)}
   c.globalCompositeOperation='source-over';c.globalAlpha=1}
-/* one framing per kind of screen. top and bottom: the room the map may use, in px */
-export function frame(w,h,kind,top=0,bottom=h){
-  if(kind==='list'){const z=Math.min(w/845,(bottom-top)/556);return {z,x:w/2-(z*845>=w-2?449:481)*z,y:(top+bottom)/2-307*z,light:w<600?.92:1.3}}
-  const z=Math.min(w*.77/958,h*.88/578);return {z,x:w*.585-487*z,y:h*.5-311*z,light:Math.max(.95,1.35*Math.min(1,w/1100))}}
+/* the country, centered in a box, with b px of room around it for the glow */
+export function frame(w,h,b){const z=Math.min((w-2*b)/960,(h-2*b)/580);return {z,x:w/2-487*z,y:h/2-311*z,light:Math.max(.95,Math.min(1.3,z*1.75))}}

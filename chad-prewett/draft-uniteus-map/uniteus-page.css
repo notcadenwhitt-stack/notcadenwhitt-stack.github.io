@@ -107,44 +107,26 @@ body{background:#121417}
 }
 @media (max-width:37.49rem){.un-open::before{height:26px}}
 
-/* The campus map. One still screen: 32 lights come on by themselves, once. (Caden, Dec 24: the long one was "a little too much"; it's kept in map-long/.)
-   Without script: the title and the 32 names in columns. With it: .live */
-.um{position:relative;background:var(--uu-ink);color:var(--uu-off)}
-.um-stage{padding:clamp(2.5rem,8svh,5rem) var(--edge)}
-.um canvas,.um-now{display:none}
-.un .um-head{font-size:min(9.6vw,9rem);line-height:.9;letter-spacing:-.02em;word-spacing:.07em;white-space:nowrap}
-.um ol{list-style:none;margin:2rem 0 0;padding:0;columns:9rem;font:500 1rem/1.9 var(--sans);letter-spacing:0}
+/* The campus section: 32 names, big, and a small still map whose lights come on with them, once. (Caden, Dec 24, on the calm map: "hard to get the actual college names".)
+   Without script: the title and the names, all white. With it: .live. Earlier versions: map-long/, map-calm/ */
+.um{position:relative;overflow:hidden;background:var(--uu-ink);color:var(--uu-off)}
+.um-stage{padding:1.625rem var(--edge) 2.5rem;--b:28px}
+.um-side,.um ol{position:relative;container-type:inline-size}
+.un .um-head{position:relative;z-index:1;font-size:min(11.35vw,8rem);font-size:13.7cqw;line-height:.8;letter-spacing:-.02em;word-spacing:.07em;white-space:nowrap}
+.um-map{display:none}
+.um ol{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:5%;z-index:1}
+/* a line is 16.8em wide, so the same 14 lines hold at every size */
+.um li{font-size:5.3vw;font-size:calc(100cqw/16.8);font-weight:750;line-height:1.5;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:color .6s}
 .um small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.um button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
-.um button:focus-visible{outline:2px solid var(--uu-gold);outline-offset:2px;border-radius:2px}
-.um button[data-on]{color:var(--uu-gold)}
-.um.live .um-stage{position:relative;height:calc(100svh - var(--bar,4.5rem));min-height:16rem;max-height:62rem;padding:0;overflow:hidden}
-.um.live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.um.ready canvas{opacity:1}
-.um.live .um-head,.um.live .um-now,.um.live .um-stage ol{position:absolute;z-index:1;margin:0}
-.um.live .um-head,.um.live .um-now{pointer-events:none}.um.live:not(.ready) ol{opacity:0;transition:none}
-.um.live .um-now{display:block;opacity:0;transition:opacity .25s}.um[data-pick] .um-now{opacity:1}
-.um-now b{display:block;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-.um-now span{display:block;color:var(--uu-gold);font-weight:400}
-/* computers: the count at the bottom left, every name beside its light, the one you point at at the top left */
-.um.live .um-head{left:var(--edge);bottom:clamp(1.5rem,7.6svh,4rem)}
-.um.live .um-num{display:block;font-size:min(16.6vw,33.4svh,20rem);letter-spacing:-.03em;line-height:.74;margin:0 0 .115em -.035em}
-.um.live .um-word{display:block;font-size:min(3.5vw,7svh,4.2rem);line-height:.74;letter-spacing:-.012em}
-.um.live .um-now{left:var(--edge);top:clamp(1.25rem,7.2svh,4rem)}
-.um.live .um-now b{font-size:min(2.6vw,5.2svh,2.5rem)}.um.live .um-now span{margin-top:.4rem;font-size:1.0625rem}
-.um[data-names=map] ol{inset:0;pointer-events:none;columns:auto;font-size:.8125rem;font-weight:600;line-height:1;opacity:0;transition:opacity .8s}
-.um[data-names=map][data-end] ol{opacity:1}
-.um[data-names=map] li{position:absolute;white-space:nowrap;transform:translateY(-50%);text-shadow:0 0 2px var(--uu-ink),0 0 4px var(--uu-ink),0 0 6px var(--uu-ink)}
-.um[data-names=map] li[data-side=l]{transform:translate(-100%,-50%)}.um[data-names=map] li[data-side=c]{transform:translate(-50%,-50%)}
-.um[data-names=map] button{padding-block:.35rem}.um[data-names=map][data-end] button{pointer-events:auto}
-/* phones, and tablets held upright: the count on top, the map, and the list to tap under it */
-.um[data-names=list] .um-stage{min-height:35.5rem}
-.um[data-names=list] .um-head{left:var(--edge);right:var(--edge);top:1.625rem;bottom:auto;font-size:min(11.35vw,6rem)}
-.um[data-names=list] .um-num,.um[data-names=list] .um-word{display:inline;font-size:inherit;letter-spacing:inherit;line-height:inherit;margin:0}
-.um[data-names=list] .um-stage ol{--row:1.4375rem;left:var(--edge);right:var(--edge);bottom:.75rem;columns:auto;display:grid;grid-auto-flow:column;grid-template:repeat(11,var(--row))/7.8rem 7.1rem 1fr;font-size:.84375rem;line-height:var(--row);white-space:nowrap}
-.um[data-names=list] button{display:block;width:100%;height:var(--row)}
-.um[data-names=list] .um-now{display:flex;align-items:baseline;gap:.625rem;top:auto;bottom:calc(.75rem + 11*1.4375rem + .4rem)}
-.um[data-names=list] .um-now b{font-size:1.1875rem}.um[data-names=list] .um-now span{font-size:.9375rem;margin:0}
-@media (min-width:37.5rem){.um[data-names=list] .um-stage ol{--row:2rem;bottom:2rem;grid-template:repeat(8,var(--row))/repeat(4,1fr);font-size:1.0625rem}.um[data-names=list] .um-now{bottom:18.5rem}}
-/* a phone on its side, or a very low window: the names wait under the map */
-.um[data-names=below]>ol{padding:.5rem var(--edge) 2.5rem;margin:0;columns:9rem;font-size:1rem;line-height:2}
+.um.live .um-map{display:block;position:relative;aspect-ratio:960/580;margin-top:1rem}
+.um canvas{position:absolute;left:calc(-1*var(--b));top:calc(-1*var(--b));width:calc(100% + 2*var(--b));height:calc(100% + 2*var(--b));opacity:0;transition:opacity .6s}.um.ready canvas{opacity:1}
+.um.live ol{margin-top:.75rem}
+.um.live li{color:#8B8C89}.um.live li[data-lit]{color:var(--uu-off)}.um.live li[data-on]{color:var(--uu-gold);transition-duration:.2s}
+/* wider than a phone: the map on the left, the names on the right, one screen */
+@media (min-width:43.75rem){
+  .um-stage{display:grid;--fs:clamp(1.125rem,min(2.15vw,(100svh - var(--bar,4.5rem) - 5.5rem)/20.3),2.75rem);grid-template-columns:minmax(0,1fr) calc(16.8*var(--fs));column-gap:clamp(2rem,5vw,5rem);align-items:center;padding-block:2.75rem;min-height:min(calc(100svh - var(--bar,4.5rem)),62rem)}
+  .um ol,.um.live ol{margin:0}
+  .um li{line-height:1.45}
+  .um.live .um-map{margin-top:clamp(1.25rem,4svh,2.5rem)}
+}
 @media (prefers-reduced-motion:reduce){.um *{transition:none!important}}
