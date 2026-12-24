@@ -1,20 +1,7 @@
 [
  {
-  "name": "mapfix",
-  "device": "small",
-  "ref": "98c697786b0c5d21ed9b51628ff8798f8f92b9bd",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "fix": "map"
- },
- {
-  "name": "mapsideagain",
-  "device": "small",
+  "name": "mapsidenormal",
+  "device": "normal",
   "side": true,
   "ref": "98c697786b0c5d21ed9b51628ff8798f8f92b9bd",
   "site": "site/chad-prewett",

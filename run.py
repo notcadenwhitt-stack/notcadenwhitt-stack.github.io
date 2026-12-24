@@ -194,14 +194,14 @@ def cmap(p, d, n):
     js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().bottom-innerHeight,behavior:'instant'})"); time.sleep(1); note(d, 'lit-end', n, ST)
     d['names'] = []
     for i in range(32):
-        if JOB.get('side'): js("const r=document.querySelectorAll('.um ol button')[arguments[0]].getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.7); M.OFF[1] = M.size()['height'] - js('return innerHeight')
+        if JOB.get('side'): js("const r=document.querySelectorAll('.um ol button')[arguments[0]].getBoundingClientRect();if(r.top<80||r.bottom>innerHeight-40)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.7); M.OFF[:] = js('return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]', M.size()['width'], M.size()['height'])
         r = js("const b=document.querySelectorAll('.um ol button')[arguments[0]],r=b.getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect().bottom;return[r.top,r.bottom,innerHeight,t,b.textContent]", i)
         k = tap('.um ol button', i, scroll=not JOB.get('side') and not (r[0] > r[3] + 4 and r[1] < r[2] - 60)); time.sleep(.45); x = cst(); d['names'].append([i, r[4], x['pick'], x['now'], k['w'], k['h'], k['clear'], x['stage'][0]])
         if i in (0, 9, 18, 27, 31): shot(n + 'name%02d' % i)
     bad = [q for q in d['names'] if q[0] != q[2] or q[1].split('  ')[0].split(' 20')[0].rsplit(' ', 1)[0].lower() not in q[3].lower()]; print('   names wrong', bad, flush=True)
     d['lights'] = []; js("const s=document.querySelector('.um-stage');scrollTo({top:scrollY+s.getBoundingClientRect().top-document.querySelector('.top').getBoundingClientRect().bottom,behavior:'instant'})"); time.sleep(1.2)
     for i in (0, 27, 28, 14, 16):
-        if JOB.get('side'): M.OFF[1] = M.size()['height'] - js('return innerHeight')
+        if JOB.get('side'): M.OFF[:] = js('return [(arguments[0]-innerWidth)/2,arguments[1]-innerHeight]', M.size()['width'], M.size()['height'])
         q = js("return import(location.pathname+'map/campus-core.js?v=cbd93b97').then(M=>{const s=document.querySelector('.um'),r=s.querySelector('.um-stage').getBoundingClientRect(),h=s.querySelector('.um-head').getBoundingClientRect(),o=s.querySelector('ol').getBoundingClientRect(),F=s.dataset.names==='list'?M.frame(r.width,r.height,'list',h.bottom-r.top+12,o.top-r.top-30):M.frame(r.width,r.height,'map'),c=M.colleges[arguments[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
         M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); d['lights'].append([q, cst()['now']]); shot(n + 'light%02d' % i)
     print('   lights', d['lights'], flush=True)
