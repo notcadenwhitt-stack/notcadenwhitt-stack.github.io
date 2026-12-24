@@ -4,7 +4,7 @@
 .un{--uu-ink:#121417;--uu-off:#F2F2EE;--uu-gold:#C3A158;--uu-grey:#55585A;font-family:"Unite",var(--sans);font-weight:400;letter-spacing:-.01em;color:var(--uu-ink)}
 .un h1,.un h2{font-family:"Unite",var(--sans);font-weight:750;line-height:1;letter-spacing:-.012em;text-transform:uppercase}
 .un h2{font-size:clamp(1.625rem,1.1rem + 2.15vw,3.25rem);line-height:1.04}
-.un .in{width:100%;max-width:calc(var(--max) + 2*var(--edge));margin-inline:auto;padding-inline:var(--edge)}
+.un .in{width:100%;padding-inline:var(--edge)}
 .un-off{background:var(--uu-off)}
 .un-ink{background:var(--uu-ink);color:var(--uu-off)}
 
@@ -14,7 +14,7 @@
 .un-open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,20,23,0) 34%,rgba(18,20,23,.62) 62%,rgba(18,20,23,.94) 88%),linear-gradient(250deg,rgba(18,20,23,.66),rgba(18,20,23,0) 34%)}
 .un-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
 .un-words{position:absolute;inset:auto 0 clamp(2rem,6.4svh,4.5rem)}
-.un-open h1{font-size:min(7.7vw,6.9rem);white-space:nowrap}
+.un-open h1{font-size:min(7.7vw,15svh);white-space:nowrap}
 .un-open .lead{margin-top:var(--s5);max-width:41rem;text-wrap:balance}
 
 /* The first night */

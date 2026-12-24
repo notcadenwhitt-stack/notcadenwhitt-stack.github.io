@@ -62,25 +62,95 @@
   @media (hover:hover){.roll .wh-list li:not(.at) h3:hover{color:rgba(255,255,255,.85)}}
 }
 
-/* Level Up: the photo opens from a framed picture to the full screen */
-.lift{--o:1;background:var(--paper)}
-.lift-in{position:relative;isolation:isolate;display:block;height:100svh;min-height:36rem;overflow:hidden;color:#fff;text-decoration:none;background:var(--night);clip-path:inset(0 calc((1 - var(--o))*9vw) 0 round calc((1 - var(--o))*12px))}
-.lift-in>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(calc(1.12 - var(--o)*.1))}
-.lift-in::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,24,29,.1) 30%,rgba(5,24,29,.88))}
-.lift-t{position:absolute;inset:auto var(--edge) 9svh;display:flex;align-items:end;justify-content:space-between;gap:var(--s7)}
-.lift h2{font-size:clamp(4rem,13vw,13rem);line-height:.86;letter-spacing:-.045em;white-space:nowrap}
-.lift-t>div{display:grid;gap:var(--s4);max-width:21rem;font-size:var(--t-lead);line-height:1.4}
-.lift-t p{text-wrap:balance}
-.lift-t b{display:block;font-weight:var(--w-strong)}
-@media (hover:hover){.lift-in:hover .go,.fb:hover p{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:3px}.lift-in>img{transition:scale 1.2s var(--ease)}.lift-in:hover>img{scale:1.02}}
+/* Level Up, home: its own brand, measured from levelupmensconference.com. Steel grey, the real chrome logo, Anton, Oswald, Inter.
+   It lands and holds. Light climbs the logo from its base to the arrow tip, the photo comes up behind it, then the line steps up one phrase at a time.
+   Everything is already in place without the script. */
+@font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@property --lu-m{syntax:"<number>";inherits:false;initial-value:130}
+.lift{--lu-bg:#121214;--lu-silver:#d8d8df;--lu-text:#f4f4f7;--lu-orange:#f26b2a;--s:0;position:relative;overflow:clip;background:var(--lu-bg);color:var(--lu-text);height:calc(100svh - 4.5rem + 55svh);min-height:calc(31rem + 55svh)}
+.lu-in{position:sticky;top:4.5rem;isolation:isolate;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:calc(100svh - 4.5rem);min-height:31rem;padding:0 var(--edge) 5.5svh}
+/* the grey and the photo run on up behind the menu, so nothing shows a seam when the menu slides away */
+.lu-in::before{content:"";position:absolute;z-index:-2;inset:-4.5rem 0 0;background:linear-gradient(118deg,#36363a 0,#222225 34%,var(--lu-bg) 62%)}
+.lu-photo{position:absolute;z-index:-1;top:-4.5rem;right:0;width:min(60vw,66rem);height:calc(86% + 4.5rem);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.6) 32%,#000 50%),linear-gradient(#000 52%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 14%,rgba(0,0,0,.6) 32%,#000 50%),linear-gradient(#000 52%,transparent 98%);mask-composite:intersect}
+.lu-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 27%;transform:scale(calc(1 + var(--s)*.035));transform-origin:60% 40%}
+.lu-logo{position:relative;align-self:center;justify-self:start;height:min(52svh,30rem);aspect-ratio:640/650;margin-left:-.85rem}
+.lu-logo>*{position:absolute;inset:0;width:100%;height:100%}
+.lu-dim{filter:brightness(.2)}
+.lu-lit{--lu-m:130;-webkit-mask-image:linear-gradient(31deg,#000 calc(var(--lu-m)*1% - 20%),transparent calc(var(--lu-m)*1%));mask-image:linear-gradient(31deg,#000 calc(var(--lu-m)*1% - 20%),transparent calc(var(--lu-m)*1%))}
+.lu-run{--lu-m:130;-webkit-mask:url(img/lu-logo.webp) center/100% 100% no-repeat;mask:url(img/lu-logo.webp) center/100% 100% no-repeat;background:linear-gradient(31deg,rgba(255,255,255,0) calc(var(--lu-m)*1% - 26%),rgba(255,255,255,.95) calc(var(--lu-m)*1% - 11%),rgba(255,255,255,0) calc(var(--lu-m)*1% - 2%))}
+.lu-say{display:flex;gap:0 .26em;font-family:"Anton",Impact,sans-serif;font-size:min(calc((100vw - 2*var(--edge))/13.2),14svh);line-height:1.14;text-transform:uppercase;white-space:nowrap}
+.lu-say span{display:block;overflow:hidden}
+.lu-say b{display:block;font-weight:400;padding-right:.04em;background:linear-gradient(160deg,#fff 0,#d2d2d9 34%,#8d8d97 74.5%,#efeff4 86%,#e9e9ef 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lu-foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--s7);margin-top:min(1.9svh,1.25rem);font-family:"Inter",Arial,sans-serif;font-size:var(--t-lead);line-height:1.4}
+.lu-when{padding-left:var(--s5);border-left:2px solid var(--lu-orange);font-size:1rem;line-height:1.45}
+.lu-when b{display:block;font:600 1.0625rem/1.4 "Oswald",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.lu-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 var(--s5);border-radius:var(--r);background:linear-gradient(180deg,#fff,#c9c9d1);color:#121214;font:600 1rem/1 "Oswald",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform var(--quick) var(--ease),filter var(--quick) var(--ease)}
+.lu-btn:active{transform:translateY(1px)}
+.lift :focus-visible{outline-color:#fff}
+@media (hover:hover){.lu-btn:hover{filter:brightness(1.12)}}
+/* before it lands, then the one time it plays */
+.lift.lu-wait .lu-photo img{opacity:.14}
+.lift.lu-wait .lu-lit,.lift.lu-wait .lu-run{--lu-m:0}
+.lift.lu-wait .lu-say b{transform:translateY(108%)}
+.lift.lu-wait .lu-foot>*{opacity:0}
+.lift.lu-play .lu-photo img{animation:lu-clear 2.3s .25s cubic-bezier(.3,.1,.2,1) both}
+.lift.lu-play .lu-logo{animation:lu-climb 1.5s cubic-bezier(.2,.7,.2,1) both}
+.lift.lu-play .lu-lit,.lift.lu-play .lu-run{animation:lu-light 1.5s .1s cubic-bezier(.45,.05,.35,1) both}
+.lift.lu-play .lu-say b{animation:lu-step .62s cubic-bezier(.2,.8,.2,1) both}
+.lift.lu-play .lu-say span:nth-child(1) b{animation-delay:1.05s}.lift.lu-play .lu-say span:nth-child(2) b{animation-delay:1.33s}.lift.lu-play .lu-say span:nth-child(3) b{animation-delay:1.61s}
+.lift.lu-play .lu-foot>*{animation:lu-in .5s 2.05s ease-out both}
+@keyframes lu-clear{from{opacity:.14}to{opacity:1}}
+@keyframes lu-climb{from{transform:translate(-1.5rem,2.5rem)}to{transform:none}}
+@keyframes lu-light{from{--lu-m:0}to{--lu-m:130}}
+@keyframes lu-step{from{transform:translateY(108%)}to{transform:none}}
+@keyframes lu-in{from{opacity:0}to{opacity:1}}
+/* phones and squarer screens: photo on top, logo over its foot, the line stacked */
+@media (max-width:59.99rem){
+  .lift{height:calc(100svh - 4.5rem + 30svh);min-height:calc(37rem + 30svh)}
+  .lu-in{min-height:37rem;padding-bottom:max(3.5svh,1.25rem)}
+  .lu-in::before{background:linear-gradient(170deg,#2b2b2f 0,#1c1c1f 45%,var(--lu-bg) 100%)}
+  .lu-photo{width:100%;height:calc(58% + 4.5rem);-webkit-mask:linear-gradient(#000 45%,transparent 98%);mask:linear-gradient(#000 45%,transparent 98%)}
+  .lu-logo{align-self:end;height:min(25svh,50vw);margin-bottom:.5rem}
+  .lu-say{display:block;font-size:min(calc((100vw - 2*var(--edge))/4.9),9svh);line-height:1.12}
+  .lu-foot{grid-template-columns:minmax(0,1fr);gap:var(--s3);margin-top:var(--s2);font-size:1.0625rem}
+  .lu-btn{min-height:3.5rem;margin-top:var(--s1)}
+}
+@media (max-width:59.99rem) and (max-height:49.99rem){.lu-what{display:none}}
+@media (min-width:40rem) and (max-width:59.99rem){.lu-photo img{object-position:50% 39%}.lu-btn{justify-self:start;padding-inline:var(--s6)}}
+@media (prefers-reduced-motion:reduce){.lift{height:auto;min-height:0}}
+@media (hover:hover){.fb:hover p{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:3px}}
 
-/* UniteUS: one sentence that lights up word by word as you scroll */
-.pondnight{padding-block:clamp(5rem,15svh,9rem)}
-.pondnight .wide{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s7);align-items:end}
-.pondnight h2{max-width:8.7em;font-size:clamp(3rem,.5rem + 6.5vw,8rem);line-height:1.04;letter-spacing:-.04em}
-.lit i{font-style:normal;opacity:calc(.16 + .84*var(--w,1));transition:opacity 180ms linear}
-.pn-t{display:grid;gap:var(--s5);justify-items:start;padding-bottom:1.25rem}
-.pn-t .lead{max-width:23rem}
+/* UniteUS, in its own colors and type. It lands with the house lights up on the whole arena, then they go down on everybody but about 200 */
+@font-face{font-family:"Unite";src:url(fonts/mona-sans-wide.woff2) format("woff2");font-weight:300 800;font-display:swap}
+.uu{--uu-ink:#121417;--uu-off:#F2F2EE;--hh:calc(100svh - 4.5rem);position:relative;height:calc(var(--hh) + 72svh);background:var(--uu-ink)}
+.uu-in{--b:1;position:sticky;top:4.5rem;height:var(--hh);min-height:26rem;overflow:hidden;isolation:isolate;background:var(--uu-ink);color:var(--uu-off)}
+.uu-pic,.uu canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.uu-pic{object-fit:cover;object-position:60% 68%}
+.uu canvas{opacity:0}.uu canvas.on{opacity:1}
+/* only without the live lights: shade behind the words */
+.uu-in::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,20,23,.72),rgba(18,20,23,0) 42%,rgba(18,20,23,0) 58%,rgba(18,20,23,.86) 82%)}
+.uu-in.lit::after{display:none}
+.uu-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
+.uu h2{position:absolute;inset:7svh var(--edge) 7svh;display:flex;flex-direction:column;justify-content:space-between;font-family:"Unite",var(--sans);font-weight:750;font-size:min(6vw,11.2svh,7rem);line-height:1;letter-spacing:-.012em;text-transform:uppercase;pointer-events:none}
+.uu h2 span{display:block;white-space:nowrap}
+.uu .uu-b{opacity:var(--b)}
+.uu-more{padding-block:clamp(2.25rem,7svh,4.5rem);background:#F2F2EE;color:#121417}
+.uu-more .wide{display:flex;align-items:center;justify-content:space-between;gap:var(--s7)}
+.uu-more p{max-width:33em;font-family:"Unite",var(--sans);font-weight:350;font-size:clamp(1.125rem,.85rem + .75vw,1.5rem);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.uu-more .link{flex:none;padding-block:var(--s3)}
+@media (max-aspect-ratio:1/1){
+  .uu{height:calc(var(--hh) + 60svh)}
+  .uu-pic{object-position:50% 50%}
+  .uu-in{--lw:clamp(8.5rem,25vw,13rem)}
+  .uu-logo{left:var(--edge);right:auto;top:4svh;width:var(--lw)}
+  .uu h2{inset:calc(4svh + var(--lw)*.26 + 1.5rem) var(--edge) 6svh;font-size:min(8.2vw,4.25rem);line-height:1.02}
+}
+@media (max-width:47.99rem){.uu-more .wide{flex-direction:column;align-items:flex-start;gap:var(--s4)}}
+/* a phone on its side: too short to hold, so the lights go down as it passes */
+@media (max-height:29.99rem){.uu{height:auto}.uu-in{position:relative;top:0;height:26rem}}
+@media (prefers-reduced-motion:reduce){.uu{height:auto}.uu-in{position:relative;top:0}}
 
 /* Facebook */
 .feed{background:var(--glass);padding-block:var(--s8)}
@@ -99,10 +169,6 @@
   .bruce figure{aspect-ratio:1.2}.bruce img{object-position:12% 0}
   .br-t{padding:var(--s6) var(--edge) var(--s8)}
   .wh-foot{flex-direction:column;align-items:stretch;gap:var(--s3)}.wh-foot .btn{min-height:3.5rem}
-  .lift-in{height:88svh}
-  .lift-t{inset:auto var(--edge) var(--s7);display:grid;gap:var(--s5)}
-  .lift h2{font-size:19vw}
-  .pondnight .wide{grid-template-columns:minmax(0,1fr)}
   .feed-grid{grid-template-columns:1fr 1fr}.fb:first-child{grid-column:1/-1}.ph{height:auto;aspect-ratio:3/2}.fb:not(:first-child) .ph{aspect-ratio:4/5}
 }
 @media (max-width:39.99rem){.feed-top{flex-direction:column;align-items:flex-start}.fb:nth-child(2) .ph{aspect-ratio:3/2}.feed-grid{grid-template-columns:minmax(0,1fr)}.fb:first-child{grid-column:auto}.wh-list h3{font-size:clamp(2rem,10vw,2.75rem)}}
