@@ -93,5 +93,13 @@
     "  let down=null,from=[0,0],slide=false;\n  // a finger that starts sideways holds the page still until it lifts, so a crooked slide keeps following\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];from=[q.clientX,q.clientY];slide=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-from[0]),b=Math.abs(q.clientY-from[1]);if(a>6&&a>b)slide=true;if(slide&&e.cancelable)e.preventDefault()},{passive:false});\n"
    ]
   ]
+ },
+ "events": {
+  "campus-map.js": [
+   [
+    "  let from=null,slid=false;\n",
+    "  let from=null,slid=false;\n  let start0=[0,0],hold0=false;\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];start0=[q.clientX,q.clientY];hold0=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-start0[0]),b=Math.abs(q.clientY-start0[1]);if(a>6&&a>b)hold0=true;if(hold0&&e.cancelable)e.preventDefault()},{passive:false});\n"
+   ]
+  ]
  }
 }

@@ -223,6 +223,47 @@ def cmap(p, d, n):
                 except Exception as e: print('turn', w, str(e)[:120], flush=True); time.sleep(4)
             time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, ST)
     d.update(js('return __probe.all()'))
+EV = "()=>{const s=document.querySelector('.um'),q=x=>{const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},P=s.querySelector('.um-pic img[data-on]'),b=[...s.querySelectorAll('ol>li')],X=s.querySelector('.um-shut');return{y:Math.round(scrollY),ih:innerHeight,iw:innerWidth,sec:q(s),map:q(s.querySelector('.um-map')),list:q(s.querySelector('ol')),show:q(s.querySelector('.um-show')),pic:q(s.querySelector('.um-pic')),shut:getComputedStyle(X).display==='none'?null:q(X),open:s.hasAttribute('data-open'),kept:s.hasAttribute('data-kept'),name:s.querySelector('.um-name').textContent,where:s.querySelector('.um-where').textContent,when:s.querySelector('.um-when').textContent,nameR:q(s.querySelector('.um-name')),nameSW:s.querySelector('.um-name').scrollWidth,photo:P?P.src.split('/').pop().split('?')[0]:null,none:s.querySelector('.um-pic').hasAttribute('data-none'),head:s.querySelector('.um-head').textContent,lit:b.filter(x=>x.hasAttribute('data-lit')).length,pick:b.findIndex(x=>x.hasAttribute('data-on')),fs:getComputedStyle(b[0]).fontSize,n:b.length,bar:document.querySelector('.top').getBoundingClientRect().bottom|0}}"
+def ev(): return js('return (' + EV + ')()')
+def evmap(p, d, n):
+    """The events map: plays once, every name opens its photo and the X brings the names back, dots tap, a finger slides."""
+    go(PATH[p]); time.sleep(4); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-innerHeight*1.02,behavior:'instant'})"); time.sleep(3); note(d, 'before', n, EV)
+    with Film(n + 'plays'):
+        for _ in range(9):
+            swipe(.2, ms=400, hold=250); time.sleep(.3)
+            if ev()['lit'] > 0: break
+        a = ev(); swipe(.14, ms=350); b = ev(); swipe(.14, up=False, ms=350); time.sleep(.3); c = ev(); d['free'] = [a, b, c]; time.sleep(6)
+    js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-document.querySelector('.top').offsetHeight,behavior:'instant'})"); time.sleep(1); note(d, 'top', n, EV)
+    d['names'] = []
+    for i in range(0, ev()['n'], JOB.get('every', 1)):
+        js("const r=document.querySelectorAll('.um ol>li')[arguments[0]].getBoundingClientRect();if(r.top<100||r.bottom>innerHeight-70)scrollTo({top:scrollY+r.top-innerHeight*.45,behavior:'instant'})", i); time.sleep(.5); edge()
+        t = js("const l=document.querySelectorAll('.um ol>li')[arguments[0]];return[l.querySelector('button').firstChild.data,l.querySelector('small').textContent]", i); y0 = ev()['y']
+        k = tap('.um ol>li button', i, scroll=False); time.sleep(1); x = ev()
+        if i % 6 == 0: shot(n + 'name%02d' % i)
+        edge(); z = tap('.um-shut', scroll=False) if x['shut'] else None; time.sleep(.5); w = ev(); d['names'].append([i, t, x, z, dict(open=w['open'], y=w['y'], y0=y0)])
+        if w['open']: js("document.querySelector('.um-shut').click()")
+    print('   wrong', [(q[1], q[2]['name'], q[2]['open'], q[4]) for q in d['names'] if q[1][0] != q[2]['name'] or not q[2]['open'] or q[4]['open']], flush=True)
+    js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge(); d['dots'] = []
+    PT = "const q0='?v='+[...document.scripts].map(x=>x.src).find(x=>x.includes('uniteus-page.js')).split('v=')[1];return import(location.pathname+'map/campus-core.js'+q0).then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
+    for i in (0, 7, 14, 21, 28, 35):
+        q = js(PT, i); M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(1); x = ev(); shot(n + 'dot%02d' % i); d['dots'].append([q[2], x['name'], x['open'], x['kept']])
+    M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.8); d['again'] = ev()['open']
+    if d['again']: js("document.querySelector('.um-shut').click()")
+    print('   dots', d['dots'], 'same dot again leaves it open:', d['again'], flush=True)
+    r = js("const r=document.querySelector('.um-map canvas').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]"); mid = r[1] + (r[3] - r[1]) * .55; d['slide'] = [ev()]
+    js("const s=document.querySelector('.um'),L=window.__s=[];let l='';const f=()=>{const v=[scrollY|0,s.querySelector('.um-name').textContent,s.hasAttribute('data-open')],k=v.join();if(k!==l){l=k;L.push([Date.now()%1e6,...v])}requestAnimationFrame(f)};f()")
+    with Film(n + 'slide'):
+        M.drag(r[0] + (r[2] - r[0]) * .15 + M.OFF[0], mid + M.OFF[1], r[2] - 40 + M.OFF[0], mid + M.OFF[1] - 25, ms=3500, hold=600); time.sleep(1.2); d['slide'].append(ev()); shot(n + 'slid')
+        M.drag(r[2] - 60 + M.OFF[0], mid + M.OFF[1], r[0] + 60 + M.OFF[0], mid + M.OFF[1] + 30, ms=3000, hold=600); time.sleep(1.2); d['slide'].append(ev())
+        d['slid'] = js('return __s'); M.drag((r[0] + r[2]) / 2 + M.OFF[0], mid + M.OFF[1], (r[0] + r[2]) / 2 + 8 + M.OFF[0], mid - 160 + M.OFF[1], ms=500, hold=200); time.sleep(1.2); d['slide'].append(ev())
+    print('   slide', d['slid'], [(q['y'], q['name'], q['open'], q['kept']) for q in d['slide']], flush=True)
+    if not JOB.get('side'):
+        for k, o in (('turned', 'LANDSCAPE'), ('turned-back', 'PORTRAIT')):
+            for w in range(3):
+                try: M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); break
+                except Exception as e: print('turn', w, str(e)[:120], flush=True); time.sleep(4)
+            time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, EV)
+    d.update(js('return __probe.all()'))
 def sect(p, d, n):
     """Level Up's one-line section: into view, a thumb-length at a time."""
     go(PATH[p]); time.sleep(3); js("const x=document.querySelector('.lu-what');scrollTo({top:scrollY+x.getBoundingClientRect().top-innerHeight*.95,behavior:'instant'})"); time.sleep(1)
@@ -250,7 +291,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -263,7 +304,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        if (mode == 'cmap') != (p.partition(':')[0] == 'map'): continue
+        if (mode in ('cmap', 'evmap')) != (p.partition(':')[0] == 'map'): continue
         if mode == 'mirrors' and not p.startswith('home'): continue
         t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side', 'walk') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
