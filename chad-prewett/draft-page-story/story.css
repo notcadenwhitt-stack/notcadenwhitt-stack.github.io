@@ -61,6 +61,7 @@
   .j-scene{grid-template-columns:minmax(0,1fr)}.j-cut,.j-a,.j-b{grid-column:1;grid-row:auto}.j-cut{-webkit-mask:none;mask:none}.j-a{padding:var(--s6) var(--edge) 0}.j-b{padding:var(--s7) var(--edge)}
 }
 @media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say .say-t .link{font-size:.875rem}.say-clock{font-size:2rem}}
+@media (max-width:22.6rem){.say-clock{font-size:1.625rem}.j-glass p{text-wrap:balance}}
 /* A phone held sideways: the mirror takes the whole first screen and the clip strip comes after it, so the note can be read */
 @media (max-width:59.99rem) and (max-height:32rem) and (min-aspect-ratio:1/1){
   .j-mirror{min-height:0;grid-template-rows:auto auto}.j-glass{min-height:max(15rem,calc(100vh - 4.5rem));min-height:max(15rem,calc(100svh - 4.5rem))}

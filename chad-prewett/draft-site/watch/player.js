@@ -41,7 +41,7 @@ function move(change,from){const old=where(),h=box.offsetHeight,bg=from!=null&&n
 function open(i){if(i===n){live||play();return}
   stop();move(()=>{n=i;e=E[i];pos=shown=e.start;
   const im=q('.dk-art img'),nu=rows[i].querySelector('img').cloneNode();nu.loading='eager';nu.decoding='sync';im.replaceWith(nu); // the row's own picture, already loaded, so the wrong cover never shows
-  q('.dk-show').firstChild.data=e.show;q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
+  q('.dk-show').firstChild.data=e.show+' ';q('.dk-show span').textContent=e.when;q('.dk-t h3').textContent=e.title;q('.dk-line').textContent=e.line;q('.dk-clock span').textContent='of '+fmt(e.len);
   const o=q('.dk-out');o.href=e.link;o.textContent='Open in '+e.site;tape.setAttribute('aria-valuemax',e.len|0);rate.hidden=!e.audio;
   rows.forEach((r,k)=>r.parentNode.classList.toggle('open',k===i));list.classList.add('on');wrap.hidden=false;q('.dk-spot').hidden=!!e.audio;marks();size()},i);
   q('.dk-play').focus({preventScroll:true});play()}
@@ -65,11 +65,11 @@ function glide(){tick()}
 let drag=null;tape.addEventListener('pointerdown',v=>{drag={x:v.clientX,t:shown};tape.setPointerCapture(v.pointerId);tape.classList.add('drag')});
 tape.addEventListener('pointermove',v=>{if(!drag)return;cancelAnimationFrame(raf);shown=pos=Math.min(e.len-1,Math.max(0,drag.t-(v.clientX-drag.x)/PX()));paint()});
 const drop=v=>{if(!drag)return;const moved=Math.abs(v.clientX-drag.x)>4,r=tape.getBoundingClientRect(),mid=W*(W<700?.28:.3);const t=moved?pos:drag.t+(v.clientX-r.left-mid)/PX();drag=null;tape.classList.remove('drag');v.type==='pointerup'?jump(t):jump(pos)};tape.addEventListener('pointerup',drop);tape.addEventListener('pointercancel',drop);
-tape.addEventListener('keydown',v=>{const k={ArrowLeft:-5,ArrowRight:5,PageDown:-60,PageUp:60}[v.key];if(k){v.preventDefault();jump(pos+k)}else if(v.key==='Home'){v.preventDefault();jump(0)}});
+tape.addEventListener('keydown',v=>{const k={ArrowLeft:-5,ArrowRight:5,ArrowDown:-5,ArrowUp:5,PageDown:-60,PageUp:60}[v.key];if(k){v.preventDefault();jump(pos+k)}else if(v.key==='Home'||v.key==='End'){v.preventDefault();jump(v.key==='End'?e.len:0)}});
 q('.dk-play').onclick=()=>live||want&&!deck.classList.contains('lost')?pause():play();
 S.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>jump(pos+ +b.dataset.skip));
-rate.onclick=()=>{speed=speed===1?1.25:speed===1.25?1.5:speed===1.5?2:1;rate.textContent=speed+'x';rate.setAttribute('aria-label','Speed, '+speed+' times');eng&&eng.rate(speed)};
-rows.forEach((r,i)=>{r.setAttribute('role','button');r.setAttribute('aria-label','Play '+E[i].title+', '+E[i].show);r.onclick=v=>{v.preventDefault();open(i)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
+rate.onclick=()=>{speed=speed===1?1.25:speed===1.25?1.5:speed===1.5?2:1;rate.textContent=speed+'x';rate.setAttribute('aria-label',speed+'x speed');eng&&eng.rate(speed)};
+rows.forEach((r,i)=>{r.setAttribute('role','button');r.insertAdjacentHTML('afterbegin','<span class="sr">Play </span>');r.onclick=v=>{v.preventDefault();open(i)};r.onkeydown=v=>{if(v.key===' '){v.preventDefault();r.click()}}});
 q('.dk-x').onclick=close;deck.addEventListener('keydown',v=>{if(v.key==='Escape')close()});
 // only one thing plays at a time, across every player and video on the page
 document.addEventListener('oneplays',v=>{if(v.detail!==S&&(live||want))pause()});

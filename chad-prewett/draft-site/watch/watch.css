@@ -66,3 +66,5 @@
 }
 @media (min-width:36rem) and (max-width:59.99rem){.cine{padding-top:var(--s5)}.cv-screen{margin-inline:0}.cv-screen,.cv-pic,.cv-pic img,.cv-frame,.cv-frame>*,.cv-frame iframe{border-radius:var(--r)}}
 @media (prefers-reduced-motion:reduce){.cv-busy .cv-go svg{animation:none}.cv-line p,.cv-clock{transition:none}}
+
+@media (max-width:59.99rem){:not(.cv-live)>*>.cv-line .cv-clock,:not(.cv-live)>.cv-line .cv-clock{display:none}.cv-live .cv-line .cv-clock{display:flex}}

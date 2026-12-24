@@ -52,7 +52,7 @@
 }
 
 /* Chad there: his color photo fills the window under the menu. The stage behind him is black, so the photo runs into black on the left and the words sit there, clear of him */
-.lu-chad{overflow:hidden;scroll-margin-top:4.5rem;background:#040405;color:#fff;height:calc(100svh - 4.5rem);min-height:28rem;max-height:66rem}
+.lu-chad{overflow:hidden;background:#040405;color:#fff;height:calc(100svh - 4.5rem);min-height:28rem;max-height:66rem}
 .lu-him{position:absolute;top:0;right:0;width:82%;height:100%;object-fit:cover;object-position:50% 4%}
 .lu-chad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040405 18%,rgba(4,4,5,.82) 32%,rgba(4,4,5,.3) 44%,rgba(4,4,5,0) 52%)}
 .lu-chad .lu-in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(2.5rem,9svh,6rem)}
