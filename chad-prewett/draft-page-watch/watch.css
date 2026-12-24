@@ -1,0 +1,65 @@
+/* Watch and listen. The big screen: the video you pick swaps up into it and the others line up under it, the same move as the podcast player. */
+@font-face{font-family:"Geist Mono";src:url(../fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.cine{--mono:"Geist Mono",ui-monospace,Menlo,monospace;--pad:clamp(1.5rem,4.6svh,3.5rem);--row:clamp(5rem,11svh,7rem);
+  --sh:calc(100svh - 4.5rem - var(--pad)*2 - var(--s5) - var(--row));padding-block:var(--pad);overflow-anchor:none}
+@media (min-width:60rem){.cine{display:grid;align-items:center;min-height:calc(100svh - 4.5rem)}}
+.cv{display:grid;grid-template-columns:min(100% - 21.5rem,max(30rem,calc(var(--sh)*16/9))) minmax(0,1fr);gap:var(--s6)}
+.cv-screen{position:relative;aspect-ratio:16/9;align-self:start;border-radius:var(--r);background:var(--night)}
+.cv-pic,.cv-pic img,.cv-frame,.cv-frame>*,.cv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:var(--r)}
+.cv-pic{overflow:hidden}.cv-pic img{object-fit:cover}
+.cv-frame{overflow:hidden;background:#000;opacity:0;pointer-events:none}.cv-ready .cv-frame{opacity:1;pointer-events:auto}
+.cv-go{position:absolute;inset:0;display:grid;place-items:end start;padding:var(--s5);border-radius:var(--r)}
+.cv-go span{display:grid;place-items:center;width:5.5rem;height:4rem;border-radius:var(--r);background:var(--barn);transition:background var(--quick)}
+.cv-go svg{width:2rem;height:2rem;fill:#fff}
+.cv-busy .cv-go svg{animation:cvb 900ms ease-in-out infinite alternate}@keyframes cvb{to{opacity:.35}}
+@media (hover:hover){.cv-go:hover span{background:var(--barn-deep)}}
+.cv-go:active span{transform:translateY(1px)}
+.cv-side{display:flex;flex-direction:column;min-width:0}
+.cv-show{font-weight:var(--w-strong)}.cv-show span{margin-left:var(--s3);white-space:nowrap;color:var(--mist);font-weight:400}
+.cv-side h2{margin-top:var(--s2);font-size:clamp(1.625rem,.7rem + 1.55vw,2.625rem);line-height:1.08}
+.cv-line{display:grid;margin-top:var(--s3)}.cv-line>*{grid-area:1/1}
+.cv-line p{color:var(--mist);line-height:1.45;text-wrap:balance;transition:opacity 240ms}
+.cv-clock{align-self:center;display:flex;align-items:baseline;gap:var(--s3);font-family:var(--mono);font-variant-numeric:tabular-nums;opacity:0;transition:opacity 240ms}
+.cv-clock b{font-weight:400;font-size:clamp(2.75rem,4.2vw,4rem);line-height:1;letter-spacing:-.06em}
+.cv-clock span{color:var(--mist);font-size:1rem}
+.cv-live .cv-line p{opacity:0}.cv-live .cv-clock{opacity:1}
+.cv-m{margin-top:auto;padding-top:var(--s3)}
+.cv-m li{border-top:1px solid var(--line-pond)}
+.cv-m button{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:var(--s2);align-items:center;width:100%;min-height:clamp(2.375rem,5.4svh,3.25rem);padding:var(--s1) 0;border:0;background:none;color:#fff;text-align:left;font-size:1rem;line-height:1.25;cursor:pointer}
+.cv-m b{font-family:var(--mono);font-weight:400;font-size:.9375rem;color:var(--mist);font-variant-numeric:tabular-nums}
+.cv-m .now{color:var(--lamp)}.cv-m .now b{color:var(--lamp)}
+@media (hover:hover){.cv-m button:hover span{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.25em}}
+.cv-say{z-index:1}.cv-say:empty{display:none}.cv-lost .cv-line p:not(.cv-say){opacity:0}
+.cv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
+.cv-row .cur{display:none}
+.cr{display:grid;grid-template-columns:min(36%,calc(var(--row)*1.5)) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:0 var(--s3);align-items:center;height:var(--row);color:#fff;text-decoration:none}
+.cr-i{grid-row:1/3;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}.cr-i img{width:100%;height:100%;object-fit:cover}
+.cr-t{align-self:end;font-family:var(--serif);font-weight:var(--w-head);font-size:1.0625rem;line-height:1.15;letter-spacing:-.01em}
+.cr-s{align-self:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:2px;color:var(--mist);font-size:.9375rem;line-height:1.3}
+@media (hover:hover){.cr:hover .cr-t{text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:2px;text-underline-offset:.2em}}
+.cv-pic,.cv-side h2,.cr-i,.cr-t{transform-origin:0 0}
+
+/* The podcasts here sit on white. The player that opens is the same dark one as on home */
+.listen.on-paper{--line-pond:var(--line);background:var(--paper)}
+.on-paper .deck{--line-pond:#2A4B51;color:#fff}
+.on-paper .deck .link{color:#fff;text-decoration-color:var(--barn)}
+.on-paper .deck :focus-visible{outline-color:var(--lamp)}
+.on-paper .tr{color:var(--ink)}.on-paper .tr-s span,.on-paper .tr-d,.on-paper .tr-n{color:var(--steel)}
+.on-paper .tr-p{box-shadow:inset 0 0 0 1px var(--line-field)}.on-paper .tr-p svg{fill:var(--ink)}
+.on-paper .tr-a{box-shadow:0 0 0 1px var(--line)}
+@media (hover:hover){.on-paper .tr:hover{background:var(--glass)}.on-paper .tr:hover .tr-n{color:var(--ink)}.on-paper .tr:hover .tr-p svg{fill:#fff}
+  .on-paper .on .tr:hover{background:var(--glass);box-shadow:inset 0 0 0 1px var(--steel)}}
+
+@media (max-width:59.99rem){
+  .cine{--pad:0rem;--row:auto;padding-bottom:var(--s7)}
+  .cv{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .cv-screen{margin-inline:calc(var(--edge)*-1)}.cv-screen,.cv-pic,.cv-pic img,.cv-frame,.cv-frame>*,.cv-frame iframe{border-radius:0}
+  .cv-go{padding:var(--s4) var(--edge)}.cv-go span{width:4.5rem;height:3.25rem}
+  .cv-side h2{font-size:1.75rem}
+  .cv-m{margin-top:var(--s3)}.cv-m button{min-height:3rem;font-size:1.0625rem}
+  .cv-row{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s6);border-top:1px solid var(--line-pond)}
+  .cv-row li{border-bottom:1px solid var(--line-pond)}
+  .cr{grid-template-columns:8rem minmax(0,1fr);padding-block:var(--s3)}.cr-t{font-size:1.125rem}
+}
+@media (min-width:36rem) and (max-width:59.99rem){.cine{padding-top:var(--s5)}.cv-screen{margin-inline:0}.cv-screen,.cv-pic,.cv-pic img,.cv-frame,.cv-frame>*,.cv-frame iframe{border-radius:var(--r)}}
+@media (prefers-reduced-motion:reduce){.cv-busy .cv-go svg{animation:none}.cv-line p,.cv-clock{transition:none}}
