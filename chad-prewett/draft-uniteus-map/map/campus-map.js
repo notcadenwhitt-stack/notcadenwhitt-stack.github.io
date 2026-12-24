@@ -1,51 +1,72 @@
-/* The campus section. The 32 names are real text; each goes from grey to white as its dot comes on. Then the map holds on to the college closest to the mouse or the finger, and shows its photo.
+/* The events section. The names are real text; each goes from grey to white as its dot comes on. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
+   Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=d4d99884';
-const {N,DONE,lit,colleges}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='2d53b8',GAP=28; // GAP: room around the map, same as --b in the css
+import * as M from './campus-core.js?v=79476d0d';
+const {N,DONE,lit,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='80e3e4',GAP=28; // GAP: room around the map, same as --b in the css
+const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
-  const $=s=>sec.querySelector(s),cv=$('canvas'),c=cv.getContext('2d',{alpha:false}),box=$('.um-map'),card=$('.um-card'),label=$('.um-card b'),num=$('.um-num'),word=$('.um-word'),li=[...sec.querySelectorAll('ol>li')];
-  const back=document.createElement('canvas'),bc=back.getContext('2d',{alpha:false}); // the dots at rest, drawn once
-  let v,edge,t=still.matches?99:-1,last=0,raf=0,on=-1,hand=null,fresh=false,touched=false; // t: seconds since the dots began, -1 before. hand: the mouse or finger, in map units
-  const ring={x:colleges[0][2],y:colleges[0][3],vx:0,vy:0,i:0,a:0,from:null};
+  const $=s=>sec.querySelector(s),map=$('.um-map'),cv=$('.um-map canvas'),c=cv.getContext('2d',{alpha:false}),right=$('.um-right'),show=$('.um-show'),pic=$('.um-pic'),name=$('.um-name'),where=$('.um-where'),when=$('.um-when'),shut=$('.um-shut'),li=[...sec.querySelectorAll('ol>li')];
+  const back=document.createElement('canvas'),bc=back.getContext('2d',{alpha:false}); // the map at rest, drawn once
+  const b=M.body();let v,t=still.matches?99:-1,last=0,raf=0,on=-1,fresh=false; // t: seconds since the dots began, -1 before
+  let open=false,kept=false,over=false,hush=-1,used=false,wait=0; // open: the photo is up. kept: it was clicked. over: the mouse is on the map. hush: the dot just let go of, quiet until the mouse finds another
 
   // photos
-  const pics=[];
-  const load=i=>{if(!M.photo(i))return Promise.resolve();if(!pics[i]){const p=new Image();p.alt='';p.src=new URL('photos/'+M.photo(i)+'?v='+V,import.meta.url);card.append(p);pics[i]={p,here:false,ready:p.decode().then(()=>{pics[i].here=true}).catch(()=>{pics[i]=null;p.remove();throw 0})}}return pics[i].ready};
-  const ahead=()=>{if(!touched||navigator.connection?.saveData)return;const [x,y]=hand||[ring.x,ring.y];(self.requestIdleCallback||setTimeout)(()=>M.around(x,y,5).forEach(i=>load(i).catch(()=>{})))};
-  function show(i){
-    label.textContent=colleges[i][0];const q=pics[i];card.toggleAttribute('data-none',!M.photo(i));
-    // a photo that's here slides in over the last one. If it still has to load, the last one leaves first, so a photo never sits over another college's name
-    card.toggleAttribute('data-wait',!(q&&q.here));pics.forEach((p,k)=>p&&k!==i&&p.p.removeAttribute('data-on'));if(q?.here)q.p.setAttribute('data-on','');
-    load(i).then(()=>{if(ring.i===i)pics[i]?.p.setAttribute('data-on','')},()=>{if(ring.i===i)card.setAttribute('data-none','')}).then(()=>{measure();go();ahead()})}
+  const pics=[],near=pic.querySelector('canvas');
+  const load=i=>{if(!M.photo(i))return Promise.resolve();if(!pics[i]){const p=new Image(),q=pics[i]={p,here:false};p.alt='';p.src=new URL('photos/'+M.photo(i)+'?v='+V,import.meta.url);pic.append(p);q.ready=p.decode().then(()=>{q.here=true},()=>{pics[i]=null;p.remove();throw 0})}return pics[i].ready};
+  const ahead=()=>{if(!used||navigator.connection?.saveData)return;(self.requestIdleCallback||setTimeout)(()=>M.around(b.i,5).forEach(i=>load(i).catch(()=>{})))};
+  function closeup(i){const w=pic.clientWidth,h=pic.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(!w)return;near.width=w*dpr;near.height=h*dpr;const x=near.getContext('2d'),q={...M.close(w,h,i),dpr};M.base(x,q,99);M.bubble(x,q,{...M.body(),x:events[i][3],y:events[i][4],i,a:1,lock:1})}
+  function picture(i){
+    const none=()=>{closeup(i);pic.setAttribute('data-none','')},q=pics[i];pic.removeAttribute('data-none');
+    // a photo that's here comes in over the last one. If it still has to load, the last one leaves first, so a photo never sits over another name
+    pic.toggleAttribute('data-wait',!q?.here);pics.forEach((p,k)=>p&&k!==i&&p.p.removeAttribute('data-on'));if(q?.here)q.p.setAttribute('data-on','');
+    if(!M.photo(i))none();else load(i).then(()=>{if(b.i===i)pics[i].p.setAttribute('data-on','')},()=>{if(b.i===i)none()}).then(ahead)}
 
-  // which college is held
-  function choose(i){if(i===ring.i&&on>=0)return;ring.i=i;li.forEach((l,k)=>l.toggleAttribute('data-on',k===i));btn.forEach((b,k)=>b.tabIndex=k===i?0:-1);show(i);measure();go()}
-  function follow(e){const r=cv.getBoundingClientRect();hand=[(e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z];if(!touched){touched=true;ahead()}choose(M.closest(...hand,ring.i,t));go()}
-  const let_go=()=>{hand=null;go()};
-  let down=null;
-  cv.addEventListener('pointerdown',e=>down=[e.clientX]);
-  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||down&&Math.abs(e.clientX-down[0])>6)follow(e)});
-  cv.addEventListener('click',e=>{follow(e);if(e.pointerType!=='mouse')let_go()});
-  for(const n of ['pointerleave','pointerup','pointercancel'])cv.addEventListener(n,e=>{down=null;if(n==='pointerleave'||e.pointerType!=='mouse')let_go()});
-  // the names do it too. One stop for the Tab key, then the arrow keys go from name to name
-  const btn=li.map((l,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=i?-1:0;b.append(...l.childNodes);l.append(b);const pick=()=>{touched=true;hand=null;if(M.WHEN[i]<=t)choose(i)};
-    b.addEventListener('focus',pick);b.addEventListener('click',pick);l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&pick());
-    b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();btn[(i+d+N)%N].focus()}});return b});
+  // which one is held, and whether its photo is up
+  function hold(i){if(i===b.i&&on>=0)return;b.i=i;li.forEach((l,k)=>l.toggleAttribute('data-on',k===i));btn.forEach((q,k)=>q.tabIndex=k===i?0:-1);if(open)fill();go()}
+  let filled=-1;function fill(){if(filled===b.i)return;filled=b.i;const [n,w,d]=events[b.i];name.textContent=n;where.textContent=w;when.textContent=d;picture(b.i)}
+  function up(keep){clearTimeout(wait);wait=0;used=true;kept=keep;b.hint=-1;open=true;fill();sec.setAttribute('data-open','');sec.toggleAttribute('data-kept',keep);place();go()}
+  function down(){clearTimeout(wait);wait=0;open=kept=false;b.hint=-1;sec.removeAttribute('data-open');sec.removeAttribute('data-kept');go()}
+  // on a phone the photo sits at the top of the names. If that's off the screen, it moves down to where they're looking; the page itself never moves
+  function place(){const r=right.getBoundingClientRect(),room=r.height-show.offsetHeight;show.style.setProperty('--top',(room>0?M.clamp(12+(document.querySelector('.top')?.offsetHeight||0)-r.top,0,room):0)+'px')}
+  const at=e=>{const r=cv.getBoundingClientRect();return M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,kept?b.hint:b.i,t)};
+  function hover(e){const i=at(e);if(i===hush)return;hush=-1;if(kept){const h=i===b.i?-1:i;if(h!==b.hint){b.hint=h;go()}}else{hold(i);if(!open||wait)up(false)}}
+  function click(i){map.focus({preventScroll:true});if(kept&&i===b.i){down();hush=i}else{hush=-1;hold(i);up(true)}}
+
+  // mouse and finger. Up and down with a finger still scrolls the page
+  let from=null,slid=false;
+  cv.addEventListener('pointerdown',e=>{from=[e.clientX];slid=false});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){over=true;hover(e)}else if(from&&(slid||Math.abs(e.clientX-from[0])>6)){slid=true;kept=false;hush=-1;hover(e)}});
+  cv.addEventListener('pointerup',e=>{if(slid&&e.pointerType!=='mouse')up(true);from=null});
+  cv.addEventListener('pointercancel',()=>{if(slid)up(true);from=null;slid=false});
+  cv.addEventListener('click',e=>{if(slid&&e.pointerType!=='mouse'){slid=false;return}const r=cv.getBoundingClientRect();click(M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,-1,t))});
+  cv.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;over=false;hush=-1;b.hint=-1;go();if(!kept&&open)wait=setTimeout(down,140)});
+  shut.addEventListener('click',()=>{down();map.focus({preventScroll:true})});
+
+  // the keys work while the mouse is on the map or after a click there, and only while the map is on the screen. The rest of the time they scroll the page as usual
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;if(e.key==='Escape'&&open){down();hush=over?b.i:-1;return}
+    const k=KEYS[e.key],f=document.activeElement;if(!k||!(f===map||f===shut||over&&!f?.closest('input,textarea,select,.um ol')))return;
+    const r=map.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(seen<r.height*.5||t<0)return;
+    e.preventDefault();const i=M.toward(b.i,...k);if(i<0||M.WHEN[i]>t)return;hold(i);up(true)});
+  map.addEventListener('keydown',e=>{if(e.target===map&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kept?down():up(true)}});
+
+  // the names: one stop for the Tab key, then the arrow keys go from name to name. Enter or a click opens it
+  const btn=li.map((l,i)=>{const q=document.createElement('button');q.type='button';q.tabIndex=i?-1:0;q.append(...l.childNodes);l.append(q);const here=()=>{if(M.WHEN[i]<=t&&!kept)hold(i)};
+    q.addEventListener('focus',()=>{if(open&&q.matches(':focus-visible'))down();here()});q.addEventListener('click',()=>{hush=-1;hold(i);up(true);map.focus({preventScroll:true})});l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&here());
+    q.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();btn[(i+d+N)%N].focus()}});return q});
 
   // drawing
-  function measure(){const r=cv.getBoundingClientRect(),q=(card.hasAttribute('data-none')?label:card).getBoundingClientRect();edge=[q.left-r.left,q.top-r.top,q.right-r.left,q.bottom-r.top]}
-  function size(){const w=cv.offsetWidth,h=cv.offsetHeight;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);cv.width=back.width=Math.round(w*dpr);cv.height=back.height=Math.round(h*dpr);v={w,h,dpr,...M.frame(w,h,GAP)};fresh=false;measure();go()}
+  function size(){const w=cv.offsetWidth,h=cv.offsetHeight;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);cv.width=back.width=Math.round(w*dpr);cv.height=back.height=Math.round(h*dpr);v={w,h,dpr,...M.frame(w,h,GAP)};fresh=false;if(open){place();if(pic.hasAttribute('data-none'))closeup(b.i)}go()}
   function paint(now){raf=0;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;let busy=false;
     if(t>=0&&t<99){t+=dt;busy=true;if(t>DONE+.6)t=99}
-    const n=t<0?0:lit(t);if(n!==on){on=n;const s=Math.max(1,n);num.textContent=s;word.textContent=s>1?'colleges':'college';li.forEach((l,i)=>l.toggleAttribute('data-lit',i<n))}
+    const n=t<0?0:lit(t);if(n!==on){on=n;li.forEach((l,i)=>l.toggleAttribute('data-lit',i<n))}
     if(t===99){if(!fresh){M.base(bc,v,99);fresh=true}c.setTransform(1,0,0,1,0,0);c.drawImage(back,0,0)}else M.base(c,v,t);
-    const [,,cx,cy]=colleges[ring.i],[x,y]=M.lean(cx,cy,hand);
-    if(still.matches){ring.x=cx;ring.y=cy}else if(M.spring(ring,x,y,dt))busy=true;
-    ring.a=t<0?0:M.clamp((t-.15)/.5);const px=v.x+ring.x*v.z,py=v.y+ring.y*v.z;ring.from=[M.clamp(px,edge[0],edge[2]),M.clamp(py,edge[1],edge[3])];
-    M.pick(c,v,ring);if(busy)go();else last=0}
+    b.a=t<0?0:M.clamp((t-.15)/.5);const L=kept?1:0;
+    if(still.matches){M.rest(b);b.lock=L}else{if(M.spring(b,dt))busy=true;if(b.lock!==L){b.lock=M.clamp(b.lock+(L?dt:-dt)*6);busy=true}}
+    M.bubble(c,v,b);c.setTransform(v.dpr,0,0,v.dpr,0,0);if(busy)go();else last=0}
   function go(){if(!raf&&v)raf=requestAnimationFrame(paint)}
-  const begin=()=>{t=Math.max(t,0);last=0;sec.setAttribute('data-go','');go()};
+  const begin=()=>{t=Math.max(t,0);last=0;go()};
 
-  new ResizeObserver(size).observe(cv);size();choose(0);still.addEventListener('change',()=>{if(still.matches){t=99;begin()}});sec.classList.add('ready');document.fonts?.ready.then(()=>{measure();go()});
-  // plays once, when the map is in view with the first names under it or beside it, or when someone jumps straight to the last names
-  if(t>0)begin();else{const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();begin()},{threshold:.85,rootMargin:'0px 0px -8% 0px'});o.observe(box);o.observe(li[N-1])}}
+  new ResizeObserver(size).observe(cv);size();hold(0);on=-1;map.tabIndex=0;still.addEventListener('change',()=>{if(still.matches){t=99;begin()}});sec.classList.add('ready');
+  // plays once, when the map is in view, or when someone jumps straight to the last names
+  if(t>0)begin();else{const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();begin()},{threshold:.85,rootMargin:'0px 0px -8% 0px'});o.observe(map);o.observe(li[N-1])}}
