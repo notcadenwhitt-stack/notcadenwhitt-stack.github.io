@@ -1,11 +1,1 @@
-{
- "": {},
- "arena": {
-  "home.js": [
-   [
-    "function load(){const w=pic.naturalWidth,h=pic.naturalHeight;if(!w)return;\n  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pic);",
-    "// A photo can be loaded and still draw as nothing in Safari, so use a copy that is known to be there (same as crowd.js)\nconst solid=async i=>{const c=document.createElement('canvas'),w=c.width=i.naturalWidth,h=c.height=i.naturalHeight,x=c.getContext('2d',{willReadFrequently:true});for(let n=0;n<30;n++){x.drawImage(i,0,0);if(x.getImageData(0,h>>1,w,1).data.some(v=>v))return c;await new Promise(r=>setTimeout(r,50))}return null};\nasync function load(){const w=pic.naturalWidth,h=pic.naturalHeight;if(!w)return;const real=await solid(pic);if(!real)return;\n  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,real);"
-   ]
-  ]
- }
-}
+{"": {}}

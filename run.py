@@ -43,8 +43,39 @@ def mirrors(p, d, n):
     for i in range(JOB.get('times', 6)):
         go('__blank'); time.sleep(.8)
         with Film(n + f'{i}'):
-            go(f'?intro=1&n={i}', None); time.sleep(11)
+            go(f'?intro=1&n={i}', None); time.sleep(9)
+            for _ in range(30):
+                if js("return document.documentElement.dataset.mirror||''"): break
+                time.sleep(.5)
+            time.sleep(1.2)
         stage(d, f'{i}-end', n)
+def again_tab(p, d, n):
+    """One tab, the way a person does it: first visit, off to another page, back home, then a reload that asks for the opening again."""
+    def ended():
+        for _ in range(40):
+            if js("return document.documentElement.dataset.mirror||''"): return
+            time.sleep(.5)
+    go('__blank'); time.sleep(.8)
+    with Film(n + 'first'): go('?first', None); time.sleep(9); ended(); time.sleep(1.2)
+    stage(d, 'first-end', n)
+    def to(u):
+        k = len(M.loads); js('const u=arguments[0];setTimeout(()=>{location.href=u},50)', u); e = time.time() + 30
+        while len(M.loads) == k and time.time() < e: time.sleep(.05)
+        M.cur[0] = M.loads[-1][1]
+    to('/story/'); time.sleep(3)
+    with Film(n + 'back'): to('/'); time.sleep(4)
+    stage(d, 'back-home', n)
+    for k in ('second', 'third'):
+        with Film(n + k): to('/?intro=1&' + k); time.sleep(7); ended(); time.sleep(1.2)
+        stage(d, k + '-end', n)
+def walk(p, d, n):
+    """First screen, one swipe, then every part of the page a screen at a time."""
+    again(PATH[p]); time.sleep(3); shot(n + '00'); d['first'] = js('return __probe.now()'); swipe(.46); time.sleep(1.2); shot(n + '01'); i = 1; y = -1
+    for _ in range(22):
+        s = js('return __probe.now()')
+        if s['y'] <= y + 2 or s['doc'] - s['ih'] - s['y'] < 4: break
+        y = s['y']; i += 1; js('scrollTo({top:arguments[0],behavior:"instant"})', y + (s['ih'] - 70) * .92); time.sleep(1.3); shot(n + f'{i:02d}')
+    d['end'] = js('return __probe.now()'); d.update(js('return __probe.all()'))
 def arena(p, d, n):
     """The UniteUS lights on home, over and over, coming down to them the way a thumb would."""
     for i in range(JOB.get('times', 6)):
@@ -100,7 +131,7 @@ def t_watch(d, n):
     c = "()=>({cls:document.querySelector('.cine').className,clock:document.querySelector('.cv-clock').textContent,say:document.querySelector('.cv-say').textContent})"
     d['play-tap'] = tap('.cv-go'); time.sleep(9); note(d, 'video', n, c); time.sleep(2); note(d, 'video-2s-later', n, c); d['moment-tap'] = tap('.cv-m button', 1); time.sleep(4); note(d, 'moment', n, c); d['row-tap'] = tap('.cv-row .cr', 2); time.sleep(7); note(d, 'swapped', n, c); podcast(d, n)
 def taps(p, d, n): go(PATH[p]); time.sleep(3); globals().get('t_' + p, menu)(d, n); d.update(js('return __probe.all()'))
-MODES = dict(tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -113,7 +144,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side') else mode + '-'); k = len(M.loads)
+        t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side', 'walk') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
         except Exception as e: traceback.print_exc(); d['error'] = str(e); shot(n + 'ERROR')
         d['loads'] = M.loads[k:]; d['t'] = [t, time.time()]

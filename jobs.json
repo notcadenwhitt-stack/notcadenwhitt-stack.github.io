@@ -1,52 +1,107 @@
 [
  {
-  "name": "warm6",
+  "name": "m9normal",
   "device": "normal",
   "modes": [
-   "tour"
-  ],
-  "pages": [
-   "book",
-   "home",
-   "home:2",
-   "homenogl"
-  ]
- },
- {
-  "name": "warm5",
-  "device": "normal",
-  "ref": "99b4ed79b3ab1f83cb7aa7adb626860d9438f744",
-  "modes": [
-   "tour"
-  ],
-  "pages": [
-   "book",
-   "home",
-   "home:2",
-   "homenogl"
-  ]
- },
- {
-  "name": "arena",
-  "device": "normal",
-  "modes": [
-   "arena"
+   "again",
+   "mirrors",
+   "intro"
   ],
   "pages": [
    "home"
   ],
-  "times": 6
+  "times": 3
  },
  {
-  "name": "arenafix",
-  "device": "normal",
-  "fix": "arena",
+  "name": "m9small",
+  "device": "small",
   "modes": [
-   "arena"
+   "again",
+   "mirrors"
   ],
   "pages": [
    "home"
   ],
-  "times": 6
+  "times": 3
+ },
+ {
+  "name": "m9large",
+  "device": "large",
+  "modes": [
+   "again",
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 3
+ },
+ {
+  "name": "w9normal",
+  "device": "normal",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "privacy",
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "w9small",
+  "device": "small",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "privacy",
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "w9large",
+  "device": "large",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "privacy",
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
+ },
+ {
+  "name": "w9side",
+  "device": "normal",
+  "side": 1,
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "home",
+   "level-up",
+   "speaking",
+   "story",
+   "uniteus",
+   "watch",
+   "book"
+  ]
  }
 ]
