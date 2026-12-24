@@ -20,7 +20,7 @@ jobs:
         with:
           ref: ${{ fromJSON(inputs.job).ref || 'main' }}
           path: site
-          sparse-checkout: chad-prewett/draft-site
+          sparse-checkout: chad-prewett
       - name: Get the thumb (WebDriverAgent)
         run: |
           mkdir wda && curl -fsSL -o wda.zip https://github.com/appium/appium-ios/releases/download/appium-webdriveragent@16.17.7/WebDriverAgentRunner-Build-Sim-arm64.zip
