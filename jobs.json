@@ -1,89 +1,5 @@
 [
  {
-  "name": "r2small",
-  "device": "small",
-  "modes": [
-   "tour"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch",
-   "book"
-  ]
- },
- {
-  "name": "r2normal",
-  "device": "normal",
-  "modes": [
-   "tour"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch",
-   "book",
-   "privacy",
-   "terms",
-   "accessibility"
-  ]
- },
- {
-  "name": "r2large",
-  "device": "large",
-  "modes": [
-   "tour"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch",
-   "book"
-  ]
- },
- {
-  "name": "r2side",
-  "device": "normal",
-  "side": 1,
-  "modes": [
-   "tour"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch",
-   "book"
-  ]
- },
- {
-  "name": "r2taps",
-  "device": "normal",
-  "modes": [
-   "taps"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch",
-   "book"
-  ]
- },
- {
   "name": "r2mirror",
   "device": "normal",
   "modes": [
@@ -96,16 +12,14 @@
   "times": 5
  },
  {
-  "name": "r2film",
-  "device": "normal",
+  "name": "r2mirrorlarge",
+  "device": "large",
   "modes": [
-   "film"
+   "mirrors"
   ],
   "pages": [
-   "home",
-   "level-up",
-   "uniteus",
-   "story"
-  ]
+   "home"
+  ],
+  "times": 4
  }
 ]

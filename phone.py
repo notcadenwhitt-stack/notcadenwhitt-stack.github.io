@@ -15,7 +15,7 @@ class H(http.server.BaseHTTPRequestHandler):
             time.sleep(max(0, at - n)); s.wfile.write(b[i:i + 8192])
     def do_POST(s):
         u = urllib.parse.urlparse(s.path); a = urllib.parse.parse_qs(u.query); b = json.loads(s.rfile.read(int(s.headers['Content-Length'])) or 'null'); i = a['id'][0]
-        if a['k'][0] == 'load': loads.append([time.time(), i, b]); asks[i] = queue.Queue(); cur[0] = i
+        if a['k'][0] == 'load': asks[i] = queue.Queue(); cur[0] = i; loads.append([time.time(), i, b])
         else: answers[b['n']] = b
         s.out(b'{}')
     def do_GET(s):
