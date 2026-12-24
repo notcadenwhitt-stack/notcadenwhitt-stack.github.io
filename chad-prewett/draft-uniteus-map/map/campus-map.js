@@ -1,5 +1,5 @@
 /* The campus map on the page. The words are real text; only the map and its lights are drawn. Loaded by uniteus-page.js when the section is near. */
-import * as M from './campus-core.js?v=2b8cf7e0';import {SIDE} from './labels.js?v=2b8cf7e0';
+import * as M from './campus-core.js?v=cbd93b97';import {SIDE} from './labels.js?v=cbd93b97';
 const {N,colleges,DONE,lit}=M,still=matchMedia('(prefers-reduced-motion:reduce)');
 export function start(sec){
   const stage=sec.querySelector('.um-stage'),cv=sec.querySelector('canvas'),c=cv.getContext('2d',{alpha:false}),head=sec.querySelector('.um-head'),num=sec.querySelector('.um-num'),word=sec.querySelector('.um-word'),now=sec.querySelector('.um-now'),ol=sec.querySelector('ol'),li=[...ol.children];
@@ -10,7 +10,7 @@ export function start(sec){
   function size(){
     const r=stage.getBoundingClientRect();w=r.width;h=r.height;mode=w<600||(w<1000&&h>w*.8)?'list':w>=1000&&h>=480?'map':'below';sec.dataset.names=mode;(mode==='below'?sec:stage).append(ol);
     dpr=Math.min(devicePixelRatio||1,3);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-    if(mode==='list')F=M.frame(w,h,'list',head.getBoundingClientRect().bottom-r.top+6,ol.getBoundingClientRect().top-r.top-30);else F=M.frame(w,h,'map');
+    if(mode==='list')F=M.frame(w,h,'list',head.getBoundingClientRect().bottom-r.top+12,ol.getBoundingClientRect().top-r.top-30);else F=M.frame(w,h,'map');
     li.forEach((l,i)=>{if(mode!=='map')return l.removeAttribute('style');const [n,,x,y]=colleges[i],[d,dx,dy]=SIDE[n];l.style.left=F.x+x*F.z+(d==='l'?-dx:dx)+'px';l.style.top=F.y+y*F.z+dy-4.5+'px';l.dataset.side=d});go()}
   function paint(a){raf=0;if(t>=0&&t<99){t+=Math.min(.05,t0?(a-t0)/1000:0);t0=a}
     M.draw(c,G,{w,h,dpr,...F,t,pick});const n=t<0?1:Math.max(1,Math.min(N,lit(t)));if(num.textContent!==''+n){num.textContent=n;word.textContent=n>1?'colleges':'college'}
@@ -25,5 +25,5 @@ export function start(sec){
   cv.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&choose(-1));
   new ResizeObserver(size).observe(stage);(document.fonts?.ready||Promise.resolve()).then(size);
   still.addEventListener('change',()=>{if(still.matches){t=99;go()}});sec.classList.add('ready');
-  // plays once, when most of the map is in view
-  if(t<0)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();t=0;t0=0;go()},{threshold:.55}).observe(stage)}
+  // plays once, when three quarters of the section is in view
+  if(t<0)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();t=0;t0=0;go()},{threshold:.75}).observe(stage)}
