@@ -53,7 +53,7 @@
 .j-sm{display:none}
 /* The podcast is credited once, under the last clip */
 .say-t .link{display:none}.say.lost .say-t .link{display:inline}.say-t b{text-wrap:balance}
-.say-from{grid-column:1/-1;font-size:1rem}.say-from .link{color:var(--barn);text-decoration-color:currentColor}.j-unite{--say:9rem}
+.say-from{grid-column:1/-1;font-size:1rem}.say-from .link{color:var(--barn);text-decoration-color:currentColor}.j-unite{--say:9rem}.j-unite .j-p .link{display:inline-block}.j-goal>p:last-child{text-wrap:balance}
 .j-stop picture{display:contents}
 /* Phones. Each stop is one screen, and Chad's voice is one slim row: play, what you hear, how long. Once it plays, the ruler takes the words' place, so nothing on the page moves */
 @media (max-width:59.99rem){
