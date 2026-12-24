@@ -31,7 +31,7 @@
 /* The high schools. No photo is big enough, so each one shows a real result: the two titles of 2004, and a goal from the goal sheet */
 .j-num{font:400 clamp(6.5rem,min(17vw,33svh),18rem)/.8 var(--mono);letter-spacing:-.085em;font-variant-numeric:tabular-nums;margin-left:-.05em}
 .j-row{display:flex;justify-content:space-between;gap:var(--s5);padding:.6rem 0;border-top:1px solid var(--line-pond);font:400 clamp(1.125rem,1.75vw,1.625rem)/1.3 var(--mono);letter-spacing:-.03em}
-.j-row span{color:var(--mist)}.j-row b{font-weight:500}.j-num+.j-row{margin-top:clamp(1.5rem,4.5svh,2.75rem)}
+.j-row>span{color:var(--mist)}.j-row b{font-weight:500}.j-num+.j-row{margin-top:clamp(1.5rem,4.5svh,2.75rem)}
 .j-board.wait .j-row{opacity:.12}.j-row{transition:opacity 180ms linear}
 .j-gold{background:var(--lamp);color:var(--ink)}.j-gold .j-in,.j-gold h2,.j-gold .j-p,.j-gold .j-yrs{color:var(--ink)}
 .j-ticks{display:flex;gap:.55rem;margin-top:clamp(1.5rem,4.5svh,2.75rem)}.j-ticks i{flex:1;height:2.75rem;max-width:.4rem;background:var(--ink)}.j-ticks i.off{opacity:.18}
@@ -50,18 +50,47 @@
 .hold .j-a,.hold .j-b{grid-row:1;align-self:center;transition:opacity 260ms linear}
 .hold .j-cut{grid-row:1;position:absolute;right:0;top:0;width:56vw;will-change:transform}
 .hold .j-b,.hold .left .j-a{opacity:0}.hold .left .j-b{opacity:1}
+.j-sm,.say-from{display:none}.j-stop picture{display:contents}
+/* Phones. Each stop is one screen, and Chad's voice is one slim row: play, what you hear, how long. Once it plays, the ruler takes the words' place, so nothing on the page moves */
 @media (max-width:59.99rem){
-  .j-mirror,.j-stop,.j-net{--say:9.5rem}
-  .say{grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3) .875rem}.say-go{width:3.75rem;height:3.75rem}.say-tape{grid-column:1/-1;grid-row:2;height:2.5rem}.say-clock{font-size:2.25rem}
-  .j-mirror,.j-stop{min-height:min(44rem,calc(100vh - 8rem));min-height:min(44rem,calc(100svh - 4.5rem))}
-  .j-note{width:84vw;width:min(84vw,calc((100svh - 22rem)*.95));margin-bottom:3.5rem}
-  .j-stop h2{font-size:min(14vw,7rem);line-height:1}.say-t{width:auto}.say .say-t .link{white-space:nowrap;font-size:.9375rem}
+  .j-lg{display:none}.j-sm{display:inline}
+  .j-mirror,.j-stop,.j-net{--say:4.5rem}
+  .say{grid-template-columns:auto minmax(0,1fr) auto;gap:0 .875rem;padding-block:.75rem}
+  .say-go{width:3rem;height:3rem}.say-go svg{width:1.5rem;height:1.5rem}
+  .say-t,.say-tape{grid-column:2;grid-row:1}.say-t{width:auto;font-size:1.0625rem;line-height:1.25;cursor:pointer}.say-t b{text-wrap:balance}
+  .say-t .link{display:none}.say.lost .say-t .link{display:inline;padding-block:.25rem}
+  .say-tape{height:2.75rem;visibility:hidden}.say.on .say-tape{visibility:visible}.say.on .say-t{visibility:hidden}
+  .say-clock{font-size:1.375rem;min-width:3.2ch;letter-spacing:-.04em}
+  .say-from{display:block;grid-column:1/-1;margin-top:.75rem;border-top:1px solid var(--line);font-size:1rem}.say-from .link{display:inline-block;padding-block:.75rem;color:var(--barn);text-decoration-color:currentColor}
+  .j-mirror,.j-stop{min-height:min(44rem,calc(100vh - 8rem));min-height:min(44rem,calc(100svh - 4rem))}
+  .j-note{width:84vw;width:min(84vw,calc((100svh - 17rem)*.95));margin-bottom:3.5rem}
+  .j-stop h2{font-size:min(14vw,7rem);line-height:1}
   .j-full .j-pic{object-position:9% 50%}.j-unite .j-pic{object-position:50% 50%}
-  .j-hs .j-in>div+div{margin-top:var(--s7)}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
+  .j-hs .j-in>div+div{margin-top:var(--s7)}.j-board .j-num{display:none}.j-num{font-size:min(36vw,14rem)}.j-net h2{font-size:min(11.5vw,5rem)}
+  .j-row{font-size:min(5.5vw,1.75rem);letter-spacing:-.05em}.j-row:last-child{border-bottom:1px solid var(--line-pond)}
   .j-scene{grid-template-columns:minmax(0,1fr)}.j-cut,.j-a,.j-b{grid-column:1;grid-row:auto}.j-cut{-webkit-mask:none;mask:none}.j-a{padding:var(--s6) var(--edge) 0}.j-b{padding:var(--s7) var(--edge)}
 }
-@media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say .say-t .link{font-size:.875rem}.say-clock{font-size:2rem}}
-@media (max-width:22.6rem){.say-clock{font-size:1.625rem}.j-glass p{text-wrap:balance}}
+/* Phones held upright */
+@media (max-width:59.99rem) and (max-aspect-ratio:1/1){
+  .j-hs .j-in{align-self:stretch;display:grid;align-content:space-between;padding-block:clamp(1.375rem,5svh,3.25rem) clamp(1.125rem,4svh,2.5rem)}.j-stop h2{font-size:min(13.4vw,7rem)}.j-hs .j-p{margin-top:var(--s4)}.j-hs .j-in>div+div{margin-top:var(--s5)}
+  .j-row{padding:.7rem 0}
+  .j-goal{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:end}.j-goal>p:last-child{grid-area:1/2;margin:0;font-size:min(5vw,1.75rem);line-height:1.2}
+  .j-num{font-size:min(31vw,14rem)}
+  .j-goal .j-ticks{grid-column:1/-1;gap:2vw;margin-top:1.25rem}.j-goal .j-ticks i{max-width:none;height:clamp(2.25rem,7.5svh,5rem)}
+  .j-full .j-pic{object-position:27% 50%}.j-unite .j-pic{object-position:50% 50%}
+  /* The net: his face and the scissors stay clear, the date sits over the bottom of the photo */
+  .j-net h2{font-size:min(9.4vw,4rem);white-space:nowrap}
+  .j-cut{grid-area:1/1;height:min(165vw,calc(100vh - 8rem));height:min(165vw,calc(100svh - 4rem))}.j-cut img{height:100%;object-fit:cover;object-position:66% 0}
+  .j-a{grid-area:1/1;align-self:end;position:relative;z-index:1;padding:6rem var(--edge) 1.5rem;background:linear-gradient(rgba(5,24,29,0),rgba(5,24,29,.72) 42%,var(--night))}
+  .j-net .j-p{margin-top:.75rem}.j-b{padding:1.5rem var(--edge) 2.25rem}
+  .j-unite{--say:8.5rem}
+}
+/* The smallest iPhones, with Safari's bars showing */
+@media (max-width:59.99rem) and (max-aspect-ratio:1/1) and (max-height:38rem){
+  .j-hs h2{margin-top:.625rem;font-size:12vw}.j-hs .j-p{margin-top:.625rem;font-size:1.125rem}.j-hs .j-in>div+div{margin-top:1rem}.j-row{padding:.4rem 0}.j-num{font-size:28vw}.j-goal .j-ticks{margin-top:1rem}
+}
+@media (max-width:24.4rem){.j-glass p{font-size:min(var(--t-lead),5vw)}.say-t{font-size:1rem}}
+@media (max-width:22.6rem){.j-glass p{text-wrap:balance}}
 /* A phone held sideways: the mirror takes the whole first screen and the clip strip comes after it, so the note can be read */
 @media (max-width:59.99rem) and (max-height:32rem) and (min-aspect-ratio:1/1){
   .j-mirror{min-height:0;grid-template-rows:auto auto}.j-glass{min-height:max(15rem,calc(100vh - 4.5rem));min-height:max(15rem,calc(100svh - 4.5rem))}

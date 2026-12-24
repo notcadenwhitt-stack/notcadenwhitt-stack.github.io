@@ -148,7 +148,7 @@
 .uu-logo{position:absolute;right:var(--edge);top:7.4svh;width:clamp(8.5rem,15.5vw,15rem);height:auto}
 .uu h2{position:absolute;inset:7svh var(--edge) 7svh;display:flex;flex-direction:column;justify-content:space-between;font-family:"Unite",var(--sans);font-weight:750;font-size:min(6vw,11.2svh,7rem);line-height:1;letter-spacing:-.012em;text-transform:uppercase;pointer-events:none}
 .uu h2 span{display:block;white-space:nowrap}
-.uu .uu-b{opacity:var(--b)}.uu-br{display:none}
+.uu .uu-b{opacity:var(--b)}
 .uu-more{padding-block:clamp(2.25rem,7svh,4.5rem);background:#F2F2EE;color:#121417}
 .uu-more .wide{display:flex;align-items:center;justify-content:space-between;gap:var(--s7)}
 .uu-more p{max-width:33em;font-family:"Unite",var(--sans);font-weight:350;font-size:clamp(1.125rem,.85rem + .75vw,1.5rem);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
@@ -156,10 +156,11 @@
 @media (max-aspect-ratio:1/1){
   .uu{height:calc(var(--hh) + 30svh)}
   .uu-pic{object-position:50% 50%}
-  .uu-br{display:inline}
   .uu-in{--lw:clamp(8.5rem,25vw,13rem)}
   .uu-logo{left:var(--edge);right:auto;top:4svh;width:var(--lw)}
-  .uu h2{inset:calc(4svh + var(--lw)*.26 + 1.5rem) var(--edge) 6svh;font-size:min(8.2vw,4.25rem);line-height:1.02}
+  .uu h2{inset:calc(4svh + var(--lw)*.26 + 1.5rem) var(--edge) 6svh;line-height:1.02}
+  /* "baptized in a pond." is the longest line and fits between the margins on every phone */
+  .uu .uu-in h2{font-size:min(7.6vw,4.25rem)}
 }
 @media (max-width:47.99rem){.uu-more .wide{flex-direction:column;align-items:flex-start;gap:var(--s4)}}
 /* a phone on its side: too short to hold, so the lights go down as it passes */
@@ -226,3 +227,18 @@
 }
 /* When Safari's bar shrinks, the arena still runs to the glass and the words stay clear of the bar */
 @media (max-width:59.99rem) and (min-height:30.01rem){.uu{--hh:calc(100lvh - var(--mh))}.uu h2{bottom:calc(6svh + 100lvh - 100svh)}}
+.wh-go,.on-phone{display:none}
+/* phones: the talks are five names you can tap, on one screen with the photo and the button */
+@media (max-width:47.99rem) and (min-height:30.01rem){
+  .on-big{display:none}.on-phone{display:inline}
+  .wh-bg{height:52vw}.wh-h{margin-block:var(--s5) var(--s3)}
+  .wh-list{gap:0;grid-template-columns:minmax(0,1fr)}.wh-list li{position:relative;border-top:1px solid rgba(255,255,255,.22)}.wh-list li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+  .wh-list h3{display:flex;align-items:center;justify-content:space-between;min-height:3.25rem;font-size:min(1.4375rem,5.1vw);line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+  .wh-list h3::after{content:"";flex:none;width:.5rem;height:.5rem;margin:0 .25rem 0 .75rem;border:solid rgba(255,255,255,.75);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .wh-list p{display:none}.wh-go{display:block;position:absolute;inset:0}
+  .wh-go:active{background:rgba(255,255,255,.08)}
+  .wh-foot{margin-block:var(--s5) var(--s6)}
+  /* Book Chad stays the only red button down there */
+  .feed .fb-all{justify-self:start;min-height:2.75rem;padding:0;background:none;color:var(--barn);font-weight:var(--w-strong);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}
+}
+@media (max-width:47.99rem){.wh-foot p{text-wrap:balance}}

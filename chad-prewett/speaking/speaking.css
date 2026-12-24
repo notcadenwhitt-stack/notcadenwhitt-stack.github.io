@@ -75,31 +75,65 @@
 .sp-clip .link{display:inline-block;margin-top:var(--s3);color:#fff}
 .sp-clip :focus-visible{outline-color:var(--lamp)}.sp-clip .sp-x:focus-visible{outline-offset:-5px}
 
+.sp-one{display:none}
+
+/* PHONES. Their own design, not the computer layout stacked */
 @media (max-width:59.99rem){
-  .sp-open{--bar:4rem;height:calc(100svh - var(--bar) + 30svh)}
-  .sp-stage{min-height:34rem;display:flex;flex-direction:column}
-  .sp-rooms{position:relative;inset:auto;flex:1;min-height:0}
-  .sp-rooms::after{background:linear-gradient(rgba(5,24,29,0) 74%,var(--night))}
-  .sp-rooms img{object-position:var(--at-phone,50% 30%)}
-  .sp-say{position:static;padding:var(--s3) var(--edge) var(--s5)}
-  .sp-say h1{font-size:min(15vw,9svh);line-height:.98;white-space:normal;max-width:6em}
-  .sp-say .lead{font-size:1.0625rem;line-height:1.4;margin-top:clamp(.75rem,2.2vw,1.5rem)}
-  .sp-row{flex-direction:column-reverse;align-items:stretch;gap:var(--s3);margin-top:var(--s3)}
-  .sp-row .btn{min-height:3.5rem}
-  .sp-tabs{justify-content:space-between;gap:var(--s3)}.sp-tabs button{font-size:.9375rem}
-  .sp-tell{display:block;min-height:0;padding-block:var(--s8)}.sp-tell .big-h{font-size:clamp(2.5rem,1rem + 5vw,6rem)}
-  .sp-tell-in{margin-top:var(--s6);grid-template-columns:minmax(0,1fr);gap:var(--s5)}
-  .sp-vouch{grid-template-columns:minmax(0,1fr);gap:var(--s8)}.sp-th ul{gap:0 var(--s5)}
-  .sp-talks article,.sp-flip{grid-template-columns:minmax(0,1fr)!important;min-height:0}
-  .sp-talks article figure{order:0;aspect-ratio:1.1}
-  .sp-t,.sp-flip .sp-t,.sp-full .sp-t{gap:var(--s4);padding:var(--s6) var(--edge) var(--s8)}
-  .sp-t h3{font-size:clamp(2.125rem,9.6vw,4rem)}
-  .sp-talks .sp-full{min-height:0;color:inherit}.sp-full figure{position:relative;z-index:auto}.sp-full figure::after{content:none}
-  .sp-talks .sp-full figure img{object-position:var(--at-phone,50% 50%)}.sp-full :focus-visible{outline-color:var(--ink)}
-  .sp-hear{justify-self:stretch;min-height:3.5rem;padding-inline:var(--s4)}
-  .sp-v1 p{font-size:clamp(2rem,8.2vw,4rem)}
+  /* one photo, Chad big in it, the words over the dark bottom of it. No hold, nothing to switch */
+  .sp-open{--bar:4rem;height:auto}
+  .sp-stage{position:relative;top:0;height:calc(100svh - var(--bar));min-height:30rem;max-height:52rem}
+  .sp-rooms figure,.sp-tabs{display:none}
+  .sp-rooms .sp-one{display:block;opacity:1}
+  .sp-rooms img{object-position:50% 0}
+  .sp-rooms::after{background:linear-gradient(rgba(5,24,29,0) 34%,rgba(5,24,29,.8) 60%,var(--night) 82%)}
+  .sp-say{inset:auto var(--edge) 1.5rem}
+  .sp-say h1{font-size:min(14.4vw,10svh,6rem);line-height:.98;white-space:normal;max-width:6em}
+  .sp-say .lead{font-size:1.0625rem;line-height:1.4;margin-top:1rem}
+  .sp-row{display:block;margin-top:1.25rem}.sp-row .btn{display:flex;min-height:3.25rem}
+  /* the story: two-line title, the clip, the words, all in one screen */
+  .sp-tell{display:block;min-height:0;padding-block:2.5rem 2.75rem}
+  .sp-tell .big-h{font-size:min(8.3vw,3.5rem);line-height:1.08;max-width:11.5em;text-wrap:balance}
+  .sp-tell-in{margin-top:1.5rem;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .sp-film{margin-inline:calc(var(--edge)*-1);border-radius:0}.sp-play{left:var(--edge);bottom:1rem;min-height:3.25rem}
+  .sp-tell-t{gap:.75rem}.sp-tell-t .lead{font-size:1.0625rem;line-height:1.5;text-wrap:balance}
+  /* who said it comes first, then what they said */
+  .sp-vouch{grid-template-columns:minmax(0,1fr);gap:0;padding-block:2.75rem}
+  .sp-vouch blockquote{display:flex;flex-direction:column}
+  .sp-vouch blockquote+blockquote{margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.18)}
+  .sp-vouch footer{order:-1;margin:0 0 1rem;line-height:1.4}
+  .sp-vouch footer b{font-family:var(--serif);font-weight:var(--w-head);font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;margin-bottom:.25rem}
+  .sp-vouch blockquote p{font-weight:400;font-size:1.1875rem;line-height:1.42;letter-spacing:0;text-wrap:pretty}
+  /* the talks: one row to swipe, the next one always showing at the edge */
+  .sp-th{padding:2rem var(--edge) 1rem}.sp-th ul{display:none}
+  .sp-row5{display:flex;gap:1rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding:0 var(--edge) 2.5rem;scrollbar-width:none}
+  .sp-row5::-webkit-scrollbar{display:none}
+  .sp-row5{--cw:min(82vw,22rem)}
+  .sp-talks article,.sp-talks .sp-flip,.sp-talks .sp-full{position:relative;isolation:isolate;flex:0 0 var(--cw);display:flex;flex-direction:column;min-height:0;color:inherit;scroll-snap-align:start;scroll-margin-top:10rem}
+  .sp-talks figure,.sp-talks .sp-full figure{position:relative;inset:auto;z-index:auto;order:0;aspect-ratio:4/3;border-radius:var(--r)}
+  .sp-talks .sp-full figure::after{content:none}
+  .sp-talks figure img{object-position:50% 50%}
+  .sp-t,.sp-flip .sp-t,.sp-full .sp-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:1.25rem 0 0}
+  .sp-t h3{font-size:min(6.7vw,1.8rem);line-height:1.1;letter-spacing:-.024em}
+  .sp-t blockquote p,.sp-full .sp-t blockquote p{font-size:1.25rem;line-height:1.3;max-width:none}
+  .sp-t>p,.sp-full .sp-t>p{font-size:1.0625rem;line-height:1.45;max-width:none}
+  /* the clip button sits on its photo, like the big one above */
+  .sp-hear,.sp-flip .sp-hear{position:absolute;left:.75rem;top:calc(var(--cw)*.75 - 3.75rem);min-height:3rem;padding:0 var(--s4) 0 .75rem;gap:var(--s2)}
+  .sp-w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .sp-full :focus-visible{outline-color:var(--ink)}
 }
-@media (max-width:39.99rem){.sp-film{aspect-ratio:4/3;margin-inline:calc(var(--edge)*-1);border-radius:0}.sp-play{left:var(--edge);bottom:var(--edge)}}
+/* phone sideways: everything beside something, so each part still fits its short window */
+@media (max-width:59.99rem) and (orientation:landscape){
+  .sp-stage{display:flex;flex-direction:column;justify-content:flex-end;height:auto;min-height:calc(100svh - var(--bar))}
+  .sp-open .sp-rooms{position:absolute;inset:0}.sp-rooms .sp-one{left:auto;width:48%}.sp-rooms .sp-one img{object-position:50% 0}
+  .sp-open .sp-rooms::after{background:linear-gradient(90deg,var(--night) 52%,rgba(5,24,29,0) 70%)}
+  .sp-say{position:static;width:54%;padding:1rem 0 1.25rem var(--edge)}
+  .sp-say h1{font-size:min(6.4vw,14svh)}.sp-open .sp-say .lead{font-size:1rem;margin-top:.75rem}
+  .sp-row{margin-top:1rem}.sp-row .btn{display:inline-flex;min-height:2.75rem}
+  .sp-tell{padding-block:1.75rem 2rem}.sp-tell .big-h{font-size:min(5vw,2.25rem)}
+  .sp-tell-in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem;margin-top:1rem}.sp-film{margin-inline:0;border-radius:var(--r)}.sp-play{left:.75rem;bottom:.75rem;min-height:3rem;padding:0 var(--s4) 0 .75rem;gap:var(--s2);font-size:.9375rem;white-space:nowrap}
+  .sp-vouch{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}.sp-vouch blockquote+blockquote{margin:0;padding:0;border:0}
+  .sp-row5{--cw:20rem}
+}
 @media (prefers-reduced-motion:reduce){.sp-open{height:calc(100svh - var(--bar))}}
 
 @media (max-width:59.99rem){.sp-say .lead{margin-top:max(1.375rem,3vw)}}@media (max-width:59.99rem) and (max-height:30rem){.sp-v1 p{font-size:min(4.2vw,9svh)}}
