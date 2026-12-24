@@ -1,40 +1,12 @@
 [
  {
-  "name": "wallsmall",
-  "device": "small",
+  "name": "ipadside",
+  "device": "ipad",
+  "side": 1,
   "ref": "cf34a3857ccdc91b83e32f65d2679a68cc605304",
-  "fix": "wall",
   "modes": [
-   "again",
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 3
- },
- {
-  "name": "wallnormal",
-  "device": "normal",
-  "ref": "cf34a3857ccdc91b83e32f65d2679a68cc605304",
-  "fix": "wall",
-  "modes": [
-   "again",
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 3
- },
- {
-  "name": "walllarge",
-  "device": "large",
-  "ref": "cf34a3857ccdc91b83e32f65d2679a68cc605304",
-  "fix": "wall",
-  "modes": [
-   "again",
-   "mirrors"
+   "mirrors",
+   "again"
   ],
   "pages": [
    "home"

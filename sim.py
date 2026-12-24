@@ -1,6 +1,6 @@
 """Pick and boot an iPhone simulator. python3 sim.py boot small|normal|large  -> writes sim.json"""
 import json, re, subprocess, sys
-WANT = {'small': [r'iPhone SE', r'iPhone 1[2-9] mini', r'iPhone 1\de$'], 'normal': [r'iPhone 1\d$', r'iPhone 1\d Pro$'], 'large': [r'iPhone 1\d Pro Max$', r'iPhone 1\d Plus$', r'iPhone Air$']}
+WANT = {'small': [r'iPhone SE', r'iPhone 1[2-9] mini', r'iPhone 1\de$'], 'normal': [r'iPhone 1\d$', r'iPhone 1\d Pro$'], 'large': [r'iPhone 1\d Pro Max$', r'iPhone 1\d Plus$', r'iPhone Air$'], 'ipad': [r'iPad mini', r'iPad Air 11', r'iPad Pro 11', r'iPad']}
 def sh(*a): return subprocess.run(a, capture_output=True, text=True)
 def pick(size):
     D = json.loads(sh('xcrun', 'simctl', 'list', '-j', 'devices', 'available').stdout)['devices']

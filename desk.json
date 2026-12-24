@@ -1,52 +1,60 @@
 [
  {
-  "name": "gl14",
-  "on": "macos-14",
-  "local": 1,
-  "plays": [
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "shot",
-    "secs": 7
-   },
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "film",
-    "secs": 7
-   }
-  ]
- },
- {
-  "name": "gl15",
+  "name": "chromea",
   "on": "macos-15",
-  "local": 1,
+  "browser": "chrome",
   "plays": [
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "shot",
-    "secs": 7
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+    "how": "film"
    },
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "film",
-    "secs": 7
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "film"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "desk"
    }
   ]
  },
  {
-  "name": "gllatest",
+  "name": "chromeb",
   "on": "macos-latest",
+  "browser": "chrome",
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
+    "how": "film"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "film"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "shot"
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "how": "desk"
+   }
+  ]
+ },
+ {
+  "name": "chromegl",
+  "on": "macos-15",
+  "browser": "chrome",
   "local": 1,
   "plays": [
    {
     "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
     "how": "shot",
-    "secs": 7
-   },
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
-    "how": "film",
-    "secs": 7
+    "secs": 6
    }
   ]
  }

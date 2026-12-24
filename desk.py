@@ -7,7 +7,8 @@ def call(m, path, body=None):
     except urllib.error.HTTPError as e: raise RuntimeError(e.read().decode()[:400])
 def sh(c): r = subprocess.run(c, shell=True, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
 print(sh('sw_vers -productVersion; defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString; system_profiler SPDisplaysDataType'))
-subprocess.Popen(['safaridriver', '-p', str(PORT)]); time.sleep(3)
+CH = JOB.get('browser') == 'chrome'
+subprocess.Popen([os.environ.get('CHROMEWEBDRIVER', '') + '/chromedriver', f'--port={PORT}'] if CH else ['safaridriver', '-p', str(PORT)]); time.sleep(3)
 if JOB.get('local'):                                             # the same files from this Mac, with a note taker in front
     import http.server, threading, glob, functools
     P = '''<script>window.__w=[];{const w=console.warn;console.warn=(...a)=>{__w.push(a.map(String).join(' '));w.apply(console,a)};addEventListener('error',e=>__w.push('error '+e.message));
@@ -27,11 +28,11 @@ return{warn:window.__w,mirror:document.documentElement.dataset.mirror,title:docu
 for n, p in enumerate(JOB['plays']):
     d = {'url': p['url'], 'how': p['how']}; R['plays'].append(d); name = f"{JOB['name']}-{n + 1}-{p['how']}"
     try:
-        s = '/session/' + call('POST', '/session', {'capabilities': {'alwaysMatch': {'browserName': 'safari'}}})['sessionId']
+        s = '/session/' + call('POST', '/session', {'capabilities': {'alwaysMatch': ({'browserName': 'chrome', 'goog:chromeOptions': {'args': ['--no-first-run', '--window-size=1200,760'] + JOB.get('flags', []), 'excludeSwitches': ['enable-automation']}} if CH else {'browserName': 'safari'})}})['sessionId']
         js = lambda c: call('POST', s + '/execute/sync', {'script': c, 'args': []})
-        call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W, 'height': H + 90})
-        a = js('return[innerWidth,innerHeight]'); r = call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W + W - a[0], 'height': H + 90 + H - a[1]}); d['window'] = r; d['inner'] = js('return[innerWidth,innerHeight]')
-        sh('osascript -e \'tell application "Safari" to activate\'')
+        call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W, 'height': H + 130})
+        a = js('return[innerWidth,innerHeight]'); r = call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W + W - a[0], 'height': H + 130 + H - a[1]}); d['window'] = r; d['inner'] = js('return[innerWidth,innerHeight]')
+        sh('osascript -e \'tell application "' + ("Google Chrome" if CH else "Safari") + '" to activate\'')
         call('POST', s + '/timeouts', {'pageLoad': 60000})
         go = "setTimeout(()=>location.href=" + json.dumps(p['url']) + ",1200)"
         if p['how'] == 'film':
