@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    A still map of the lower 48 in fine lines. 32 lights come on once, in the order of the nights. The first, long version is in ../map-long/ */
-import {land,lines,colleges} from './data.js?v=ceb9eb22';
+import {land,lines,colleges} from './data.js?v=2b8cf7e0';
 export {colleges};
 export const N=colleges.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,CX=colleges.map(c=>c[2]),CY=colleges.map(c=>c[3]);

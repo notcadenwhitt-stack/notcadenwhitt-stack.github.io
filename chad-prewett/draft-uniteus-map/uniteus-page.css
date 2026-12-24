@@ -121,7 +121,7 @@ body{background:#121417}
 .um.live .um-stage{position:relative;height:calc(100svh - var(--bar,4.5rem));min-height:16rem;max-height:62rem;padding:0;overflow:hidden}
 .um.live canvas{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.um.ready canvas{opacity:1}
 .um.live .um-head,.um.live .um-now,.um.live .um-stage ol{position:absolute;z-index:1;margin:0}
-.um.live .um-head,.um.live .um-now{pointer-events:none}
+.um.live .um-head,.um.live .um-now{pointer-events:none}.um.live:not(.ready) ol{opacity:0;transition:none}
 .um.live .um-now{display:block;opacity:0;transition:opacity .25s}.um[data-pick] .um-now{opacity:1}
 .um-now b{display:block;font-weight:750;line-height:1;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 .um-now span{display:block;color:var(--uu-gold);font-weight:400}

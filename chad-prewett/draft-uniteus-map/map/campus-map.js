@@ -1,5 +1,5 @@
 /* The campus map on the page. The words are real text; only the map and its lights are drawn. Loaded by uniteus-page.js when the section is near. */
-import * as M from './campus-core.js?v=ceb9eb22';import {SIDE} from './labels.js?v=ceb9eb22';
+import * as M from './campus-core.js?v=2b8cf7e0';import {SIDE} from './labels.js?v=2b8cf7e0';
 const {N,colleges,DONE,lit}=M,still=matchMedia('(prefers-reduced-motion:reduce)');
 export function start(sec){
   const stage=sec.querySelector('.um-stage'),cv=sec.querySelector('canvas'),c=cv.getContext('2d',{alpha:false}),head=sec.querySelector('.um-head'),num=sec.querySelector('.um-num'),word=sec.querySelector('.um-word'),now=sec.querySelector('.um-now'),ol=sec.querySelector('ol'),li=[...ol.children];
