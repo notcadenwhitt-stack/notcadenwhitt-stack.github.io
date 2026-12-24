@@ -11,9 +11,9 @@
 .dk-t h3{margin-top:var(--s2);font-size:clamp(1.875rem,1rem + 2.3vw,3.5rem);line-height:1.04;letter-spacing:var(--track-h2);text-wrap:balance}
 .dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem}
 .swap{animation:swap 420ms var(--ease)}@keyframes swap{from{opacity:0;transform:translateX(18px)}}
-.dk-clock{align-self:end;display:grid;grid-template-columns:auto auto;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dk-clock{align-self:end;display:grid;justify-content:start;grid-template-columns:auto auto;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .dk-clock b{font-weight:400;font-size:clamp(3.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.07em}
-.dk-clock u{text-decoration:none;margin-inline:-.2em}
+.dk-clock u{text-decoration:none;margin-inline:-.13em}
 .dk-clock i{font-style:normal;font-size:clamp(1.5rem,2.6vw,2.75rem);color:var(--mist);min-width:2ch}
 .dk-clock span{grid-column:1/-1;margin-left:.4rem;justify-self:start;margin-top:var(--s4);color:var(--mist);font-size:1rem}
 .dk-tape{position:relative;height:clamp(7rem,17svh,10rem);border-block:1px solid var(--line-pond);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
