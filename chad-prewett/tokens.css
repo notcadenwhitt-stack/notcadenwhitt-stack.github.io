@@ -5,6 +5,7 @@
 :root{
   /* Color: the five */
   --pond:#08252B;      /* dark sections, header, footer */
+  --night:#05181D;     /* the opener: pond with the lights down */
   --barn:#C43D28;      /* anything you press, and marker handwriting */
   --lamp:#F3D08A;      /* small lights on pond: keyboard ring, open marks */
   --glass:#EAF1F0;     /* the mirror, quiet sections */
