@@ -3,23 +3,25 @@
 .big-h{font-size:clamp(2.5rem,1rem + 5vw,6rem);line-height:1;letter-spacing:var(--track-display)}
 .home h2{text-wrap:balance}
 
-/* Years: the photo stays put while the words go by */
-.years{display:grid;grid-template-columns:minmax(0,1fr) 54vw;position:relative}
-.years-pic{grid-column:2;grid-row:1;position:sticky;top:4.5rem;height:calc(100svh - 4.5rem);overflow:hidden}
-.years-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.years-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--pond) 0,rgba(8,37,43,0) 24%),linear-gradient(var(--pond) 0,rgba(8,37,43,0) 14%)}
-.years-txt{grid-column:1/-1;grid-row:1;position:relative;padding-left:var(--edge);pointer-events:none}
-.years-txt .scr{width:min(46vw,46rem);min-height:100svh;padding-top:4.5rem;display:grid;align-content:center;justify-items:start;gap:var(--s5);pointer-events:auto}
-.years-txt .lead{max-width:28rem}
-.years blockquote p{font-family:var(--serif);font-weight:500;font-size:clamp(1.75rem,.9rem + 2.3vw,3rem);line-height:1.16;letter-spacing:-.02em;text-wrap:pretty}
-.years blockquote footer{color:var(--mist)}.years blockquote b{color:#fff;font-weight:var(--w-strong)}
+/* Bruce: a real photo in its own colours on white, so the page turns light the moment the hero ends */
+.bruce{display:grid;grid-template-columns:60vw minmax(0,1fr);background:var(--paper)}
+.bruce .big-h{grid-column:1/-1;padding:clamp(3rem,7.5svh,5rem) var(--edge) clamp(2rem,5svh,3rem);font-size:clamp(2.5rem,5.15vw,6.5rem);text-wrap:balance}
+.bruce figure{aspect-ratio:3/2;overflow:hidden}
+.bruce img{width:100%;height:100%;object-fit:cover}
+.br-t{display:grid;align-content:space-between;gap:var(--s6);padding:0 var(--edge) var(--s7) var(--s7)}
+.br-t blockquote p{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,.85rem + 1.45vw,2.5rem);line-height:1.22;letter-spacing:-.015em;text-wrap:pretty}
+.br-t blockquote footer{margin-top:var(--s4);color:var(--steel)}.br-t blockquote b{color:var(--ink);font-weight:var(--w-strong)}
+.br-t .link{display:inline-block;padding-block:var(--s2)}
+.br-t .lead{max-width:26rem;margin-bottom:var(--s4)}
+@media (min-width:60rem){.bruce{scroll-margin-top:4.5rem}}
 
 /* The talks: the list rolls past Chad's finger, and the one he points at is on */
 .wheel{--i:0;position:relative;background:var(--glass)}
-.wh-stage{position:relative;overflow:hidden}
+.wh-stage{position:relative;isolation:isolate;overflow:hidden}
+.wh-bg{position:absolute;inset:0;z-index:-1}.wh-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .wh-chad img{display:block}
 .wh-list h3{font-size:clamp(2.25rem,1rem + 3.7vw,5rem);line-height:1;letter-spacing:var(--track-display)}
-.wh-list p{font-size:var(--t-lead);line-height:var(--lh-lead)}
+.wh-list p{margin-top:var(--s4);font-size:var(--t-lead);line-height:var(--lh-lead)}
 .wh-foot{display:flex;align-items:center;gap:var(--s5)}
 @media (min-width:60rem){
   .wh-stage{min-height:100svh}.roll .wh-stage{height:100svh;min-height:36rem}
@@ -35,11 +37,11 @@
   .roll .wh-list{-webkit-mask:linear-gradient(transparent,#000 3%,#000 80%,transparent);mask:linear-gradient(transparent,#000 3%,#000 80%,transparent)}
   .roll .wh-list li{position:absolute;inset:0 0 auto;margin:0;transform:translateY(var(--y,0));transition:transform 620ms var(--ease),opacity 260ms var(--ease)}
   .roll .wh-list .past{opacity:0;pointer-events:none}
-  .roll .wh-list h3{color:#A9BDBD;transition:color 420ms var(--ease);cursor:pointer}
+  .roll .wh-list h3{color:rgba(18,33,31,.44);transition:color 420ms var(--ease);cursor:pointer}
   .roll .wh-list p{max-width:25rem;margin-top:var(--s4);opacity:0;transition:opacity 240ms var(--ease)}
   .roll .wh-list .at h3{color:var(--ink);cursor:default}
   .roll .wh-list .at p{opacity:1;transition-delay:200ms}
-  @media (hover:hover){.roll .wh-list li:not(.at) h3:hover{color:var(--steel)}}
+  @media (hover:hover){.roll .wh-list li:not(.at) h3:hover{color:rgba(18,33,31,.7)}}
 }
 
 /* Level Up: the photo opens from a framed picture to the full screen */
@@ -85,28 +87,25 @@
 
 /* Facebook */
 .feed{background:var(--glass);padding-block:var(--s8)}
-.feed-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:var(--s5)}
-.feed-who{display:grid;gap:var(--s6);justify-items:start;align-content:start}
-.fb{position:relative;display:block;overflow:hidden;border-radius:var(--r);color:inherit;text-decoration:none;background:#fff}
-.fb p{font-family:var(--serif);font-weight:500;font-size:1.375rem;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
-.fb-words{grid-column:1;align-self:end;display:grid;gap:var(--s5);padding:var(--s6);margin-right:var(--s5)}
-.fb-words span{display:flex;align-items:center;gap:var(--s3);font-weight:var(--w-strong)}
-.fb-words img{width:3rem;height:3rem;border-radius:50%}
-.fb-words p{font-size:clamp(1.5rem,.8rem + 1.4vw,2.25rem);line-height:1.16}
-.fb-pic{grid-row:1/3;height:clamp(32rem,calc(100svh - 12.5rem),46rem)}
-.fb-pic.a{grid-column:2}.fb-pic.b{grid-column:3}
-.fb-pic img{width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
-.fb-pic p{position:absolute;inset:auto 0 0;padding:var(--s9) var(--s5) var(--s5);color:#fff;background:linear-gradient(rgba(5,24,29,0),rgba(5,24,29,.92) 85%)}
-@media (hover:hover){.fb-pic:hover img{scale:1.03}}
+.feed-top .btn{flex:none}
+.feed-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);margin-bottom:var(--s6)}
+.feed-grid{--ph:clamp(16rem,46svh,28rem);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) calc(var(--ph)*.8);gap:var(--s5)}
+.fb{display:grid;grid-template-rows:auto 1fr auto;align-content:start;overflow:hidden;border-radius:var(--r);color:inherit;text-decoration:none;background:#fff}
+.ph{display:block;overflow:hidden;height:var(--ph)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:scale 1.2s var(--ease)}
+.fb p{padding:var(--s5) var(--s5) var(--s3);font-family:var(--serif);font-weight:500;font-size:1.375rem;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
+.fb time{padding:0 var(--s5) var(--s5);color:var(--steel);font-size:var(--t-small)}
+@media (hover:hover){.fb:hover .ph img{scale:1.03}}
 
 @media (max-width:59.99rem){
-  .years{display:block}
-  .years-pic{position:relative;top:0;height:min(118vw,44rem)}
-  .years-pic::after{background:linear-gradient(var(--pond) 0,rgba(8,37,43,0) 14%,rgba(8,37,43,0) 66%,var(--pond))}
-  .years-txt{padding:0 var(--edge) var(--s9)}
-  .years-txt .scr{width:auto;min-height:0;padding-top:0;align-content:start}
-  .years blockquote{margin-top:var(--s8)}
+  .bruce{grid-template-columns:minmax(0,1fr)}
+  .bruce figure{aspect-ratio:1.2}.bruce img{object-position:12% 0}
+  .br-t{padding:var(--s6) var(--edge) var(--s8)}
   .wh-stage{display:flex;flex-direction:column;padding:var(--s8) var(--edge) 0}
+  /* the gym sits behind Chad only, so no line of text crosses it */
+  .wheel{background:#D6D4CD}
+  .wh-bg{inset:auto 0 0;height:min(118vw,38rem);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}.wh-bg img{object-position:62% 100%}
+  .wh-foot{margin-bottom:var(--s7)}
   .wh-h{font-size:var(--t-h3);margin-bottom:var(--s6)}
   .wh-list{display:grid;gap:var(--s6);order:2}.wh-list p{margin-top:var(--s2)}
   .wh-foot{order:3;flex-direction:column;align-items:stretch;gap:var(--s3);margin-top:var(--s7)}.wh-foot .btn{min-height:3.5rem}
@@ -119,9 +118,7 @@
   .hear-grid{grid-template-columns:minmax(0,1fr);gap:var(--s7)}
   .lead-ep{grid-row:auto}
   .ep:not(.lead-ep){grid-template-columns:8rem minmax(0,1fr);gap:var(--s5);align-items:start}
-  .feed-grid{grid-template-columns:1fr 1fr}
-  .feed-who,.fb-words{grid-column:1/-1;margin:0}
-  .fb-pic.a{grid-column:1;grid-row:auto}.fb-pic.b{grid-column:2;grid-row:auto}.fb-pic{height:26rem}
+  .feed-grid{grid-template-columns:1fr 1fr}.fb:first-child{grid-column:1/-1}.ph{height:auto;aspect-ratio:3/2}.fb:not(:first-child) .ph{aspect-ratio:4/5}
 }
-@media (max-width:39.99rem){.feed-grid{grid-template-columns:minmax(0,1fr)}.fb-pic.a,.fb-pic.b{grid-column:1;height:110vw}.wh-list h3{font-size:clamp(2rem,10vw,2.75rem)}.ep:not(.lead-ep){grid-template-columns:7rem minmax(0,1fr)}}
+@media (max-width:39.99rem){.feed-top{flex-direction:column;align-items:flex-start}.fb:nth-child(2) .ph{aspect-ratio:3/2}.feed-grid{grid-template-columns:minmax(0,1fr)}.fb:first-child{grid-column:auto}.wh-list h3{font-size:clamp(2rem,10vw,2.75rem)}.ep:not(.lead-ep){grid-template-columns:7rem minmax(0,1fr)}}
 .again{display:none}.roll .again{display:block}
