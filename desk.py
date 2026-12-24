@@ -22,13 +22,14 @@ for(const [K,ns] of [[CanvasRenderingContext2D,['drawImage','createPattern','get
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(s, *a): pass
     threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Q, directory='site')).serve_forever, daemon=True).start()
+sh('defaults write com.apple.dock autohide -bool true; killall Dock'); time.sleep(2)       # this throwaway Mac's Dock takes room the window needs
 W, H = JOB.get('w', 1145), JOB.get('h', 640)
 LOOK = """const c=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}),e=c&&c.getExtension('WEBGL_debug_renderer_info');
 return{still:matchMedia('(prefers-reduced-motion:reduce)').matches,warn:window.__w,mirror:document.documentElement.dataset.mirror,title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
 for n, p in enumerate(JOB['plays']):
     d = {'url': p['url'], 'how': p['how']}; R['plays'].append(d); name = f"{JOB['name']}-{n + 1}-{p['how']}"
     try:
-        s = '/session/' + call('POST', '/session', {'capabilities': {'alwaysMatch': ({'browserName': 'chrome', 'goog:chromeOptions': {'args': ['--no-first-run', '--window-size=1200,760'] + JOB.get('flags', []), 'excludeSwitches': ['enable-automation']}} if CH else {'browserName': 'safari'})}})['sessionId']
+        s = '/session/' + call('POST', '/session', {'capabilities': {'alwaysMatch': ({'browserName': 'chrome', 'goog:chromeOptions': {'args': ['--no-first-run', '--disable-infobars', '--test-type', '--window-size=1200,760'] + JOB.get('flags', []), 'excludeSwitches': ['enable-automation']}} if CH else {'browserName': 'safari'})}})['sessionId']
         js = lambda c: call('POST', s + '/execute/sync', {'script': c, 'args': []})
         call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W, 'height': H + 130})
         a = js('return[innerWidth,innerHeight]'); r = call('POST', s + '/window/rect', {'x': 0, 'y': 30, 'width': W + W - a[0], 'height': H + 130 + H - a[1]}); d['window'] = r; d['inner'] = js('return[innerWidth,innerHeight]')
