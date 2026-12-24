@@ -245,3 +245,18 @@
 @media (min-width:60rem){.tracks:not(.on) .tr-t{font-size:min(clamp(1.5rem,-.35rem + 3.1vw,2.75rem),5.5vw - 2.15rem)}}
 /* Facebook is a plain link at every size, so Book Chad is the only red button on the screen */
 .feed .fb-all{display:inline-flex;align-items:center;justify-self:start;min-height:2.75rem}
+
+/* Five talks, premium pass row 5: the wall fades into the pond green, the names stay clear of Chad's hand (its left edge sits 1.17 stage heights from the right) */
+.wh-bg{position:relative;overflow:hidden}
+.wh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--pond),rgba(8,37,43,.8) 10%,rgba(8,37,43,.32) 22%,rgba(8,37,43,0) 34%),linear-gradient(0deg,var(--pond),rgba(8,37,43,0) 20%)}
+@media (min-width:60rem) and (min-aspect-ratio:3/2){
+  .wh-stage{--h:max(calc(100svh - var(--bar)),30rem);--free:calc(100vw - var(--edge) - 1.21*var(--h) - 2.25rem)}
+  .wh-bg{position:absolute}
+  .wh-bg::after{background:linear-gradient(90deg,var(--pond) calc(var(--edge) + .5*var(--free)),rgba(8,37,43,.82) calc(var(--edge) + .78*var(--free)),rgba(8,37,43,.38) calc(100% - 1.14*var(--h)),rgba(8,37,43,.1) calc(100% - .96*var(--h)),rgba(8,37,43,0) calc(100% - .8*var(--h)))}
+  .wh-list{width:min(var(--free),40rem)}
+  .wh-list h3{font-size:clamp(1.5rem,var(--free)/8.9,min(3.6vw,8.2svh,5rem))}
+  .roll .wh-list h3{color:#9FB3B5}
+  @media (hover:hover){.roll .wh-list li:not(.at) h3:hover{color:#D5DFE0}}
+}
+/* phones: closer on Chad */
+@media (max-width:47.99rem) and (min-height:30.01rem){.wh-bg img{transform:scale(1.28);transform-origin:98% 6%}}

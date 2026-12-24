@@ -12,34 +12,33 @@
 .dk-art img{display:block;width:100%;height:100%;object-fit:cover}
 .dk-show{font-weight:var(--w-strong)}.dk-show span{margin-left:var(--s4);color:var(--mist);font-weight:400}
 .dk-t h3{margin-top:var(--s2);font-size:clamp(1.875rem,1rem + 2.3vw,3.5rem);line-height:1.04;letter-spacing:var(--track-h2);text-wrap:balance}
-.dk-line{margin-top:var(--s3);color:var(--mist);max-width:29rem;text-wrap:balance}.dk-line:empty,.tr-d{display:none}
+.tr-d{display:none}
 .swap{animation:swap 420ms var(--ease)}@keyframes swap{from{opacity:0;transform:translateX(18px)}}
-.dk-clock{align-self:end;display:grid;justify-content:start;grid-template-columns:auto auto;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dk-clock{align-self:end;padding-right:var(--s7);display:grid;justify-content:start;align-items:baseline;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .dk-clock b{font-weight:400;font-size:clamp(3.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.07em}
 .dk-clock u{text-decoration:none;margin-inline:-.13em}
-.dk-clock i{font-style:normal;font-size:clamp(1.5rem,2.6vw,2.75rem);color:var(--mist);min-width:2ch}
-.dk-clock span{grid-column:1/-1;margin-left:.4rem;justify-self:start;margin-top:var(--s4);color:var(--mist);font-size:1rem}
+.dk-clock span{margin-left:.4rem;justify-self:start;margin-top:var(--s4);color:var(--mist);font-size:1rem}
 .dk-tape{position:relative;height:clamp(7rem,17svh,10rem);border-block:1px solid var(--line-pond);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .dk-tape.drag{cursor:grabbing}.dk-tape canvas{display:block;width:100%;height:100%}
 .dk-tape:focus-visible{outline-offset:-4px}
 .dk-bar{display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s5)}
 .dk-b,.dk-play{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);height:3rem;border:0;border-radius:var(--r);color:#fff;cursor:pointer;font-family:var(--mono);font-size:1rem}
-.dk-b{min-width:3rem;padding:0 var(--s3);background:none;box-shadow:inset 0 0 0 1px var(--line-pond);transition:background var(--quick)}
-.dk-b[hidden]{display:none}.dk-rate{width:4.25rem}
+.dk-b{min-width:3rem;padding:0 var(--s3);background:none;transition:background var(--quick)}
+.dk-b[hidden]{display:none}@media (min-width:60rem){.dk-b:first-child{margin-left:-.75rem}}.dk-rate{width:4.25rem}
 .dk-b svg{width:1.375rem;height:1.375rem;fill:currentColor}
 .dk-play{width:4.5rem;background:var(--barn);transition:background var(--quick)}
 .dk-play svg{width:1.75rem;height:1.75rem;fill:#fff}
 .p2,.live .p1{display:none}.live .p2{display:block}
 .dk-b:active,.dk-play:active{transform:translateY(1px)}
 @media (hover:hover){.dk-b:hover{background:var(--pond-up)}.dk-play:hover{background:var(--barn-deep)}}
-.dk-map{position:relative;flex:1;height:3rem;margin-inline:var(--s4);cursor:pointer;background:linear-gradient(var(--line-pond),var(--line-pond)) center/100% 4px no-repeat}
+.dk-map{position:relative;flex:1;height:3rem;margin-left:var(--s4);cursor:pointer;background:linear-gradient(var(--line-field),var(--line-field)) center/100% 4px no-repeat}
 .dk-fill{position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;background:#fff;transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 .dk-map button{position:absolute;top:0;width:1.5rem;height:3rem;margin-left:-.75rem;padding:0;border:0;background:linear-gradient(var(--lamp),var(--lamp)) center/3px 1.25rem no-repeat;cursor:pointer}
 .dk-map button::after{content:attr(data-l);position:absolute;bottom:100%;left:.5rem;padding:.4rem .6rem;border-radius:var(--r);background:#fff;color:var(--ink);font:500 .875rem/1.2 var(--sans);white-space:pre;opacity:0;pointer-events:none;transition:opacity var(--quick)}
 .dk-map .r::after{left:auto;right:.5rem}
 .dk-map button:hover::after,.dk-map button:focus-visible::after{opacity:1}
 .dk-say{min-width:0;color:var(--mist);font-size:var(--t-small)}.dk-say:empty{display:none}
-.dk-out{white-space:nowrap}
+.dk-out{display:none;white-space:nowrap}.lost .dk-out{display:inline-block}.dk-now{display:none}
 .dk-spot{min-height:6rem;padding:0 var(--s5) var(--s4)}.dk-spot[hidden]{display:none}.dk-spot iframe{display:block;border:0;border-radius:12px}
 /* At rest: a track list. The row you pick opens into the player */
 .tracks{position:relative;z-index:2;border-top:1px solid var(--line-pond)}
@@ -71,14 +70,27 @@
 @media (hover:hover){.on .tr:hover{background:var(--night);box-shadow:inset 0 0 0 1px var(--mist)}}
 .listen .more{margin-top:var(--s5)}
 @media (max-width:59.99rem){
-  .dk-top{grid-template-columns:5rem minmax(0,1fr);gap:var(--s3) var(--s4);padding:var(--s4)}
-  .dk-art{width:5rem;align-self:start}.dk-clock{grid-column:1/-1;grid-template-columns:auto auto 1fr}.dk-clock b{font-size:clamp(3.5rem,18vw,8rem)}.dk-line{display:none}.dk-clock span{grid-column:3;grid-row:1;justify-self:end;margin:0}
-  .dk-t h3{margin-top:2px;font-size:1.5rem}.dk-tape{height:5.5rem}
-  .dk-show span{display:block;margin:0}
-  .dk-bar{flex-wrap:wrap;gap:var(--s2) var(--s3);padding:var(--s3) var(--s4)}.dk-play{flex:1}
-  .dk-map{order:5;flex:0 0 100%;margin:0}.dk-say{order:6}.dk-out{order:7}
-  .dk-spot{padding-inline:var(--s4)}
-  .dk-t{padding-right:var(--s7)}
+  /* The picked one on a phone, in three lines of a fixed height so nothing under it moves: who, where you are, and the buttons with the time */
+  .deck{display:grid;grid-template-columns:4rem minmax(0,1fr) auto auto auto;grid-template-rows:4rem 2.75rem 3rem;align-items:center;padding:.75rem}
+  .dk-top,.dk-bar{display:contents}
+  .dk-tape,.dk-clock span,.dk-show span,.dk-rate,.dk-map button{display:none}
+  .dk-art{width:4rem;grid-area:1/1}
+  .dk-t{grid-area:1/2/2/6;display:flex;flex-direction:column-reverse;padding-left:.75rem}
+  .dk-t h3{margin:0;padding-right:2.25rem;font-size:clamp(1.0625rem,calc((100vw - 2*var(--edge) - 8.5rem)/10.6),1.5rem);line-height:1.15;letter-spacing:-.02em}
+  .dk-show{margin-top:4px;color:var(--mist);font-weight:400;line-height:1.35}
+  .dk-x{top:0;right:0}.dk-x svg{width:1.25rem;height:1.25rem}
+  .dk-map{grid-area:2/1/3/6;height:2.75rem;margin:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .dk-now{display:block;position:absolute;top:calc(50% - .5rem);left:0;width:3px;height:1rem;margin-left:-1.5px;background:var(--marker-pond);pointer-events:none}
+  .dk-clock{grid-area:3/1/4/3;align-self:center;padding:0}.dk-clock b{font-size:2rem;line-height:1;letter-spacing:-.05em}
+  .dk-bar [data-skip="-15"]{grid-area:3/3}.dk-play{grid-area:3/4;width:4rem;margin-inline:var(--s1)}.dk-bar [data-skip="30"]{grid-area:3/5;margin-right:-.25rem}
+  .dk-b{gap:3px;padding:0 .25rem}
+  .dk-say{grid-area:1/2/2/6;place-self:end;line-height:1.5}
+  /* Spotify's own player has its own cover, play button and time, so ours step aside */
+  .dk-spot{grid-area:2/1/4/6;align-self:end;min-height:5rem;padding:0}
+  .spot .dk-art,.spot :is(.dk-map,.dk-clock,.dk-b,.dk-play){display:none}.spot .dk-t{grid-column-start:1;padding-left:0}.spot:not(.lost) .dk-say{display:none}
+  .spot .dk-t h3{font-size:clamp(1rem,calc((100vw - 2*var(--edge) - 3.75rem)/15.9),1.5rem)}
+  /* It won't play: say so where the bar was, with the way out under it */
+  .lost :is(.dk-map,.dk-clock,.dk-b){display:none}.lost .dk-play{margin-right:0}.lost .dk-say{grid-area:2/1/3/6;place-self:center start;color:#fff;font-size:1rem}.lost .dk-out{position:relative;grid-area:3/1/4/4;justify-self:start}.dk-out::after{content:"";position:absolute;inset:-.6rem 0}
   /* Rows on a phone: cover with the play mark on it, the title on one line, then who and how long */
   .tr-s span{display:none}
   .tr{grid-template-columns:4rem auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 .75rem;align-items:baseline;padding:var(--s3) 0}
@@ -88,9 +100,10 @@
   .tr-n{grid-area:3/3/4/4;font-size:.9375rem}
   .tracks .tr .tr-p{grid-area:1/1/5/2;place-self:end;width:1.625rem;height:1.625rem;border-radius:var(--r) 0 var(--r) 0;background:var(--barn);box-shadow:none}
   .tracks .tr .tr-p svg{width:1rem;height:1rem;fill:#fff}
-  .tracks.on{grid-template-columns:minmax(0,1fr);gap:0;margin-top:var(--s2)}.on li:not(:last-child){border-bottom:1px solid var(--line-pond)}
-  .on .tr{grid-template-columns:3rem minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:var(--s2) 0;box-shadow:none}
-  .on .tr-a{width:3rem;grid-area:1/1}.on .tr-w{grid-area:1/2}.on .tr-t{font-size:clamp(1rem,4.4vw,1.125rem)}.on .tr-n{grid-area:1/3;margin:0}.tracks.on .tr .tr-p{display:none}
+  /* The picked one and the three under it take the same room as the four rows did, so the page never moves */
+  .tracks.on{grid-template-columns:minmax(0,1fr);gap:0;margin-top:7px}.on li:not(.open)~li:not(.open){border-top:1px solid var(--line-pond)}
+  .on .tr{grid-template-columns:2.5rem minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;padding:var(--s2) .75rem;border-radius:0;box-shadow:none}
+  .on .tr-a{width:2.5rem;grid-area:1/1}.on .tr-w{grid-area:1/2}.on .tr-t{font-size:clamp(1rem,4.4vw,1.125rem);text-wrap:balance}.on .tr-n{grid-area:1/3;margin:0}.tracks.on .tr .tr-p{display:none}
 }
 @media (prefers-reduced-motion:reduce){.swap{animation:none}.tr-a,.tr-s,.tr-w{transition:none}}
 /* Short windows, like a laptop with the browser's bars showing: the whole player fits under the menu */
@@ -98,7 +111,6 @@
   .dk-top{padding:var(--s4) var(--s5);gap:var(--s5)}
   .dk-art{width:clamp(6rem,17svh,9rem)}
   .dk-t h3{font-size:clamp(1.75rem,.6rem + 2vw,2.5rem);max-width:17em}
-  .dk-line{margin-top:var(--s2)}
   .dk-clock b{font-size:clamp(3.25rem,7vw,6rem)}.dk-clock span{margin-top:var(--s2)}
   .dk-tape{height:clamp(5.5rem,15svh,7rem)}
   .dk-bar{padding-block:var(--s3)}
