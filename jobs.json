@@ -1,14 +1,38 @@
 [
  {
-  "name": "playsmall",
+  "name": "lusmall",
   "device": "small",
-  "ref": "49749c993367488e35a2a006bfff39d7d2bcef94",
+  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
   "modes": [
-   "player"
+   "walk"
   ],
   "pages": [
-   "home",
-   "watch"
+   "level-up",
+   "level-up:2"
+  ]
+ },
+ {
+  "name": "lunormal",
+  "device": "normal",
+  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "level-up",
+   "level-up:2"
+  ]
+ },
+ {
+  "name": "lularge",
+  "device": "large",
+  "ref": "5255833109424b2ad936429a6758bdbc6799994a",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "level-up",
+   "level-up:2"
   ]
  }
 ]
