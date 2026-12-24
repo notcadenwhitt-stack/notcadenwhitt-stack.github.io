@@ -34,7 +34,7 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
   section{padding:80px 0}
-  .top{display:grid;grid-template-columns:320px 1fr;gap:24px}
+  .top{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px}
   .score{background:var(--accent);color:#fff;border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
   .score .big{font:600 72px/1 var(--font-head)}
   .score .stars{color:#f2c14e;letter-spacing:3px;font-size:20px}
@@ -57,7 +57,8 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .stat .n{font:600 40px/1 var(--font-head);font-variant-numeric:tabular-nums}
   .stat .l{color:var(--muted);margin-top:8px;font-size:15px}
-  @media (max-width:860px){.top{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:420px){.card,.score{padding:24px 20px}.stats{gap:12px}.stat{padding:20px 16px}.pager{gap:4px}.pager button{width:24px}.pager button[aria-current="true"]{width:34px}}
 </style></head><body>
 <section><div class="wrap">
   <div class="eyebrow">Reviews</div>

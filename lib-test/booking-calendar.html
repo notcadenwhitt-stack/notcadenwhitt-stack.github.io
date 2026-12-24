@@ -82,7 +82,7 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
   .days button{background:var(--open-day);color:var(--ink)!important;font-weight:700!important;cursor:pointer}
   .days button[aria-pressed=true]{background:var(--picked);color:var(--picked-ink)!important}
   .clock{display:flex;padding:3px;border-radius:var(--radius);background:var(--switch-track)}
-  .clock button{min-width:40px;min-height:38px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
+  .clock button{min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:4px;background:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
   .clock button[aria-pressed=true]{background:var(--switch-on);color:var(--switch-on-ink);box-shadow:0 1px 2px rgba(20,24,22,.16)}
   .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .slots button{min-height:44px;padding:0 4px;border:1px solid var(--field-line);border-radius:var(--radius);background:#fff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}
@@ -121,7 +121,7 @@ addEventListener('DOMContentLoaded',function(){[].forEach.call(document.styleShe
     .month{padding:32px;border-right:1px solid var(--line);border-bottom:0}
     .form{padding:32px}
     
-    .times{position:relative;padding:32px 24px 0}
+    .times{position:relative;padding:32px 24px 0}.clock button{min-width:40px;min-height:38px}
     .slots{position:absolute;inset:92px 0 0;grid-template-columns:1fr;align-content:start;padding:3px 24px 24px;overflow-y:auto;scrollbar-width:thin}
   }
 </style></head><body>
