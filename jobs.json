@@ -21,5 +21,16 @@
    "home"
   ],
   "times": 4
+ },
+ {
+  "name": "r2film",
+  "device": "normal",
+  "modes": [
+   "film"
+  ],
+  "pages": [
+   "home",
+   "story"
+  ]
  }
 ]

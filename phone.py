@@ -22,10 +22,10 @@ class H(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(s.path); p = urllib.parse.unquote(u.path)
         if p == '/__ask':
             i = urllib.parse.parse_qs(u.query)['id'][0]
-            for _ in range(40):
+            for z in range(40):
                 try: return s.out(json.dumps(asks.setdefault(i, queue.Queue()).get(timeout=.5)).encode())
                 except queue.Empty:
-                    if cur[0] != i: return s.out(b'{"gone":1}')     # an older tab: let go of its connection
+                    if z > 8 and cur[0] != i: return s.out(b'{"gone":1}')     # an older tab: let go of its connection
             s.out(b'{}')
             return
         if p == '/__probe.js': return s.out(open('probe.js', 'rb').read(), TYPES['.js'])

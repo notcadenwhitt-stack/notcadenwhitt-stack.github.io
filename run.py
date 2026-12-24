@@ -5,8 +5,11 @@ JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['na
 PATH = dict(home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
+def again(path):
+    try: go(path)
+    except M.Silent as e: print('again:', e, flush=True); go(path)
 def tour(p, d, n, q=''):
-    go(PATH[p] + q); time.sleep(3); f = d['first'] = js('return __probe.now()'); shot(n + '00'); H = M.size()['height']; left = f['doc'] - f['ih']; per = H * .58; i = 0
+    again(PATH[p] + q); time.sleep(3); f = d['first'] = js('return __probe.now()'); shot(n + '00'); H = M.size()['height']; left = f['doc'] - f['ih']; per = H * .58; i = 0
     for rnd in range(4):
         for _ in range(min(36, int(left / per) + 1)): i += 1; swipe(.46); time.sleep(.8); shot(n + f'{i:02d}')
         s = d['end'] = js('return __probe.now()'); left = s['doc'] - s['ih'] - s['y']
@@ -15,7 +18,7 @@ def tour(p, d, n, q=''):
     for k in range(3): swipe(.4, False); time.sleep(.6)
     shot(n + 'up'); d['up'] = js('return __probe.now()'); d.update(js('return __probe.all()'))
 def film(p, d, n):
-    go(PATH[p]); time.sleep(3); f = js('return __probe.now()'); k = int((f['doc'] - f['ih']) / (M.size()['height'] * .42)) + 2
+    again(PATH[p]); time.sleep(3); f = js('return __probe.now()'); k = int((f['doc'] - f['ih']) / (M.size()['height'] * .42)) + 2
     with Film(n + 'scroll'):
         for i in range(min(k, 32)): swipe(.42, True, 600, 100)
     d.update(js('return __probe.all()'))
