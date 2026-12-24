@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    A still map of the lower 48 in fine lines. 32 lights come on once, in the order the names are set. Earlier versions: ../map-long/, ../map-calm/ */
-import {land,lines,colleges} from './data.js?v=696f4d44';
+import {land,lines,colleges} from './data.js?v=3c29c50b';
 export {colleges};
 export const N=colleges.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,CX=colleges.map(c=>c[2]),CY=colleges.map(c=>c[3]);
@@ -15,7 +15,7 @@ export const sprites=canvas=>({haze:glow(canvas,[[0,'rgba(195,161,88,1)'],[.2,'r
 /* s: {w,h,dpr, z,x,y (the framing: px per map unit, and where the map's corner sits), t (seconds), pick, light} */
 export function draw(c,G,s){
   const {w,h,dpr,z,x:ox,y:oy,t,pick,light}=s,on=WHEN.map(a=>smooth((t-a)/.6)),X=k=>ox+CX[k]*z,Y=k=>oy+CY[k]*z;
-  c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#121417';c.fillRect(0,0,w,h);
+  c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#121417';c.fillRect(0,0,w+2,h+2);
   c.save();c.translate(ox,oy);c.scale(z,z);c.lineJoin='round';c.lineWidth=.8/z;c.strokeStyle='rgba(242,242,238,.1)';c.beginPath();trace(c,lines);c.stroke();c.lineWidth=1/z;c.strokeStyle='rgba(242,242,238,.22)';c.beginPath();trace(c,land,true);c.stroke();c.restore();
   c.globalCompositeOperation='lighter';
   for(let k=0;k<N;k++)if(on[k]){const r=74*z;c.globalAlpha=on[k]*.23;c.drawImage(G.haze,X(k)-r,Y(k)-r,r*2,r*2)}

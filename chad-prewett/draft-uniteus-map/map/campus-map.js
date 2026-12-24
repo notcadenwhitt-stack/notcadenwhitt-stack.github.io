@@ -1,5 +1,5 @@
 /* The campus section. The 32 names are real text and do the talking; each goes from grey to white as its light comes on. Loaded by uniteus-page.js when the section is near. */
-import * as M from './campus-core.js?v=696f4d44';
+import * as M from './campus-core.js?v=3c29c50b';
 const {N,DONE,lit}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),B=28; // B: room for the glow, same as --b in the css
 export function start(sec){
   const cv=sec.querySelector('canvas'),c=cv.getContext('2d',{alpha:false}),box=sec.querySelector('.um-map'),num=sec.querySelector('.um-num'),word=sec.querySelector('.um-word'),li=[...sec.querySelectorAll('ol>li')];
@@ -17,5 +17,5 @@ export function start(sec){
   li.forEach((l,i)=>{l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&choose(i));l.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&choose(-1));l.addEventListener('click',()=>choose(i))});
   cv.addEventListener('click',e=>choose(at(e,30)));cv.addEventListener('pointermove',e=>e.pointerType==='mouse'&&choose(at(e,20)));cv.addEventListener('pointerleave',e=>e.pointerType==='mouse'&&choose(-1));
   new ResizeObserver(size).observe(cv);size();still.addEventListener('change',()=>{if(still.matches){t=99;go()}});sec.classList.add('ready');
-  // plays once, when the map is in view with the first names under it or beside it
-  if(t<0)new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();t=0;t0=0;go()},{threshold:.85,rootMargin:'0px 0px -8% 0px'}).observe(box)}
+  // plays once, when the map is in view with the first names under it or beside it, or when someone jumps straight to the last names
+  if(t<0){const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();t=0;t0=0;go()},{threshold:.85,rootMargin:'0px 0px -8% 0px'});o.observe(box);o.observe(li[N-1])}}
