@@ -36,7 +36,7 @@
 .dk-map button:hover::after,.dk-map button:focus-visible::after{opacity:1}
 .dk-say{min-width:0;color:var(--mist);font-size:var(--t-small)}.dk-say:empty{display:none}
 .dk-out{white-space:nowrap}
-.dk-spot{padding:0 var(--s5) var(--s4)}.dk-spot[hidden]{display:none}.dk-spot iframe{display:block;border:0;border-radius:12px}
+.dk-spot{min-height:6rem;padding:0 var(--s5) var(--s4)}.dk-spot[hidden]{display:none}.dk-spot iframe{display:block;border:0;border-radius:12px}
 /* At rest: a track list. The row you pick opens into the player */
 .tracks{border-top:1px solid var(--line-pond)}
 .tracks li{overflow:clip;border-bottom:1px solid var(--line-pond)}
@@ -69,3 +69,13 @@
   .tr-p{grid-column:3;grid-row:1/4;width:3rem;height:3rem}
 }
 @media (prefers-reduced-motion:reduce){.swap{animation:none}}
+/* Short windows, like a laptop with the browser's bars showing: the whole player fits under the menu */
+@media (min-width:60rem) and (max-height:50rem){
+  .dk-top{padding:var(--s4) var(--s5);gap:var(--s5)}
+  .dk-art{width:clamp(6rem,17svh,9rem)}
+  .dk-t h3{font-size:clamp(1.75rem,.6rem + 2vw,2.5rem);max-width:17em}
+  .dk-line{margin-top:var(--s2)}
+  .dk-clock b{font-size:clamp(3.25rem,7vw,6rem)}.dk-clock span{margin-top:var(--s2)}
+  .dk-tape{height:clamp(5.5rem,15svh,7rem)}
+  .dk-bar{padding-block:var(--s3)}
+}

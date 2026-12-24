@@ -17,7 +17,7 @@ const run=()=>wheel.offsetHeight-stage.offsetHeight;
 function turn(){if(!R.classList.contains('roll'))return;const p=Math.min(.999,Math.max(0,-wheel.getBoundingClientRect().top/run())),n=Math.floor(p*N);if(n===at)return;at=n;li.forEach((l,i)=>{l.classList.toggle('at',i===at);l.classList.toggle('past',i<at)});place()}
 li.forEach((l,i)=>l.firstElementChild.addEventListener('click',()=>{if(R.classList.contains('roll'))scrollTo({top:wheel.offsetTop+run()*(i%N+.5)/N,behavior:still?'instant':'smooth'})}));
 function scroll(){
-  const past=hero.getBoundingClientRect().bottom<8;if(past!==on){on=past;top.classList.toggle('on',on);nav.classList.remove('open');q('.menu').setAttribute('aria-expanded','false')}
+  const past=hero.getBoundingClientRect().bottom<(wide.matches?innerHeight*.5:8);if(past!==on){on=past;top.classList.toggle('on',on);nav.classList.remove('open');q('.menu').setAttribute('aria-expanded','false')}
   turn();
   if(!still){const s=lit.getBoundingClientRect(),g=(innerHeight*.86-s.top)/(innerHeight*.5)*words.length;words.forEach((w,i)=>w.style.setProperty('--w',Math.min(1,Math.max(0,g-i)).toFixed(2)));const r=lift.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){const o=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));lift.style.setProperty('--o',(o*o*(3-2*o)).toFixed(4))}}}
 let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;scroll()})},{passive:true});
