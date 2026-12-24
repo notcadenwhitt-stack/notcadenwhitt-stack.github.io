@@ -1,6 +1,6 @@
 [
  {
-  "name": "ewsmall",
+  "name": "exsmall",
   "device": "small",
   "ref": "f8dc4367e360344db45198f38e5a9b839e4740a7",
   "site": "site/chad-prewett",
@@ -9,10 +9,11 @@
   ],
   "pages": [
    "map"
-  ]
+  ],
+  "fix": "bubble"
  },
  {
-  "name": "ewnormal",
+  "name": "exnormal",
   "device": "normal",
   "ref": "f8dc4367e360344db45198f38e5a9b839e4740a7",
   "site": "site/chad-prewett",
@@ -22,10 +23,11 @@
   "pages": [
    "map"
   ],
-  "every": 2
+  "every": 2,
+  "fix": "bubble"
  },
  {
-  "name": "ewlarge",
+  "name": "exlarge",
   "device": "large",
   "ref": "f8dc4367e360344db45198f38e5a9b839e4740a7",
   "site": "site/chad-prewett",
@@ -35,10 +37,11 @@
   "pages": [
    "map"
   ],
-  "every": 3
+  "every": 3,
+  "fix": "bubble"
  },
  {
-  "name": "ewsmallside",
+  "name": "exsmallside",
   "device": "small",
   "ref": "f8dc4367e360344db45198f38e5a9b839e4740a7",
   "site": "site/chad-prewett",
@@ -49,10 +52,11 @@
    "map"
   ],
   "side": true,
-  "every": 5
+  "every": 5,
+  "fix": "bubble"
  },
  {
-  "name": "ewnormalside",
+  "name": "exnormalside",
   "device": "normal",
   "ref": "f8dc4367e360344db45198f38e5a9b839e4740a7",
   "site": "site/chad-prewett",
@@ -63,6 +67,7 @@
    "map"
   ],
   "side": true,
-  "every": 5
+  "every": 5,
+  "fix": "bubble"
  }
 ]

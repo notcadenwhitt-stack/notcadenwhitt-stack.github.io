@@ -101,5 +101,13 @@
     "  let from=null,slid=false;\n  let start0=[0,0],hold0=false;\n  cv.addEventListener('touchstart',e=>{const q=e.touches[0];start0=[q.clientX,q.clientY];hold0=false},{passive:true});\n  cv.addEventListener('touchmove',e=>{const q=e.touches[0],a=Math.abs(q.clientX-start0[0]),b=Math.abs(q.clientY-start0[1]);if(a>6&&a>b)hold0=true;if(hold0&&e.cancelable)e.preventDefault()},{passive:false});\n"
    ]
   ]
+ },
+ "bubble": {
+  "campus-map.js": [
+   [
+    "c.setTransform(1,0,0,1,0,0);c.drawImage(back,0,0)",
+    "c.setTransform(1,0,0,1,0,0);c.drawImage(back,0,0);c.setTransform(v.dpr,0,0,v.dpr,0,0)"
+   ]
+  ]
  }
 }
