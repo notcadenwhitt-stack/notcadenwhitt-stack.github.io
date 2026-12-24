@@ -1,34 +1,38 @@
 [
  {
-  "name": "mirrornow",
+  "name": "solidnormal",
   "device": "normal",
+  "fix": "solid",
   "modes": [
    "mirrors"
   ],
   "pages": [
    "home"
-  ]
+  ],
+  "times": 8
  },
  {
-  "name": "mirrordecode",
-  "device": "normal",
-  "fix": "decode",
+  "name": "solidlarge",
+  "device": "large",
+  "fix": "solid",
   "modes": [
    "mirrors"
   ],
   "pages": [
    "home"
-  ]
+  ],
+  "times": 8
  },
  {
-  "name": "mirrorfresh",
-  "device": "normal",
-  "fix": "fresh",
+  "name": "solidsmall",
+  "device": "small",
+  "fix": "solid",
   "modes": [
    "mirrors"
   ],
   "pages": [
    "home"
-  ]
+  ],
+  "times": 8
  }
 ]

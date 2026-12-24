@@ -19,5 +19,5 @@ P.audit=()=>{const W=innerWidth,shown=e=>{const s=getComputedStyle(e),r=e.getBou
  const nav=performance.getEntriesByType('navigation')[0]||{};
  return{ua:navigator.userAgent,dpr:devicePixelRatio,now:P.now(),wide,cut,small,tap,img,res,paint:performance.getEntriesByType('paint').map(e=>[e.name,Math.round(e.startTime)]),dcl:Math.round(nav.domContentLoadedEventEnd||0),load:Math.round(nav.loadEventEnd||0),classes:document.documentElement.className,canvas:q('canvas').map(c=>[name(c),c.width,c.height,c.className])}};
 P.all=()=>({media:P.media,log:P.log,touch:P.touch,click:P.click,errors:P.errors,gaps:P.gaps,audit:P.audit()});
-(async function ask(){for(;;){let c;try{c=await(await fetch('/__ask?id='+ID,{cache:'no-store'})).json()}catch(e){await new Promise(r=>setTimeout(r,500));continue}if(!c.n)continue;let o;try{o={n:c.n,v:await(new Function(...c.code))(...c.args)}}catch(e){o={n:c.n,e:String(e)}}try{await post('answer',o)}catch(e){}}})();
+(async function ask(){for(;;){let c;try{c=await(await fetch('/__ask?id='+ID,{cache:'no-store'})).json()}catch(e){await new Promise(r=>setTimeout(r,500));continue}if(c.gone)return;if(!c.n)continue;let o;try{o={n:c.n,v:await(new Function(...c.code))(...c.args)}}catch(e){o={n:c.n,e:String(e)}}try{await post('answer',o)}catch(e){}}})();
 })();

@@ -22,8 +22,11 @@ class H(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(s.path); p = urllib.parse.unquote(u.path)
         if p == '/__ask':
             i = urllib.parse.parse_qs(u.query)['id'][0]
-            try: s.out(json.dumps(asks.setdefault(i, queue.Queue()).get(timeout=20)).encode())
-            except queue.Empty: s.out(b'{}')
+            for _ in range(40):
+                try: return s.out(json.dumps(asks.setdefault(i, queue.Queue()).get(timeout=.5)).encode())
+                except queue.Empty:
+                    if cur[0] != i: return s.out(b'{"gone":1}')     # an older tab: let go of its connection
+            s.out(b'{}')
             return
         if p == '/__probe.js': return s.out(open('probe.js', 'rb').read(), TYPES['.js'])
         if p == '/__blank': return s.out(b'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><script src=/__probe.js></script><body style="height:300vh">', TYPES['.html'])
