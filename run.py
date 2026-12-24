@@ -210,7 +210,10 @@ def cmap(p, d, n):
     js("scrollTo({top:0,behavior:'instant'})"); time.sleep(1.5); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-80,behavior:'instant'})"); time.sleep(1); note(d, 'back', n, ST)
     if not JOB.get('side'):
         for k, o in (('turned', 'LANDSCAPE'), ('turned-back', 'PORTRAIT')):
-            M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, ST)
+            for w in range(3):
+                try: M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); break
+                except Exception as e: print('turn', w, str(e)[:120], flush=True); time.sleep(4)
+            time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, ST)
     d.update(js('return __probe.all()'))
 def sect(p, d, n):
     """Level Up's one-line section: into view, a thumb-length at a time."""

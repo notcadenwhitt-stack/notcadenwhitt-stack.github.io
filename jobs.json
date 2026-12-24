@@ -1,64 +1,53 @@
 [
  {
-  "name": "bigsmall",
+  "name": "bigfixside",
   "device": "small",
-  "ref": "569ea464825c79c6393168c636cad8d779b73927",
+  "side": true,
+  "ref": "5b15a06ecc4683fff4b90008f954778afc5a0391",
   "site": "site/chad-prewett",
   "modes": [
    "cmap"
   ],
   "pages": [
    "map"
-  ]
+  ],
+  "fix": "big"
  },
  {
-  "name": "bignormal",
-  "device": "normal",
-  "ref": "569ea464825c79c6393168c636cad8d779b73927",
+  "name": "bigfix",
+  "device": "small",
+  "ref": "5b15a06ecc4683fff4b90008f954778afc5a0391",
   "site": "site/chad-prewett",
   "modes": [
    "cmap"
   ],
   "pages": [
    "map"
+  ],
+  "fix": "big"
+ },
+ {
+  "name": "talkssmall",
+  "device": "small",
+  "ref": "5b15a06ecc4683fff4b90008f954778afc5a0391",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "home",
+   "home:2"
   ]
  },
  {
-  "name": "biglarge",
+  "name": "talkslarge",
   "device": "large",
-  "ref": "569ea464825c79c6393168c636cad8d779b73927",
-  "site": "site/chad-prewett",
+  "ref": "5b15a06ecc4683fff4b90008f954778afc5a0391",
   "modes": [
-   "cmap"
+   "walk"
   ],
   "pages": [
-   "map"
+   "home",
+   "home:2"
   ]
- },
- {
-  "name": "bigsmallside",
-  "device": "small",
-  "ref": "569ea464825c79c6393168c636cad8d779b73927",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "side": true
- },
- {
-  "name": "bignormalside",
-  "device": "normal",
-  "ref": "569ea464825c79c6393168c636cad8d779b73927",
-  "site": "site/chad-prewett",
-  "modes": [
-   "cmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "side": true
  }
 ]

@@ -45,5 +45,13 @@
     "(w<1000&&innerHeight>w*.8)"
    ]
   ]
+ },
+ "big": {
+  "uniteus-page.css": [
+   [
+    "@media (min-width:43.75rem){\n  .um-stage{display:grid",
+    "@media (min-width:43.75rem),(min-width:35rem) and (orientation:landscape){\n  .um-stage{display:grid"
+   ]
+  ]
  }
 }
