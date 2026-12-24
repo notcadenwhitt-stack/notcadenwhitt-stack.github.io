@@ -25,7 +25,7 @@
 .j-p{margin-top:var(--s5);max-width:37rem;font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.45;color:#fff;text-wrap:pretty}
 .j-pic{position:absolute;inset:0 0 var(--say);width:100%;height:calc(100% - var(--say));object-fit:cover}
 .j-full .j-pic{object-position:50% 20%}.j-unite .j-pic{object-position:50% 45%}
-@media (min-width:60rem){.j-full .j-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s7);align-items:end;padding-top:0}.j-full .j-yrs{grid-column:1/-1}.j-full .j-p{margin:0 0 .35rem;max-width:30rem}}
+@media (min-width:60rem){.j-full .j-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s7);align-items:end;padding-top:0}.j-full .j-yrs{grid-column:1/-1;color:#fff}.j-full .j-p{margin:0 0 .35rem;max-width:30rem}}
 .j-full .j-in::before{content:"";position:absolute;z-index:-1;inset:-5rem 0 0;background:linear-gradient(rgba(5,24,29,0),rgba(5,24,29,.6) 48%,rgba(5,24,29,.95))}
 .j-unite h2 img{width:clamp(14rem,38vw,34rem);height:auto}
 /* The high schools. No photo is big enough, so each one shows a real result: the two titles of 2004, and a goal from the goal sheet */
@@ -42,7 +42,7 @@
 /* The net, then the day he left */
 .j-net{background:var(--night)}
 .j-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 56vw;min-height:0;overflow:clip}
-.j-cut{grid-column:2;grid-row:1/span 2;transform-origin:52% 18%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%);mask:linear-gradient(90deg,transparent,#000 16%)}.j-cut img{display:block;width:100%;height:auto}
+.j-cut{grid-column:2;grid-row:1/span 2;transform-origin:52% 18%;-webkit-mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.5) 14%,#000 28%);mask:linear-gradient(90deg,transparent 2%,rgba(0,0,0,.5) 14%,#000 28%)}.j-cut img{display:block;width:100%;height:auto}
 .j-a,.j-b{grid-column:1;padding:var(--s7) var(--s6) var(--s6) var(--edge)}
 .j-net h2{margin:0;font-size:clamp(2.75rem,min(6.4vw,13svh),7.5rem);line-height:1}
 .hold .j-net{height:calc(100svh - 4.5rem + 70svh)}
