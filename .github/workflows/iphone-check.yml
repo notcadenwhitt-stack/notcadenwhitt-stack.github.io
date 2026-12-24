@@ -1,0 +1,51 @@
+# Opens the preview in Safari on Apple's iPhone simulator, scrolls and taps it, and saves pictures and video.
+# Lives only on this branch. It never touches the published site.
+name: iphone check
+on:
+  push:
+    branches: [claude/iphone-check]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-check
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("jobs.json"))))')" >> "$GITHUB_OUTPUT"
+  safari:
+    needs: plan
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: What this runner has
+        run: sw_vers; sysctl -n hw.ncpu; xcodebuild -version; ls /Applications | grep Xcode; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone"
+      - name: Start the iPhone
+        run: python3 sim.py boot "${{ matrix.job.device }}" & sleep 1
+      - name: Get Appium
+        run: |
+          npm i -g appium@3 --silent
+          appium driver install xcuitest
+          appium driver run xcuitest download-wda-sim --outdir="$PWD/wda" --platform=ios || true
+          ls wda || true
+          nohup appium --port 4723 --log appium.log --log-level info > /dev/null 2>&1 &
+      - name: Test
+        run: python3 sim.py boot "${{ matrix.job.device }}" && python3 run.py '${{ toJSON(matrix.job) }}'
+      - if: always()
+        run: cp appium.log out/ 2>/dev/null || true; tail -40 appium.log || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.name }}
+          path: out
+          retention-days: 7
