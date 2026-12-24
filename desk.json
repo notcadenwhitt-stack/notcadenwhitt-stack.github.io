@@ -1,103 +1,52 @@
 [
  {
-  "name": "macw",
+  "name": "gl14",
+  "on": "macos-14",
+  "local": 1,
+  "plays": [
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "shot",
+    "secs": 7
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "film",
+    "secs": 7
+   }
+  ]
+ },
+ {
+  "name": "gl15",
   "on": "macos-15",
   "local": 1,
-  "swap": [
-   [
-    "intro/mirror.js",
-    "gw=ph.width-320,mir=sheet(640,640),half=mir[1];\n  for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){half.setTransform(i?-1:1,0,0,j?-1:1,i*640,j*640);half.drawImage(ph,gw,0,320,320,0,0,320,320)}\n",
-    "gw=ph.width-320;\n"
-   ],
-   [
-    "intro/mirror.js",
-    "const ws=Math.max(.8,.75*d);w.scale(ws,ws);w.fillStyle=w.createPattern(mir[0],'repeat');w.fillRect(0,0,W/ws,H/ws);w.setTransform(1,0,0,1,0,0);",
-    "// the wall, laid square by square, every other one flipped so the edges meet. Safari can refuse createPattern from a canvas, and that ends the whole opening\n  const ws=Math.round(320*Math.max(.8,.75*d));for(let j=0;j*ws<H;j++)for(let i=0;i*ws<W;i++){w.setTransform(i%2?-1:1,0,0,j%2?-1:1,(i+i%2)*ws,(j+j%2)*ws);w.drawImage(ph,gw,0,320,320,0,0,ws,ws)}w.setTransform(1,0,0,1,0,0);"
-   ],
-   [
-    "intro/mirror.js",
-    "of[c,h,n,tt,a,mir[0]])",
-    "of[c,h,n,tt,a])"
-   ]
-  ],
   "plays": [
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "film"
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "shot",
+    "secs": 7
    },
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "shot"
-   },
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/",
-    "how": "film"
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "film",
+    "secs": 7
    }
   ]
  },
  {
-  "name": "macx",
+  "name": "gllatest",
   "on": "macos-latest",
   "local": 1,
-  "swap": [
-   [
-    "intro/mirror.js",
-    "gw=ph.width-320,mir=sheet(640,640),half=mir[1];\n  for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){half.setTransform(i?-1:1,0,0,j?-1:1,i*640,j*640);half.drawImage(ph,gw,0,320,320,0,0,320,320)}\n",
-    "gw=ph.width-320;\n"
-   ],
-   [
-    "intro/mirror.js",
-    "const ws=Math.max(.8,.75*d);w.scale(ws,ws);w.fillStyle=w.createPattern(mir[0],'repeat');w.fillRect(0,0,W/ws,H/ws);w.setTransform(1,0,0,1,0,0);",
-    "// the wall, laid square by square, every other one flipped so the edges meet. Safari can refuse createPattern from a canvas, and that ends the whole opening\n  const ws=Math.round(320*Math.max(.8,.75*d));for(let j=0;j*ws<H;j++)for(let i=0;i*ws<W;i++){w.setTransform(i%2?-1:1,0,0,j%2?-1:1,(i+i%2)*ws,(j+j%2)*ws);w.drawImage(ph,gw,0,320,320,0,0,ws,ws)}w.setTransform(1,0,0,1,0,0);"
-   ],
-   [
-    "intro/mirror.js",
-    "of[c,h,n,tt,a,mir[0]])",
-    "of[c,h,n,tt,a])"
-   ]
-  ],
   "plays": [
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "film"
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "shot",
+    "secs": 7
    },
    {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "shot"
-   }
-  ]
- },
- {
-  "name": "macy",
-  "on": "macos-latest",
-  "local": 1,
-  "w": 1440,
-  "h": 800,
-  "swap": [
-   [
-    "intro/mirror.js",
-    "gw=ph.width-320,mir=sheet(640,640),half=mir[1];\n  for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){half.setTransform(i?-1:1,0,0,j?-1:1,i*640,j*640);half.drawImage(ph,gw,0,320,320,0,0,320,320)}\n",
-    "gw=ph.width-320;\n"
-   ],
-   [
-    "intro/mirror.js",
-    "const ws=Math.max(.8,.75*d);w.scale(ws,ws);w.fillStyle=w.createPattern(mir[0],'repeat');w.fillRect(0,0,W/ws,H/ws);w.setTransform(1,0,0,1,0,0);",
-    "// the wall, laid square by square, every other one flipped so the edges meet. Safari can refuse createPattern from a canvas, and that ends the whole opening\n  const ws=Math.round(320*Math.max(.8,.75*d));for(let j=0;j*ws<H;j++)for(let i=0;i*ws<W;i++){w.setTransform(i%2?-1:1,0,0,j%2?-1:1,(i+i%2)*ws,(j+j%2)*ws);w.drawImage(ph,gw,0,320,320,0,0,ws,ws)}w.setTransform(1,0,0,1,0,0);"
-   ],
-   [
-    "intro/mirror.js",
-    "of[c,h,n,tt,a,mir[0]])",
-    "of[c,h,n,tt,a])"
-   ]
-  ],
-  "plays": [
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "shot"
-   },
-   {
-    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
-    "how": "film"
+    "url": "http://127.0.0.1:8123/chad-prewett/gl-test.html",
+    "how": "film",
+    "secs": 7
    }
   ]
  }
