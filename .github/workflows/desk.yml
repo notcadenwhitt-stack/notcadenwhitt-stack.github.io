@@ -25,6 +25,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.job.ref || 'main' }}
+          path: site
+          sparse-checkout: chad-prewett
       - run: sudo safaridriver --enable
       - run: python3 -u desk.py '${{ toJSON(matrix.job) }}'
       - if: always()

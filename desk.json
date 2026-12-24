@@ -1,45 +1,33 @@
 [
  {
-  "name": "maca",
-  "on": "macos-latest",
+  "name": "mace",
+  "on": "macos-15",
+  "local": 1,
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "desk"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
     "how": "shot"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
    }
   ]
  },
  {
-  "name": "macb",
+  "name": "macn",
   "on": "macos-15",
+  "local": 1,
+  "w": 700,
+  "h": 800,
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "film"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
-    "how": "desk"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1",
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
     "how": "shot"
+   },
+   {
+    "url": "http://127.0.0.1:8123/chad-prewett/?intro=1",
+    "how": "film"
    }
   ]
  }

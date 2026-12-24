@@ -8,9 +8,20 @@ def call(m, path, body=None):
 def sh(c): r = subprocess.run(c, shell=True, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
 print(sh('sw_vers -productVersion; defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString; system_profiler SPDisplaysDataType'))
 subprocess.Popen(['safaridriver', '-p', str(PORT)]); time.sleep(3)
+if JOB.get('local'):                                             # the same files from this Mac, with a note taker in front
+    import http.server, threading, glob, functools
+    P = '''<script>window.__w=[];{const w=console.warn;console.warn=(...a)=>{__w.push(a.map(String).join(' '));w.apply(console,a)};addEventListener('error',e=>__w.push('error '+e.message));
+const E=Error;window.Error=function(m){const e=new E(m);__w.push('thrown '+m);return e};window.Error.prototype=E.prototype;
+const C=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){const x=C.call(this,k,o);if(k==='webgl'){__w.push('webgl '+JSON.stringify(o)+' '+!!x+' units '+(x&&x.getParameter(x.MAX_COMBINED_TEXTURE_IMAGE_UNITS)+'/'+x.getParameter(x.MAX_TEXTURE_IMAGE_UNITS)+' size '+x.getParameter(x.MAX_TEXTURE_SIZE)));this.addEventListener('webglcontextlost',()=>__w.push('lost'))}return x}}</script>'''
+    root = 'site/chad-prewett'
+    for f in glob.glob(root + '/**/index.html', recursive=True): t = open(f).read(); open(f, 'w').write(t.replace('<head>', '<head>' + P, 1))
+    for f, a, b in JOB.get('swap', []): t = open(f'{root}/{f}').read(); print('swap', f, t.count(a)); open(f'{root}/{f}', 'w').write(t.replace(a, b))
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(s, *a): pass
+    threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Q, directory='site')).serve_forever, daemon=True).start()
 W, H = JOB.get('w', 1145), JOB.get('h', 640)
 LOOK = """const c=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}),e=c&&c.getExtension('WEBGL_debug_renderer_info');
-return{title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
+return{warn:window.__w,mirror:document.documentElement.dataset.mirror,title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
 for n, p in enumerate(JOB['plays']):
     d = {'url': p['url'], 'how': p['how']}; R['plays'].append(d); name = f"{JOB['name']}-{n + 1}-{p['how']}"
     try:
