@@ -1,35 +1,48 @@
 [
  {
-  "name": "b5fixnormal",
-  "device": "normal",
+  "name": "coldlarge",
+  "device": "large",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
   "fix": "black",
+  "cold": 1,
   "modes": [
-   "again",
-   "mirrors",
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 2
- },
- {
-  "name": "b5fixsmall",
-  "device": "small",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "fix": "black",
-  "modes": [
-   "again",
    "mirrors"
   ],
   "pages": [
    "home"
   ],
-  "times": 2
+  "times": 5
  },
  {
-  "name": "b5fixlarge",
+  "name": "coldlarge2",
+  "device": "large",
+  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "fix": "black",
+  "cold": 1,
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 5
+ },
+ {
+  "name": "coldnormal",
+  "device": "normal",
+  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
+  "fix": "black",
+  "cold": 1,
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ],
+  "times": 5
+ },
+ {
+  "name": "againlarge",
   "device": "large",
   "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
   "fix": "black",
@@ -41,56 +54,5 @@
    "home"
   ],
   "times": 2
- },
- {
-  "name": "b5asis",
-  "device": "normal",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "modes": [
-   "mirrors"
-  ],
-  "pages": [
-   "home"
-  ],
-  "times": 2
- },
- {
-  "name": "b5pages",
-  "device": "normal",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "modes": [
-   "walk",
-   "taps"
-  ],
-  "pages": [
-   "story",
-   "book"
-  ]
- },
- {
-  "name": "b5booksmall",
-  "device": "small",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "modes": [
-   "taps",
-   "walk"
-  ],
-  "pages": [
-   "book",
-   "story"
-  ]
- },
- {
-  "name": "b5booklarge",
-  "device": "large",
-  "ref": "ccc9172a898eec31f8220a91f5d70aa7a56f1321",
-  "modes": [
-   "taps",
-   "walk"
-  ],
-  "pages": [
-   "book",
-   "story"
-  ]
  }
 ]

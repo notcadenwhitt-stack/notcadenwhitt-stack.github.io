@@ -1,7 +1,7 @@
 import json, sys, time, traceback
 import phone as M
 from phone import js, go, shot, swipe, tap, Film, sim, SIM
-JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try')); M.FIX.update(json.load(open('try/fix.json')).get(JOB.get('fix', ''), {}))
+JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try')); M.COLD[0] = bool(JOB.get('cold')); M.FIX.update(json.load(open('try/fix.json')).get(JOB.get('fix', ''), {}))
 PATH = dict(home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
@@ -25,7 +25,7 @@ def film(p, d, n):
 def ends(p, d, n):
     """First screen, middle with the bars tucked away, and the very end."""
     go(PATH[p]); time.sleep(3); note(d, 'first', n); swipe(.46); time.sleep(1); note(d, 'middle', n); js('scrollTo(0,1e6)'); time.sleep(1.5); note(d, 'end', n); print('   first paint', js('return performance.getEntriesByType("paint").map(e=>Math.round(e.startTime))'), flush=True)
-def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror')})")
+def stage(d, k, n): note(d, k, n, "()=>({mirror:document.documentElement.dataset.mirror||null,on:document.documentElement.className,cover:!!document.getElementById('mirror'),warn:window.__warn||[],failed:performance.getEntriesByType('resource').filter(e=>e.responseStatus>=400||(e.responseEnd===0)).map(e=>e.name.split('/').pop())})")
 def intro(p, d, n):
     for k, q in (('plays', 'intro=1&a'), ('skip', 'intro=1&b'), ('swipe', 'intro=1&c'), ('nogl', 'intro=1&nogl=1')):
         go('__blank'); time.sleep(.8)
@@ -70,7 +70,7 @@ def again_tab(p, d, n):
         stage(d, k + '-end', n)
 def walk(p, d, n):
     """First screen, one swipe, then every part of the page a screen at a time."""
-    again(PATH[p]); time.sleep(3); shot(n + '00'); d['first'] = js('return __probe.now()'); swipe(.46); time.sleep(1.2); shot(n + '01'); i = 1; y = -1
+    again(PATH[p]); time.sleep(3); shot(n + '00'); d['first'] = js('return __probe.now()'); swipe(.46); time.sleep(1.2); shot(n + '01'); i = 1; y = -10
     for _ in range(22):
         s = js('return __probe.now()')
         if s['y'] <= y + 2 or s['doc'] - s['ih'] - s['y'] < 4: break

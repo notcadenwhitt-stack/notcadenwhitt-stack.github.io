@@ -3,12 +3,12 @@ import http.server, json, os, posixpath, queue, signal, subprocess, sys, threadi
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
-FIX = {}; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
+FIX = {}; COLD = [False]; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(s, *a): pass
     def out(s, b, t='application/json', code=200):
-        s.send_response(code); s.send_header('Content-Type', t); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store' if t == 'application/json' else 'max-age=600'); s.end_headers()
+        s.send_response(code); s.send_header('Content-Type', t); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store' if t == 'application/json' or COLD[0] else 'max-age=600'); s.end_headers()
         if not pace['on'] or t == 'application/json': s.wfile.write(b); return
         for i in range(0, len(b), 8192):                       # 9 Mbit a second shared by everything
             with pace['lock']: n = time.time(); at = max(n, pace['free']); pace['free'] = at + len(b[i:i + 8192]) * 8 / 9e6

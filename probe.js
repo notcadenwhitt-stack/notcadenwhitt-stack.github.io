@@ -1,3 +1,4 @@
+window.__warn=[];(w=>{console.warn=(...a)=>{__warn.push(a.map(String).join(' '));w.apply(console,a)}})(console.warn);
 // Runs first on every page the test Mac hands to the phone. Keeps a record of what happens and answers the test's questions.
 (()=>{const ID=Math.random().toString(36).slice(2,8),r1=x=>Math.round(x*10)/10,q=s=>[...document.querySelectorAll(s)],V=()=>window.visualViewport||{};
 const P=window.__probe={log:[],touch:[],click:[],errors:[],gaps:[]};

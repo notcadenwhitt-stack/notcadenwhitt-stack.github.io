@@ -53,6 +53,7 @@ jobs:
           path: all/${{ fromJSON(inputs.job).name }}
       - name: Put it on the results branch
         run: |
+          find all \( -name '*.sb-*' -o -size +95M \) -print -delete
           cp -r all res
           ls -la all/*/*.mp4 2>/dev/null || true
           if [ -n "$(find all -name '*.mp4' -size +40M)" ]; then
