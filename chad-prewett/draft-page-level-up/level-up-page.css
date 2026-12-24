@@ -21,7 +21,7 @@
 .lu-open .lu-in{position:relative;z-index:1;height:100%;display:grid;align-items:center}
 .lu-copy{width:min(46vw,46rem)}
 .lu-logo{width:auto;height:clamp(6rem,19svh,11.5rem);margin-left:-.25rem}
-.lu h1{margin-top:clamp(.75rem,2.4svh,1.5rem);font-size:min(6.1vw,14svh,7rem);line-height:1.08}
+.lu h1{margin-top:clamp(.75rem,2.4svh,1.5rem);font-size:min(4.1vw,8.4svh,4.75rem);line-height:1.12}
 .lu-open .lu-lead{margin-top:clamp(.75rem,2svh,1.25rem);max-width:29rem}
 
 /* The date: brushed silver, like the buttons on their site */
@@ -71,7 +71,7 @@
   .lu-open .lu-in{height:auto}
   .lu-copy{width:auto;margin-top:-3.5rem}
   .lu-logo{height:7rem}
-  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/7.7),6rem);margin-top:var(--s4)}
+  .lu h1{font-size:min(calc((100vw - 2*var(--edge))/9),4.5rem);margin-top:var(--s4)}
   .lu-date .lu-in{grid-template-columns:minmax(0,1fr);padding-block:var(--s6)}
   .lu-date h2{font-size:min(calc((100vw - 2*var(--edge))/8.6),4rem)}
   .lu-btn{min-height:3.5rem;margin-top:var(--s2)}
