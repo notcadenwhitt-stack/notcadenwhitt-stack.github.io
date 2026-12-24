@@ -31,7 +31,9 @@ jobs:
           path: site
           sparse-checkout: chad-prewett
       - run: sudo safaridriver --enable
-      - run: python3 -u desk.py '${{ toJSON(matrix.job) }}'
+      - run: python3 -u desk.py "$JOB"
+        env:
+          JOB: ${{ toJSON(matrix.job) }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
