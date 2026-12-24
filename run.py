@@ -1,7 +1,7 @@
 import json, sys, time, traceback
 import phone as M
 from phone import js, go, shot, swipe, tap, Film, sim, SIM
-JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try'))
+JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try')); M.FIX.update(json.load(open('try/fix.json')).get(JOB.get('fix', ''), {}))
 PATH = dict(home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
@@ -35,6 +35,13 @@ def intro(p, d, n):
             time.sleep(2); stage(d, k + '-end', n); 
             if k in ('plays', 'nogl'): swipe(.4); time.sleep(1); stage(d, k + '-after-swipe', n)
         x = js('return __probe.all()'); d[k + '-log'] = {a: x[a] for a in ('log', 'gaps', 'errors')}
+def mirrors(p, d, n):
+    """The mirror opening over and over: the first with nothing saved, the rest the way someone coming back gets it."""
+    for i in range(JOB.get('times', 6)):
+        go('__blank'); time.sleep(.8)
+        with Film(n + f'{i}'):
+            go(f'?intro=1&n={i}', None); time.sleep(11)
+        stage(d, f'{i}-end', n)
 def still(p, d, n): tour(p, d, n); d['on'] = js("return matchMedia('(prefers-reduced-motion:reduce)').matches")
 def slow(p, d, n):
     go('__blank'); time.sleep(.5); M.pace['on'] = True

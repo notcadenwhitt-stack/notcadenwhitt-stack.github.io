@@ -3,7 +3,7 @@ import http.server, json, os, posixpath, queue, signal, subprocess, sys, threadi
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
-TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
+FIX = {}; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(s, *a): pass
@@ -35,6 +35,9 @@ class H(http.server.BaseHTTPRequestHandler):
         b = open(f, 'rb').read(); e = os.path.splitext(f)[1]
         if e == '.html': b = b.replace(b'<head>', b'<head>' + (NOGL if 'nogl=1' in u.query else b'') + b'<script src="/__probe.js"></script>', 1)
         if TRY[0] and e == '.css' and os.path.isfile('try/' + os.path.basename(f)): b += b'\n' + open('try/' + os.path.basename(f), 'rb').read()
+        for x, y in FIX.get(os.path.basename(f), []):
+            if x.encode() not in b: raise SystemExit('fix does not match ' + f)
+            b = b.replace(x.encode(), y.encode(), 1)
         s.out(b, TYPES.get(e, 'application/octet-stream'))
 class Q(http.server.ThreadingHTTPServer):
     def handle_error(s, *a): pass

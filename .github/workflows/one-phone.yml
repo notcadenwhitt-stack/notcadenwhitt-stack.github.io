@@ -29,6 +29,10 @@ jobs:
         run: time python3 sim.py boot "${{ fromJSON(inputs.job).device }}"
       - name: Test
         run: python3 -u run.py '${{ inputs.job }}'
+      - name: Make the pictures small
+        if: always()
+        run: |
+          mkdir -p out && find out -name '*.jpg' -print0 | xargs -0 -P3 -I{} sh -c 'w=$(sips -g pixelWidth "$1" | tail -1 | tr -dc 0-9); sips -s formatOptions 72 --resampleWidth $((w/2)) "$1" > /dev/null' _ {}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -47,13 +51,13 @@ jobs:
         with:
           name: ${{ fromJSON(inputs.job).name }}
           path: all/${{ fromJSON(inputs.job).name }}
-      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
-      - name: Make everything small and put it on the results branch
+      - name: Put it on the results branch
         run: |
-          rm -rf res && mkdir res
-          find all -name '*.jpg' -print0 | xargs -0 -P4 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=iw*0.5:-2" -q:v 4 "$o/$(basename "$1")"' _ {}
-          find all -name '*.mp4' -print0 | xargs -0 -P2 -I{} sh -c 'o=res/$(dirname "${1#all/}"); mkdir -p "$o"; ffmpeg -v error -y -i "$1" -vf "scale=480:-2,fps=20" -an -c:v libx264 -crf 29 -preset fast "$o/$(basename "$1")"' _ {}
-          for f in $(ls all/*/results.json 2>/dev/null); do mkdir -p "res/$(basename "$(dirname "$f")")"; cp "$f" "res/$(basename "$(dirname "$f")")/"; done
+          cp -r all res
+          if [ -n "$(find all -name '*.mp4')" ]; then
+            (command -v ffmpeg || sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /dev/null
+            find all -name '*.mp4' -print0 | xargs -0 -P4 -I{} sh -c 'ffmpeg -v error -y -i "$1" -vf "fps=20,scale=480:-2" -an -c:v libx264 -crf 29 -preset ultrafast "res/${1#all/}"' _ {}
+          fi
           du -sh res; cd res; git init -q -b out; git add -A
           git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "iPhone check results"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results-${{ fromJSON(inputs.job).name }}

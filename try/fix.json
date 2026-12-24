@@ -1,0 +1,31 @@
+{
+ "": {},
+ "decode": {
+  "mirror.js": [
+   [
+    "if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');",
+    "await Promise.race([Promise.all(got.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,1500))]);if(state!=='wait')return;if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');"
+   ]
+  ]
+ },
+ "fresh": {
+  "mirror.js": [
+   [
+    "if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');",
+    "const own=await Promise.race([Promise.all([crowd,chad].map(async i=>{const c=new Image;c.src=i.currentSrc||i.src;await c.decode();return c})),new Promise(r=>setTimeout(r,1500))]).catch(()=>null);if(state!=='wait')return;S0=own;if(performance.now()-T0>7500&&o.late!==false&&hold==null)return finish('late');"
+   ],
+   [
+    "let gl,cv,S,",
+    "let S0,gl,cv,S,"
+   ],
+   [
+    "x.drawImage(crowd,",
+    "x.drawImage(S0?S0[0]:crowd,"
+   ],
+   [
+    "y.drawImage(chad,",
+    "y.drawImage(S0?S0[1]:chad,"
+   ]
+  ]
+ }
+}

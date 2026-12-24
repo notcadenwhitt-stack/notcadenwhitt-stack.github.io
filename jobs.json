@@ -1,12 +1,34 @@
 [
-{
-"name": "hometaps",
-"device": "normal",
-"modes": [
-"taps"
-],
-"pages": [
-"home"
-]
-}
+ {
+  "name": "mirrornow",
+  "device": "normal",
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "mirrordecode",
+  "device": "normal",
+  "fix": "decode",
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "mirrorfresh",
+  "device": "normal",
+  "fix": "fresh",
+  "modes": [
+   "mirrors"
+  ],
+  "pages": [
+   "home"
+  ]
+ }
 ]
