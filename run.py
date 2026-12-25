@@ -708,7 +708,61 @@ def last35(p, d, n):
             print('  ', k, w, L, flush=True)
     js("const b=document.querySelector('.lu-year .lu-play'),r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-60,behavior:'instant'})"); time.sleep(1.5)
     d['tap'] = tap('.lu-year .lu-play', scroll=False); time.sleep(5); shot(n + 'clip-open'); d['open'] = js("return[document.querySelector('.sp-clip').open,document.querySelector('.sp-clip p').textContent]"); tap('.sp-x', scroll=False); time.sleep(1.5); d['shut'] = js("return document.querySelector('.sp-clip').open"); print(d['tap'], d['open'], d['shut'], flush=True)
-MODES = dict(last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+LOG = """window.__L=[];const S=document.querySelector('.lu-year'),n=S.querySelector('.lu-n'),h=S.querySelector('.lu-hold'),x=S.nextElementSibling,b=document.querySelector('.top'),t0=performance.now();let l='';const f=()=>{const r=n.getBoundingClientRect(),v=[Math.round(scrollY),parseInt(n.textContent),Math.round(h.getBoundingClientRect().top),Math.round(r.top),Math.round(r.bottom),Math.round(x.getBoundingClientRect().top),Math.round(b.getBoundingClientRect().bottom),innerHeight],k=v.join();if(k!==l){l=k;__L.push([Math.round(performance.now()-t0),...v])}requestAnimationFrame(f)};f()"""
+def flicks(*fs):
+    """Real flicks: the finger leaves the glass while it is still moving fast. Each is (part of the screen, ms, wait after)."""
+    r = M.size(); x = r['width'] * .6; H = r['height']; a = []
+    for f, ms, wait in fs:
+        up = f > 0; f = abs(f); y0, y1 = (H * .82, H * (.82 - f)) if up else (H * .22, H * (.22 + f))
+        a += [{'type': 'pointerMove', 'duration': 0, 'x': x, 'y': y0}, {'type': 'pointerDown', 'button': 0}, {'type': 'pointerMove', 'duration': ms, 'x': x, 'y': y1}, {'type': 'pointerUp', 'button': 0}] + ([{'type': 'pause', 'duration': wait}] if wait else [])
+    M.touch(*a)
+def flick(p, d, n):
+    """Level Up's 37x under real thumbs: one hard flick, quick ones in a row, a slow drag, one that stops on the photo, back up and down again."""
+    P = PATH['level-up']
+    for k, how in (('hard', [(.6, 70, 0)]), ('hard2', [(.6, 70, 0)]), ('medium', [(.36, 130, 0)]), ('quick', [(.5, 80, 160)] * 4), ('slow', None), ('fromtop', [(.6, 70, 0)])):
+        go(P + '?f=' + k); time.sleep(3)
+        if k != 'fromtop': js("const r=document.querySelector('.lu-what').getBoundingClientRect();scrollTo({top:scrollY+r.top-80,behavior:'instant'})")
+        time.sleep(1.5); js(LOG); shot(n + k + '-0')
+        with Film(n + k):
+            if how: flicks(*how); time.sleep(4)
+            else:
+                for i in range(7): M.drag(230, M.size()['height'] * .75, 230, M.size()['height'] * .45, ms=1600, hold=350); time.sleep(.25)
+                time.sleep(2)
+        L = js('return __L.splice(0)'); shot(n + k + '-1'); d[k] = L; print('  ', k, len(L), L[0], L[-1], flush=True)
+        if k in ('hard', 'quick'):
+            with Film(n + k + '-back'):
+                flicks((-.55, 80, 700)); time.sleep(1.5); shot(n + k + '-2'); flicks((-.55, 80, 700)); time.sleep(2); shot(n + k + '-3'); flicks((.45, 100, 0)); time.sleep(3); shot(n + k + '-4')
+            d[k + '-back'] = js('return __L.splice(0)')
+    # slow steps for the strip's color, then to the end
+    go(P + '?f=strip'); time.sleep(3); js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.05,behavior:'instant'})"); time.sleep(1.5); d['strip'] = []
+    for i in range(20):
+        z = js('return (' + UPQ + ')()'); d['strip'].append([z['y'], z['n'], z['hold'][1], z['btn'][1], z['next'][1][1], z['vh']]); shot(n + f'strip-{i:02d}')
+        if z['next'][1][1] < 110: break
+        swipe(.17, ms=420, hold=250); time.sleep(.9)
+    for i in range(7): swipe(.46); time.sleep(1)
+    shot(n + 'strip-end')
+def flick2(p, d, n):
+    """The same on a phone turned with the page open, and back; then the published draft itself under a hard flick; then less motion."""
+    P = PATH['level-up']; go(P + '?f=turn'); time.sleep(3)
+    for w, o in (('sideways', 'LANDSCAPE'), ('back', 'PORTRAIT'), ('opened-sideways', 'LANDSCAPE')):
+        M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); time.sleep(3); M.SZ.clear()
+        go(P + '?f=' + w) if w != 'sideways' else None; time.sleep(2)
+        js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.02,behavior:'instant'})"); time.sleep(1.2); js(LOG)
+        with Film(n + w): flicks((.45, 110, 0)); time.sleep(3.5)
+        d[w] = js('return __L.splice(0)'); shot(n + w); d[w + '-run'] = js("return document.querySelector('.lu-year').style.getPropertyValue('--run')"); print('  ', w, d[w][-1], d[w + '-run'], flush=True)
+    M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(2); M.SZ.clear()
+    # turned after it was opened upright, then turned back without loading again
+    go(P + '?f=there'); time.sleep(3)
+    for w, o in (('t-side', 'LANDSCAPE'), ('t-back', 'PORTRAIT')):
+        M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); time.sleep(3); M.SZ.clear(); z = js('return (' + UPQ + ')()'); d[w] = [js("return[document.querySelector('.lu-year').style.getPropertyValue('--run'),document.querySelector('.lu-year').style.getPropertyValue('--h'),document.querySelector('.lu-hold').offsetHeight]"), z['pos'], z['vh']]; print('  ', w, d[w], flush=True)
+    import subprocess
+    d['same'] = [[f, subprocess.run(['curl', '-fsS', LIVE + 'draft-level-up/' + f + '?c=%d' % time.time()], capture_output=True).stdout == open(M.SITE + '/' + f + ('index.html' if f.endswith('/') else ''), 'rb').read()] for f in ('level-up/', 'css/level-up.css', 'js/level-up.js')]; print(d['same'], flush=True)
+    for k in range(2):
+        M.openurl(LIVE + 'draft-level-up/level-up/?l=%d#:~:text=Level%%20Up%%20calls%%20men%%20higher' % k); time.sleep(12); shot(n + 'live%d-0' % k)
+        with Film(n + 'live%d' % k): flicks((.6, 70, 0)); time.sleep(4)
+        shot(n + 'live%d-1' % k)
+    sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true'); go(P + '?f=less'); time.sleep(3); d['less'] = js("return[matchMedia('(prefers-reduced-motion:reduce)').matches,document.querySelector('.lu-n').textContent,getComputedStyle(document.querySelector('.lu-hold')).position,document.querySelector('.lu-year').className]"); print(d['less'], flush=True)
+MODES = dict(flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
