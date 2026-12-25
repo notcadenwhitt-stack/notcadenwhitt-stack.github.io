@@ -1,7 +1,7 @@
 /* The events section. The names are real text. The map, the college dots and the event dots are one picture and show up at once. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=54a205c7';
+import * as M from './campus-core.js?v=4c09f537';
 const {N,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='3007b7',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
@@ -26,8 +26,10 @@ export function start(sec){
   let filled=-1;function fill(){if(filled===b.i)return;filled=b.i;const [n,w,d]=events[b.i];name.textContent=n;where.textContent=w;when.textContent=d;picture(b.i)}
   function up(keep){clearTimeout(wait);wait=0;used=true;kept=keep;b.hint=-1;open=true;fill();sec.setAttribute('data-open','');sec.toggleAttribute('data-kept',keep);place();go()}
   function down(){clearTimeout(wait);wait=0;open=kept=false;b.hint=-1;sec.removeAttribute('data-open');sec.removeAttribute('data-kept');go()}
-  // on a phone the photo sits at the top of the names. If that's off the screen, it moves down to where they're looking; the page itself never moves
-  function place(){const r=right.getBoundingClientRect(),room=r.height-show.offsetHeight;show.style.setProperty('--top',(room>0?M.clamp(12+(document.querySelector('.top')?.offsetHeight||0)-r.top,0,room):0)+'px')}
+  // a name low in the list, on a phone on its side: the photo opens with its top above the screen, so the page moves up just enough to show it
+  const bar=()=>document.querySelector('.top')?.offsetHeight||0,peek=()=>{const y=show.getBoundingClientRect().top-bar()-12;if(y<0)scrollBy({top:y,behavior:still.matches?'auto':'smooth'})};
+  // on a phone the photo sits at the top of the names. If that's off the screen, it moves down to where they're looking
+  function place(){const r=right.getBoundingClientRect(),room=r.height-show.offsetHeight;show.style.setProperty('--top',(room>0?M.clamp(12+bar()-r.top,0,room):0)+'px')}
   let mx=0,my=0;const at=e=>{mx=e.clientX;my=e.clientY;const r=cv.getBoundingClientRect();return M.closest((e.clientX-r.left-v.x)/v.z,(e.clientY-r.top-v.y)/v.z,kept?b.hint:b.i)};
   function hover(e){const i=at(e);if(i<0||i===hush)return;hush=-1;if(kept){const h=i===b.i?-1:i;if(h!==b.hint){b.hint=h;go()}}else{hold(i);if(!open||wait)up(false)}}
   function click(i){if(i<0)return;map.focus({preventScroll:true});if(kept&&i===b.i){down();hush=i}else{hush=-1;hold(i);up(true)}}
@@ -59,7 +61,7 @@ export function start(sec){
 
   // the names: one stop for the Tab key, then the arrow keys go from name to name. Enter or a click opens it
   const btn=li.map((l,i)=>{const q=document.createElement('button');q.type='button';q.tabIndex=i?-1:0;q.append(...l.childNodes);l.append(q);const here=()=>{if(!kept)hold(i)};
-    q.addEventListener('focus',()=>{if(open&&q.matches(':focus-visible'))down();here()});q.addEventListener('click',()=>{hush=-1;hold(i);up(true);map.focus({preventScroll:true})});l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&here());
+    q.addEventListener('focus',()=>{if(open&&q.matches(':focus-visible'))down();here()});q.addEventListener('click',()=>{hush=-1;hold(i);up(true);map.focus({preventScroll:true});peek()});l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&here());
     q.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();btn[(i+d+N)%N].focus()}});return q});
 
   // drawing
