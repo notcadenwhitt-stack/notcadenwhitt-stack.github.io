@@ -913,6 +913,7 @@ def keeptime(p, d, n):
     """Do the kept files help a second visit? The faster site with keep.js, the same without it, and main. Safari quit between visits, then page to page in one tab, and back."""
     import threading
     d['runs'] = []; GO = [1000]
+    M.AGED[0] = bool(JOB.get('aged'))
     X = "const n=performance.getEntriesByType('navigation')[0];return{fcp:(performance.getEntriesByType('paint').find(e=>/contentful/.test(e.name))||{}).startTime|0,worker:Math.round(n.workerStart),asked:Math.round(n.requestStart),html:Math.round(n.responseStart),done:Math.round(n.loadEventEnd),type:n.type,pic:performance.getEntriesByType('resource').filter(e=>/hero-chad|st-|lu-/.test(e.name)&&/img/.test(e.name)).slice(0,1).map(e=>Math.round(e.responseEnd))[0],sw:!!navigator.serviceWorker.controller,y:Math.round(scrollY),errors:__probe.errors.length}"
     def inpage(path):
         GO[0] += 1; k = 'in=%d' % GO[0]; js("setTimeout(()=>{location.href=arguments[0]},60);return 1".replace('arguments[0]', json.dumps(path + ('&' if '?' in path else '?') + k))); e = time.time() + 40
