@@ -1,7 +1,7 @@
 /* The events section. The names are real text. The map, the college dots and the event dots are one picture and show up at once. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=096eb9d5';
+import * as M from './campus-core.js?v=54a205c7';
 const {N,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='28cf49',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
@@ -12,7 +12,7 @@ export function start(sec){
 
   // photos
   const pics=[],near=pic.querySelector('canvas');
-  const load=i=>{if(!M.photo(i))return Promise.resolve();if(!pics[i]){const p=new Image(),q=pics[i]={p,here:false};p.alt='';p.src=new URL('photos/'+M.photo(i)+'?v='+V,import.meta.url);pic.append(p);q.ready=p.decode().then(()=>{q.here=true},()=>{pics[i]=null;p.remove();throw 0})}return pics[i].ready};
+  const load=i=>{if(!M.photo(i))return Promise.resolve();if(!pics[i]){const p=new Image(),q=pics[i]={p,here:false};p.alt='';p.style.objectPosition='50% '+events[i][5]+'%';p.src=new URL('photos/'+M.photo(i)+'?v='+V,import.meta.url);pic.append(p);q.ready=p.decode().then(()=>{q.here=true},()=>{pics[i]=null;p.remove();throw 0})}return pics[i].ready};
   const ahead=()=>{if(!used||navigator.connection?.saveData)return;(self.requestIdleCallback||setTimeout)(()=>M.around(b.i,5).forEach(i=>load(i).catch(()=>{})))};
   function closeup(i){const w=pic.clientWidth,h=pic.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(!w)return;near.width=w*dpr;near.height=h*dpr;const x=near.getContext('2d'),q={...M.close(w,h,i),dpr};M.base(x,q);M.bubble(x,q,{...M.body(),x:events[i][3],y:events[i][4],i,lock:1})}
   function picture(i){
