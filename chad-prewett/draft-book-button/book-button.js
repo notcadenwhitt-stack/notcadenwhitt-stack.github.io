@@ -2,10 +2,9 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // 2, the ball: a basketball's seams on a real sphere, drawn flat. It rests on a panel with no seam in view
+  // 2, the ball: a basketball's curved seams on a real sphere, drawn flat, without the one that would run behind the words. It rests on a panel with no seam in view
   const rad = Math.PI / 180;
   const curves = [
-    (t) => [0, Math.sin(t), Math.cos(t)],
     (t) => [Math.sin(t), 0, Math.cos(t)],
     ...[1, -1].map((side) => (t) => {
       const h = (52 + 14 * Math.cos(2 * t)) * rad;
@@ -16,9 +15,9 @@
     const c = Math.cos(a), s = Math.sin(a), k = 1 - c;
     return [(c + u * u * k) * x + u * v * k * y + v * s * z, u * v * k * x + (c + v * v * k) * y - u * s * z, -v * s * x + u * s * y + c * z];
   };
-  // how it stops: tipped 26 degrees back and 4 to the side, so the seams stand left, right and between the two words
+  // how it stops: tipped back a little, so the two curved seams stand either side of the words
   const stop = (p) => {
-    const [x, y, z] = turn(p, 1, 0, 26 * rad), c = Math.cos(4 * rad), s = -Math.sin(4 * rad);
+    const [x, y, z] = turn(p, 1, 0, 28 * rad), c = Math.cos(3 * rad), s = -Math.sin(3 * rad);
     return [c * x - s * y, s * x + c * y, z];
   };
   const REST = 265 * rad, U = Math.cos(65 * rad), V = Math.sin(65 * rad);
@@ -35,7 +34,7 @@
         for (const p of seam) {
           const [x, y, z] = turn(p, U, V, a);
           if (z < 0.05) { pen = 'M'; continue; }
-          d += pen + (w / 2 - 0.6 + x * R).toFixed(1) + ' ' + (h / 2 - y * R).toFixed(1);
+          d += pen + (w / 2 + x * R).toFixed(1) + ' ' + (h / 2 - y * R).toFixed(1);
           pen = 'L';
         }
       }
