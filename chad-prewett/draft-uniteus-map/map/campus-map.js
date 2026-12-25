@@ -2,7 +2,7 @@
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
 import * as M from './campus-core.js?v=54a205c7';
-const {N,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='28cf49',GAP=28; // GAP: room around the map, same as --b in the css
+const {N,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='3007b7',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
   const $=s=>sec.querySelector(s),map=$('.um-map'),cv=$('.um-map canvas'),c=cv.getContext('2d',{alpha:false}),right=$('.um-right'),show=$('.um-show'),pic=$('.um-pic'),name=$('.um-name'),where=$('.um-where'),when=$('.um-when'),shut=$('.um-shut'),li=[...sec.querySelectorAll('ol>li')];
