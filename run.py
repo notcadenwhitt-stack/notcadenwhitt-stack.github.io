@@ -480,7 +480,7 @@ def same(d):
     """Is the published site the very files this run also serves from its own copy?"""
     import subprocess
     d['same'] = []
-    for q in ('', 'story/', 'speaking/', 'level-up/', 'uniteus/', 'watch/', 'book/', 'css/site.css', 'js/site.js', 'js/home.js', 'draft-colors-navy/', 'draft-colors-navy/story/'):
+    for q in ('', 'story/', 'speaking/', 'level-up/', 'uniteus/', 'watch/', 'book/', 'css/site.css', 'css/home.css', 'css/book.css', 'js/site.js', 'js/home.js', 'draft-colors-navy/', 'draft-colors-navy/story/'):
         b = subprocess.run(['curl', '-fsS', LIVE + q + '?c=%d' % time.time()], capture_output=True).stdout; f = M.SITE + '/' + q + ('index.html' if not q or q.endswith('/') else ''); d['same'].append([q, len(b), b == open(f, 'rb').read()])
     print('   published = this copy:', d['same'], flush=True)
 def cold(p, d, n):
@@ -593,7 +593,47 @@ def closefix(p, d, n):
     for k, c in (('as-is', ''), ('fixed', '.sp-clip.tall .sp-clip-top{gap:var(--s3)}.sp-clip.tall .sp-clip-top p{font-size:1.125rem}')):
         M.ADD.clear(); M.ADD['level-up.css'] = c; go(PATH['level-up'] + '?v=' + k, t=90); time.sleep(2); tap('[data-reel]'); time.sleep(4); d['close-' + k] = js('return (' + DLG + ')()'); shot(n + 'close-' + k); print('  ', k, d['close-' + k], flush=True); tap('.sp-x', scroll=False); time.sleep(1); d['shut-' + k] = js("return document.querySelector('.sp-clip').open")
     M.ADD.clear()
-MODES = dict(closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def v34(p, d, n):
+    """The main link after its two fixes: Book's first moment, and the strip behind Safari's bar all the way down home."""
+    M.TRY[0] = False
+    for k in range(3):
+        with Film(n + 'live-book-%d' % k): M.openurl(LIVE + 'book/?f=%d' % k); time.sleep(9)
+        shot(n + 'live-book-%d-end' % k)
+    same(d); go('__blank'); time.sleep(1)
+    for k in ('held', 'plain'):
+        with Film(n + 'book-' + k): go('book/?' + ('hold=1' if k == 'held' else 'v=1'), None); time.sleep(6)
+        note(d, 'book-' + k, n, "()=>({days:document.querySelectorAll('.bk-days button').length,at:document.querySelector('.bkp').dataset.at,month:document.querySelector('[data-month]').textContent})")
+    go('?intro=0'); time.sleep(3)
+    for i in range(11): shot(n + 'home-as-is-%02d' % i); swipe(.46); time.sleep(1)
+    time.sleep(1.5); shot(n + 'home-as-is-end'); d['home-as-is'] = js('return[scrollY,document.scrollingElement.scrollHeight-innerHeight,__probe.errors.length]')
+    M.openurl(LIVE + '?intro=0'); time.sleep(10)
+    for i in range(12): shot(n + 'home-live-%02d' % i); swipe(.46); time.sleep(1.1)
+    time.sleep(1.5); shot(n + 'home-live-end')
+def climb(p, d, n):
+    """Level Up's 37x with Chad: a thumb through it in small steps, on film, then a normal scroll past it, then with less motion."""
+    q = "()=>{const s=document.querySelector('.lu-year'),q=x=>{const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},i=s.querySelector('img'),nx=s.nextElementSibling,h=s.querySelector('h2'),R=e=>{const g=document.createRange();g.selectNodeContents(e);const r=[...g.getClientRects()];return[Math.min(...r.map(a=>a.left)),Math.min(...r.map(a=>a.top)),Math.max(...r.map(a=>a.right)),Math.max(...r.map(a=>a.bottom))].map(Math.round)};return{y:Math.round(scrollY),vh:innerHeight,vw:innerWidth,n:s.querySelector('.lu-n').textContent,w:s.querySelector('.lu-clip').getAttribute('width'),sec:q(s),hold:q(s.querySelector('.lu-hold')),pos:getComputedStyle(s.querySelector('.lu-hold')).position,chart:q(s.querySelector('.lu-chart')),dot:q(s.querySelector('.lu-dot')),num:R(s.querySelector('.lu-n')),h2:R(h),lead:R(s.querySelector('.lu-lead')),btn:q(s.querySelector('.lu-play')),img:[i.currentSrc.split('/').pop(),i.complete,i.naturalWidth],next:[nx.className,q(nx)],go:s.className}}"
+    if JOB.get('less'): sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
+    go(PATH['level-up']); time.sleep(4); d['less'] = js("return matchMedia('(prefers-reduced-motion:reduce)').matches")
+    js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.05,behavior:'instant'})"); time.sleep(1.5); d['steps'] = []
+    with Film(n + 'steps'):
+        for i in range(18):
+            z = js('return (' + q + ')()'); d['steps'].append(z); shot(n + 's%02d' % i)
+            if z['sec'][3] < 120: break
+            swipe(.17, ms=420, hold=250); time.sleep(.9)
+    print('  ', [(z['y'], z['n'], z['w'], z['sec'][1]) for z in d['steps']], flush=True)
+    js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.3,behavior:'instant'})"); time.sleep(1.5)
+    with Film(n + 'thumb'):
+        for i in range(5): swipe(.42); time.sleep(1.1); shot(n + 't%d' % i)
+        for i in range(3): swipe(.42, False); time.sleep(1)
+    d['past'] = js("const w=document.documentElement.clientWidth,o=[];document.querySelectorAll('main *').forEach(e=>{if(e.closest('svg,dialog'))return;for(const c of e.childNodes)if(c.nodeType===3&&c.data.trim()){const q=document.createRange();q.selectNodeContents(c);for(const r of q.getClientRects())if(r.right>w+.5||r.left<-.5)o.push([c.data.trim().slice(0,40),Math.round(r.left),Math.round(r.right)])}});return{w,sw:document.scrollingElement.scrollWidth,o}")
+    js('scrollTo({left:200,top:scrollY,behavior:"instant"})'); d['sideways'] = js('return scrollX'); d['errors'] = js('return __probe.errors')
+    if not JOB.get('less'):
+        import subprocess
+        d['same'] = []
+        for f in ('level-up/', 'css/level-up.css', 'js/level-up.js', 'img/lu-climb-phone-mask.webp'):
+            b = subprocess.run(['curl', '-fsS', LIVE + 'draft-level-up/' + f + '?c=%d' % time.time()], capture_output=True).stdout; d['same'].append([f, b == open(M.SITE + '/' + f + ('index.html' if f.endswith('/') else ''), 'rb').read()])
+        M.openurl(LIVE + 'draft-level-up/level-up/?l=1#:~:text=Watch%20him%20explain%20it'); time.sleep(12); shot(n + 'live')
+MODES = dict(v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
