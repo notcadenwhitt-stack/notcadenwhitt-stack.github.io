@@ -1,0 +1,250 @@
+/* Three Book Chad buttons for the menu. All three: the button never changes size, so the menu never moves. The words stay real text.
+   book-button.js adds .go for a mouse, for keyboard focus, and once as the phone menu opens. */
+.bk {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.bk > span {
+  position: relative;
+}
+
+/* 1 The mirror. The red goes to glass and Book Chad gets written on it, in the same hand and marker as the opening */
+.bk-mirror {
+  --mark: #b8341f;
+  --trim: #bd9f66;
+}
+.lu .bk-mirror {
+  --mark: #121214;
+  --trim: #f26b2a;
+}
+.un .bk-mirror {
+  --mark: #121417;
+  --trim: #c3a158;
+}
+.bk-mirror::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 60%,
+      rgba(255, 255, 255, 0.75) 60.5% 71%,
+      transparent 71.5% 75%,
+      rgba(255, 255, 255, 0.55) 75.5% 79%,
+      transparent 79.5%
+    ),
+    linear-gradient(#f1f6f5, #dfe8e7);
+  box-shadow:
+    inset 0 0 0 2px var(--trim),
+    inset 0 0 0 3px rgba(18, 33, 31, 0.22);
+  opacity: 0;
+  transition: opacity 180ms;
+}
+.bk-mirror > span {
+  transition: opacity 140ms 60ms;
+}
+.bk-mirror svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5.75rem;
+  translate: -50% -50%;
+  fill: var(--mark);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.bk-mirror mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 66;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+}
+.bk-mirror.go::before {
+  opacity: 1;
+  transition-duration: 110ms;
+}
+.bk-mirror.go > span {
+  opacity: 0;
+  transition: opacity 90ms;
+}
+.bk-mirror.go svg {
+  opacity: 1;
+}
+.bk-mirror.go mask path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--d) linear calc(80ms + var(--a));
+}
+.bk-mirror:active::before {
+  filter: brightness(0.93);
+}
+
+@media (max-width: 59.99rem) {
+  .bk-mirror svg {
+    width: 7.25rem;
+  }
+}
+
+/* 2 The ball. The button is a close-up of a basketball: it spins once and stops with the seams around the words (book-button.js) */
+.bk-ball {
+  overflow: hidden;
+  --seam: #5f150a;
+}
+.top:is(.lu, .un) .bk-ball {
+  --seam: #97979d;
+}
+.bk-ball svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--seam);
+  stroke-width: 2.5;
+}
+.bk-ball.go,
+.bk-ball:hover {
+  background: var(--barn);
+}
+.top:is(.lu, .un) .bk-ball:active {
+  background: #d8d8dc;
+}
+
+/* 3 The backboard. The red pulls in to the square and a white line runs both ways round the edge until it meets */
+.bk-board {
+  background: none !important;
+}
+.bk-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--barn);
+  transition:
+    inset 200ms var(--ease),
+    border-radius 200ms var(--ease);
+}
+.lu .bk-board::before {
+  background: #e6e6ea;
+}
+.un .bk-board::before {
+  background: #f2f2ee;
+}
+.bk-board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 180ms;
+}
+/* two lines, from opposite corners, each half the way round */
+.bk-board rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 5px;
+  stroke-dasharray: 0.51 2;
+  stroke-dashoffset: 0.52;
+}
+.bk-board rect + rect {
+  transform-origin: center;
+  rotate: 180deg;
+}
+.bk-board.go::before {
+  inset: 5px;
+  border-radius: 3px;
+}
+.bk-board.go svg {
+  opacity: 1;
+  transition-duration: 0s;
+}
+.bk-board.go rect {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.45, 0.05, 0.2, 1) 40ms;
+}
+.bk-board:active::before {
+  inset: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk::before {
+    transition: none !important;
+  }
+}
+
+/* ---- this test page only: the other two menus' colors, copied from level-up.css and uniteus.css, and the numbers */
+.top {
+  position: relative;
+}
+.lu {
+  --pond: #050506;
+  --line-pond: #2b2b31;
+  --accent: #f26b2a;
+}
+.un {
+  --pond: #121417;
+  --line-pond: #33363a;
+  --accent: #c3a158;
+}
+.top:is(.lu, .un)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+}
+.top.lu .btn {
+  background: #e6e6ea;
+  color: #121214;
+}
+.top.un .btn {
+  background: #f2f2ee;
+  color: #121417;
+}
+@media (hover: hover) {
+  .top:is(.lu, .un) nav a:not(.btn):hover {
+    text-decoration-color: var(--accent);
+  }
+}
+body {
+  background: var(--paper);
+}
+.num {
+  margin: 0;
+  padding: var(--s5) var(--edge) var(--s3);
+  font: 700 1.5rem/1 var(--serif);
+}
+section:last-of-type {
+  padding-bottom: var(--s7);
+}
+@media (max-width: 59.99rem) {
+  .top nav.open {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-bottom: var(--s5);
+  }
+  .top .wrap {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .top nav.open {
+    flex: 0 0 calc(100% + 2 * var(--edge));
+    margin-inline: calc(var(--edge) * -1);
+  }
+  .menu,
+  .name {
+    min-height: var(--bar);
+    line-height: var(--bar);
+  }
+}
