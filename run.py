@@ -410,6 +410,16 @@ def held(p, d, n):
             swipe(.46); t = time.time(); y = js("return[Math.round(scrollY),(__probe.gaps||[]).splice(0).map(g=>g[1])]", t=150); r.append([y[0], round(time.time() - t, 1), max(y[1] or [0])])
             time.sleep(.8)
         d['runs'].append(r); print('  held', k, r, flush=True)
+def bookfirst(p, d, n):
+    """Book's first moment: is the calendar there with the page? Opened alone, then pressed through to from Speaking. On film."""
+    c = "()=>({title:(document.querySelector('[data-title]')||{}).textContent,month:(document.querySelector('[data-month]')||{}).textContent,days:document.querySelectorAll('.bk-days button').length,on:document.querySelectorAll('.bk-days button:not([disabled])').length})"
+    for k in ('alone', 'again'):
+        go('__blank'); time.sleep(1)
+        with Film(n + k): go(PATH['book'], None); time.sleep(4)
+        note(d, k, n, c)
+    go(PATH['speaking']); time.sleep(4)
+    with Film(n + 'pressed'): tap('.sp-open .btn', scroll=False); time.sleep(5)
+    note(d, 'pressed', n, c)
 def ball(p, d, n):
     """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""
     d['each'] = []
@@ -465,7 +475,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
