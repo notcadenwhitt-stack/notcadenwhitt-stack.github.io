@@ -1,6 +1,6 @@
 [
  {
-  "name": "onemirror",
+  "name": "book30",
   "on": "macos-latest",
   "browser": "chrome",
   "w": 1232,
@@ -12,14 +12,25 @@
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=1&v=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/speaking/?v=30",
     "how": "film",
-    "secs": 14
+    "secs": 10,
+    "press": "header a[href*=\"book\"]",
+    "after": 5
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=1&v=2",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/level-up/?v=30",
     "how": "film",
-    "secs": 14
+    "secs": 10,
+    "press": "header a[href*=\"book\"]",
+    "after": 5
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/uniteus/?v=30",
+    "how": "film",
+    "secs": 10,
+    "press": "header a[href*=\"book\"]",
+    "after": 5
    }
   ]
  }
