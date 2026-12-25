@@ -828,7 +828,20 @@ def pods(p, d, n):
             time.sleep(3); t1 = js("return[performance.now(),(__au.find(a=>!a.paused)||{}).currentTime]"); say(k, 'clock ran %.1f s in %.1f s' % ((t1[1] or 0) - (t0[1] or 0), (t1[0] - t0[0]) / 1000), t0, t1, st())
         except Exception as e: say(k, 'could not try: ' + str(e)[:200])
     d['errors'] = js('return __probe.errors')
-MODES = dict(pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def podint(p, d, n):
+    """The podcast player again: the last card pressed cold several times, a quick double switch, sound stopped by the phone then one press."""
+    st = lambda: js('return (' + PST + ')()'); card = lambda i: "[data-k=\"%d\"] .pc-go" % i; d['steps'] = []
+    lat = lambda: js("const t=__pr[__pr.length-1];return __au.map(a=>a.__log.filter(e=>e[0]>=t-50).map(e=>[e[0]-t,e[1],e[2]])).filter(l=>l.length)")
+    def say(k, *x): d['steps'].append([k, *x]); print('  ', k, *x, flush=True)
+    for j, w in enumerate((.35, .35, 1.5, 4)):
+        again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 'k=%d' % j); time.sleep(2); js(EAR); js("document.addEventListener('click',e=>{window.__cl=(window.__cl||[]).concat([[e.target.className&&e.target.className.baseVal||e.target.className||e.target.tagName,e.clientX,e.clientY]])},true);document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", card(3)); time.sleep(w)
+        b = js("const r=document.querySelector(arguments[0]).getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)", card(3)); tap(card(3), scroll=False); time.sleep(3.5); say('last card, %.2f s after a jump' % w, lat(), st(), {'button': b, 'clicks': js('return window.__cl||[]'), 'touches': js('return __pr.length')})
+        if j < 3: shot(n + 'last%d' % j)
+    js("__cl=[]"); tap(card(0), scroll=False); time.sleep(.15); tap(card(2), scroll=False); time.sleep(4); say('two quick presses', lat(), st(), {'clicks': js('return __cl')}); shot(n + 'quick')
+    js("__au.find(a=>!a.paused).pause()"); time.sleep(1.5); say('stopped from outside', st()); shot(n + 'stopped')
+    k = st()['main']; tap(card(k), scroll=False); time.sleep(3); say('one press', lat(), st()); shot(n + 'resumed')
+    d['errors'] = js('return __probe.errors')
+MODES = dict(podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
