@@ -1,15 +1,17 @@
 /* Book Chad in the menu: a close-up of a basketball that spins once and stops on its seams (book-button.js).
    On a computer it's the size of Preston's: 168 wide, the full height of the bar, 19px words. It never changes size, so the menu never moves.
-   --seam is the only color it adds. Level Up and UniteUS keep their light button and set a grey one in their own files. */
+   --seam is the only color it adds: dark red here, Level Up's orange and UniteUS's gold in their own files. */
 .ball {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   white-space: nowrap;
   --seam: #5f150a;
-  /* half the room kept clear for the words: no seam is ever drawn behind them */
-  --clear-x: 3.375rem;
-  --clear-y: 0.8125rem;
+  --seam-width: 2.6;
+  /* the room kept clear round the words, from the middle out: about 3px past the letters. No seam is ever drawn behind them */
+  --clear-x: 2.68em;
+  --clear-up: 0.575em;
+  --clear-down: 0.45em;
 }
 .ball > span {
   position: relative;
@@ -22,11 +24,11 @@
   height: 100%;
   fill: none;
   stroke: var(--seam);
-  stroke-width: 2.6;
+  stroke-width: var(--seam-width);
   opacity: 0;
   transition: opacity 220ms 260ms;
-  --gap-x: #000 calc(50% - var(--clear-x) - 5px), transparent calc(50% - var(--clear-x)) calc(50% + var(--clear-x)), #000 calc(50% + var(--clear-x) + 5px);
-  --gap-y: #000 calc(50% - var(--clear-y) - 5px), transparent calc(50% - var(--clear-y)) calc(50% + var(--clear-y)), #000 calc(50% + var(--clear-y) + 5px);
+  --gap-x: #000 calc(50% - var(--clear-x) - 3px), transparent calc(50% - var(--clear-x)) calc(50% + var(--clear-x)), #000 calc(50% + var(--clear-x) + 3px);
+  --gap-y: #000 calc(50% - var(--clear-up) - 3px), transparent calc(50% - var(--clear-up)) calc(50% + var(--clear-down)), #000 calc(50% + var(--clear-down) + 3px);
   -webkit-mask-image: linear-gradient(90deg, var(--gap-x)), linear-gradient(var(--gap-y));
   mask-image: linear-gradient(90deg, var(--gap-x)), linear-gradient(var(--gap-y));
 }
@@ -105,8 +107,16 @@
   height: 2px;
   background: var(--accent);
 }
+.lu .ball {
+  --seam: #f26b2a;
+  --seam-width: 3;
+}
+.un .ball {
+  --seam: #c3a158;
+  --seam-width: 3.2;
+}
 .top:is(.lu, .un) .ball {
-  --seam: #8a8a91;
+  box-shadow: inset 0 -6px 0 var(--seam);
 }
 .top.lu .btn {
   background: #e6e6ea;
