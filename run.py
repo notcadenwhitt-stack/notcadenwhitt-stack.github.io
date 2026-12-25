@@ -340,6 +340,15 @@ def backbtn(p, d, n):
         js("scrollTo({top:0,behavior:'instant'})"); time.sleep(.5); t = tap('header.out a', scroll=False); time.sleep(2.5); c = where(); shot(n + k + '-4-back')
         d['trip'].append([k, a, b, st, t, c]); print('  ', d['trip'][-1], flush=True)
     go(PATH['book']); time.sleep(3); tap('header.out a', scroll=False); time.sleep(2.5); d['landed-on-book'] = where(); shot(n + 'landed-back'); print('   landed on Book, then Back:', d['landed-on-book'], flush=True)
+def homeback(p, d, n):
+    """The live way through: mirror, opening, menu, Book Chad, Back. Does home come back ready, without the mirror again?"""
+    where = lambda: js("return{at:location.pathname,q:location.search,y:Math.round(scrollY),cls:document.documentElement.className,mirror:!!document.querySelector('.intro:not([hidden])')}")
+    d['trip'] = []
+    go(p + ('&' if '?' in p else '?') + 'intro=1'); time.sleep(14); d['trip'].append(where()); shot(n + '0-home-after')
+    tap('.menu', scroll=False); time.sleep(1.5); shot(n + '1-menu'); tap('#nav .ball', scroll=False); time.sleep(3); d['trip'].append(where()); shot(n + '2-book')
+    d['tap'] = tap('header.out a', scroll=False)
+    for i in range(5): time.sleep(.8); d['trip'].append(where()); shot(n + f'3-back-{i}')
+    swipe(.5); time.sleep(1.2); d['trip'].append(where()); shot(n + '4-scrolled'); [print('  ', x, flush=True) for x in d['trip']]
 def ball(p, d, n):
     """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""
     d['each'] = []
@@ -395,7 +404,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break

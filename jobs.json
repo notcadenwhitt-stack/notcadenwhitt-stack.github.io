@@ -1,11 +1,23 @@
 [
  {
-  "name": "onesmall",
+  "name": "live30normal",
+  "device": "normal",
+  "ref": "88cf119ecfd217a37d13a16e6c94746526ea539b",
+  "site": "site/chad-prewett",
+  "modes": [
+   "homeback"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "live30small",
   "device": "small",
   "ref": "88cf119ecfd217a37d13a16e6c94746526ea539b",
-  "site": "site/chad-prewett/draft-hero-one",
+  "site": "site/chad-prewett",
   "modes": [
-   "opening"
+   "homeback"
   ],
   "pages": [
    "home"
