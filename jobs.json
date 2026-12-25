@@ -1,28 +1,80 @@
 [
  {
-  "name": "kanormal",
-  "device": "normal",
-  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "name": "nos",
+  "device": "small",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
   "site": "site/chad-prewett/draft-fast",
-  "aged": true,
   "modes": [
-   "keeptime"
+   "fastopen"
   ],
   "pages": [
    "home"
   ]
  },
  {
-  "name": "kasmall",
+  "name": "nks",
   "device": "small",
-  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
+  "old": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
   "site": "site/chad-prewett/draft-fast",
-  "aged": true,
   "modes": [
-   "keeptime"
+   "oldkeep"
   ],
   "pages": [
    "home"
+  ]
+ },
+ {
+  "name": "nts",
+  "device": "small",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "twins"
+  ],
+  "pages": [
+   "home",
+   "watch",
+   "privacy"
+  ]
+ },
+ {
+  "name": "non",
+  "device": "normal",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "fastopen"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "nkn",
+  "device": "normal",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
+  "old": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "oldkeep"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "ntn",
+  "device": "normal",
+  "ref": "ac384a32f3a0914a435e7e587ef417c0298e0d79",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "twins"
+  ],
+  "pages": [
+   "home",
+   "watch",
+   "privacy"
   ]
  }
 ]

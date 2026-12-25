@@ -934,7 +934,27 @@ def keeptime(p, d, n):
                 swipe(.5); swipe(.5); time.sleep(1); y = js('return Math.round(scrollY)'); js('setTimeout(()=>history.back(),50);return 1'); time.sleep(3); M.cur[0] = M.loads[-1][1]; d['runs'].append([nm, 'back', js("return[location.pathname,Math.round(scrollY),document.elementFromPoint(innerWidth/2,innerHeight/2).className]")]); shot(n + nm + '-back')
                 js('setTimeout(()=>history.forward(),50);return 1'); time.sleep(3); d['runs'].append([nm, 'forward', y, js("return[location.pathname,Math.round(scrollY)]")]); shot(n + nm + '-forward'); print('  ', d['runs'][-2:], flush=True)
     M.pace['on'] = False; M.FIX.clear(); M.SITE = FAST
-MODES = dict(keeptime=keeptime, fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def oldkeep(p, d, n):
+    """A phone that opened the older draft, which kept its pages, comes back after the new one is up: which one does it see, quick line and slow line, and is anything left behind."""
+    import subprocess, threading
+    old = 'old-site'; r = subprocess.run('git -C site fetch -q --depth 1 origin %s && mkdir -p %s && git -C site archive FETCH_HEAD chad-prewett/draft-fast | tar -x -C %s' % (JOB['old'], old, old), shell=True, capture_output=True, text=True); print(r.stderr[-300:], flush=True)
+    OLD = old + '/chad-prewett/draft-fast'; import re
+    stamp = lambda s, q: re.search(r'site\.js\?v=(\w+)', open(s + '/' + q + 'index.html').read()).group(1); d['stamps'] = [stamp(OLD, ''), stamp(FAST, '')]; print(d['stamps'], flush=True); d['steps'] = []
+    Q = "return (async()=>{let t=0;for(const k of await caches.keys())t+=(await(await caches.open(k)).keys()).length;return{at:location.pathname,stamp:([...document.scripts].map(s=>s.src.match(/site\\.js\\?v=(\\w+)/)).find(Boolean)||[])[1],control:!!navigator.serviceWorker.controller,left:(await navigator.serviceWorker.getRegistrations()).length,kept:t,errors:__probe.errors.length}})()"
+    orig = M.H.do_GET; slow = [0]
+    def w(s):
+        if slow[0] and (s.path.split('?')[0].endswith('/')): time.sleep(slow[0])
+        orig(s)
+    M.H.do_GET = w
+    for k, sl in (('quick line', 0), ('slow line', 1.2)):
+        slow[0] = 0; M.SITE = OLD; M.PORT += 1; q = M.Q(('127.0.0.1', M.PORT), M.H); q.daemon_threads = True; threading.Thread(target=q.serve_forever, daemon=True).start()
+        def say(x): v = js(Q); d['steps'].append([k, x, v]); print('  ', k, x, v, flush=True)
+        for u in ('?intro=0', 'story/', 'watch/', '?intro=0'): go(u); time.sleep(6); say('old ' + u)
+        M.SITE = FAST; slow[0] = sl                               # the new one is up now
+        for u in ('?intro=0', 'story/', '?intro=0', 'story/', 'watch/', 'level-up/'): go(u); time.sleep(4); say('after ' + u)
+        shot(n + k.replace(' ', '-'))
+    M.H.do_GET = orig; slow[0] = 0
+MODES = dict(oldkeep=oldkeep, keeptime=keeptime, fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
