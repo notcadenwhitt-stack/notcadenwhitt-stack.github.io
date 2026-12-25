@@ -1,12 +1,11 @@
 [
  {
-  "name": "n6hn",
+  "name": "hdmain",
   "device": "normal",
   "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
-  "site": "site/chad-prewett/draft-colors-navy",
+  "site": "site/chad-prewett",
   "modes": [
-   "walk",
-   "homeback"
+   "held"
   ],
   "pages": [
    "book",
@@ -14,13 +13,12 @@
   ]
  },
  {
-  "name": "n6hs",
-  "device": "small",
+  "name": "hdnavy",
+  "device": "normal",
   "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
   "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
-   "walk",
-   "homeback"
+   "held"
   ],
   "pages": [
    "book",
@@ -28,51 +26,31 @@
   ]
  },
  {
-  "name": "n6pn",
+  "name": "hdnavy0",
   "device": "normal",
   "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
   "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
-   "walk"
+   "held"
   ],
   "pages": [
    "book",
-   "story",
-   "uniteus",
-   "level-up",
-   "speaking",
-   "watch"
-  ]
+   "home"
+  ],
+  "nolight": 1
  },
  {
-  "name": "n6ps",
-  "device": "small",
+  "name": "hdmain0",
+  "device": "normal",
   "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
-  "site": "site/chad-prewett/draft-colors-navy",
+  "site": "site/chad-prewett",
   "modes": [
-   "walk"
+   "held"
   ],
   "pages": [
    "book",
-   "story",
-   "uniteus",
-   "level-up",
-   "speaking",
-   "watch"
-  ]
- },
- {
-  "name": "n6map",
-  "device": "small",
-  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
-  "site": "site/chad-prewett/draft-colors-navy",
-  "modes": [
-   "evmap"
+   "home"
   ],
-  "pages": [
-   "map"
-  ],
-  "map": "uniteus/",
-  "every": 5
+  "nolight": 1
  }
 ]
