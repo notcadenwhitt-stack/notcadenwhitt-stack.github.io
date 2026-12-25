@@ -1,25 +1,6 @@
 [
  {
-  "name": "chrbig",
-  "on": "macos-latest",
-  "browser": "chrome",
-  "flags": [
-   "--app=data:text/html,hi",
-   "--force-prefers-no-reduced-motion"
-  ],
-  "plays": [
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/?intro=1",
-    "how": "shot"
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-site/?intro=1&n=2",
-    "how": "shot"
-   }
-  ]
- },
- {
-  "name": "chrmap",
+  "name": "chrmap2",
   "on": "macos-latest",
   "browser": "chrome",
   "flags": [
@@ -29,14 +10,19 @@
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-uniteus-map/test.html?n=60",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-uniteus-map/test.html?n=60&b=2",
     "how": "shot",
-    "secs": 70
+    "secs": 95
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-uniteus-map/test.html?n=60&early=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-uniteus-map/test.html?n=6&b=2",
     "how": "shot",
-    "secs": 70
+    "secs": 16
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-uniteus-map/test.html?n=6&b=2",
+    "how": "shot",
+    "secs": 16
    }
   ]
  }
