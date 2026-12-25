@@ -554,7 +554,18 @@ def luplive(p, d, n):
             M.press(a[0] + M.OFF[0], a[1] + M.OFF[1]); time.sleep(9); shot(n + k + '-1-open')
             M.press((f[0] + f[2]) / 2 + M.OFF[0], (f[1] + f[3]) / 2 + M.OFF[1]); time.sleep(4); shot(n + k + '-2-pressed'); time.sleep(4); shot(n + k + '-2b-later')
             M.press((x[0] + x[2]) / 2 + M.OFF[0], (x[1] + x[3]) / 2 + M.OFF[1]); time.sleep(1.5); shot(n + k + '-3-shut')
-MODES = dict(lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def tryfix(p, d, n):
+    """Book on a slow connection, and the strip behind Safari's bar down home: as it is, and with a fix added."""
+    HIDE = '.js .bkp:not([data-at]) .bk{visibility:hidden}'
+    for k, c in (('as-is', ''), ('fixed', HIDE)):
+        M.ADD.clear(); M.ADD['book.css'] = c; go('__blank'); time.sleep(1)
+        with Film(n + 'book-' + k): go('book/?hold=1&v=' + k, None); time.sleep(5)
+        note(d, 'book-' + k, n, "()=>({days:document.querySelectorAll('.bk-days button').length,at:document.querySelector('.bkp').dataset.at,css:[...document.styleSheets].flatMap(x=>{try{return[...x.cssRules].map(r=>r.cssText)}catch(e){return[]}}).some(t=>/not\\(\\[data-at\\]\\)/.test(t)),vis:getComputedStyle(document.querySelector('.bk')).visibility})")
+    for k, c in (('clear', '.js .over>.lift{background-color:transparent}'), ('foot', '.end::after{content:"";display:block;position:sticky;bottom:0;height:6px;margin-top:-6px;background:#0a1628}'), ('as-is', '')):
+        M.ADD.clear(); M.ADD['home.css'] = c; go('?intro=0&v=' + k); time.sleep(3)
+        for i in range(12): shot(n + f'home-{k}-{i:02d}'); swipe(.46); time.sleep(1)
+        time.sleep(1.5); shot(n + f'home-{k}-end'); d['home-' + k] = js("return[scrollY,document.scrollingElement.scrollHeight-innerHeight,getComputedStyle(document.querySelector('.lift')).backgroundColor]"); print('  ', k, d['home-' + k], flush=True)
+MODES = dict(tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break

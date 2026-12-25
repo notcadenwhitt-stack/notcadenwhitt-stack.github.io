@@ -3,7 +3,7 @@ import http.server, json, os, posixpath, queue, signal, subprocess, sys, threadi
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
 TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
-FIX = {}; COLD = [False]; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
+FIX = {}; ADD = {}; COLD = [False]; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
     def log_message(s, *a): pass
@@ -45,6 +45,9 @@ class H(http.server.BaseHTTPRequestHandler):
         for x, y in FIX.get(os.path.basename(f), []):
             if x.encode() not in b: raise SystemExit('fix does not match ' + f)
             b = b.replace(x.encode(), y.encode(), 1)
+        b += ADD.get(os.path.basename(f), '').encode()
+        if 'hold=' in u.query and e == '.html':                # a slow connection: the page stops for 1.5 s right before its own script
+            i = b.index(b'<script>(()=>{const p=document.querySelector(".out a")'); s.send_response(200); s.send_header('Content-Type', TYPES[e]); s.send_header('Content-Length', str(len(b))); s.send_header('Cache-Control', 'no-store'); s.end_headers(); s.wfile.write(b[:i]); s.wfile.flush(); time.sleep(1.5); s.wfile.write(b[i:]); return
         s.out(b, TYPES.get(e, 'application/octet-stream'))
 class Q(http.server.ThreadingHTTPServer):
     def handle_error(s, *a): pass
