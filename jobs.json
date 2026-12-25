@@ -1,19 +1,31 @@
 [
  {
-  "name": "live30normal2",
+  "name": "b31normal",
   "device": "normal",
   "ref": "e060b8a2687f239ca6caa86ad92e724680714a78",
   "site": "site/chad-prewett",
   "modes": [
-   "homeback"
+   "backbtn"
   ],
   "pages": [
-   "home"
+   "speaking"
   ]
  },
  {
-  "name": "live30small2",
+  "name": "b31small",
   "device": "small",
+  "ref": "e060b8a2687f239ca6caa86ad92e724680714a78",
+  "site": "site/chad-prewett",
+  "modes": [
+   "backbtn"
+  ],
+  "pages": [
+   "speaking"
+  ]
+ },
+ {
+  "name": "h31normal",
+  "device": "normal",
   "ref": "e060b8a2687f239ca6caa86ad92e724680714a78",
   "site": "site/chad-prewett",
   "modes": [

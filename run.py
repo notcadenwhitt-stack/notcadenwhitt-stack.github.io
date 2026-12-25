@@ -345,7 +345,7 @@ def backbtn(p, d, n):
         if k != 'menu' and b['step']:
             tap('.bk-days button', 7); time.sleep(1.3); st.append(where()); shot(n + k + '-3-time'); tap('.bk-slots button', 1); time.sleep(1.5); st.append(where()); shot(n + k + '-4-form')
             js("scrollTo({top:0,behavior:'instant'})"); time.sleep(.6)
-        t = tap('header.out a', scroll=False) if b['step'] else None; time.sleep(2.5); c = where(); shot(n + k + '-5-back')
+        t = tap('header.out a', scroll=False) if b['step'] else None; time.sleep(2.5); c = where(); c['kept'] = js('return __probe.kept||0'); shot(n + k + '-5-back'); swipe(.4); time.sleep(1); c['y after a swipe'] = where()['y']
         d['trip'].append([k, i, a, b, st, t, c]); print('  ', d['trip'][-1], flush=True)
     go(PATH['book']); time.sleep(3); tap('header.out a', scroll=False); time.sleep(2.5); d['landed-on-book'] = where(); shot(n + 'landed-back'); print('   landed on Book, then Back:', d['landed-on-book'], flush=True)
 def homeback(p, d, n):
