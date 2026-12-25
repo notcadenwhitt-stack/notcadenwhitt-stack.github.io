@@ -352,7 +352,7 @@ def homeback(p, d, n):
     """The live way through: mirror, opening, menu, Book Chad, Back. Does home come back ready, without the mirror again?"""
     where = lambda: js("return{at:location.pathname,q:location.search,y:Math.round(scrollY),cls:document.documentElement.className,mirror:!!document.querySelector('.intro:not([hidden])')}")
     d['trip'] = []
-    go(p + ('&' if '?' in p else '?') + 'intro=1'); time.sleep(14); d['trip'].append(where()); shot(n + '0-home-after')
+    go('?intro=1'); time.sleep(14); d['trip'].append(where()); shot(n + '0-home-after')
     tap('.menu', scroll=False); time.sleep(1.5); shot(n + '1-menu'); tap('#nav .ball', scroll=False); time.sleep(3); d['trip'].append(where()); shot(n + '2-book')
     d['tap'] = tap('header.out a', scroll=False)
     for i in range(5): time.sleep(.8); d['trip'].append(where()); shot(n + f'3-back-{i}')
