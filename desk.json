@@ -1,6 +1,6 @@
 [
  {
-  "name": "line2z",
+  "name": "onemirror",
   "on": "macos-latest",
   "browser": "chrome",
   "w": 1232,
@@ -8,29 +8,18 @@
   "scr": "1",
   "flags": [
    "--force-prefers-no-reduced-motion",
-   "--app=data:text/html,hi",
-   "--force-device-scale-factor=2"
+   "--app=data:text/html,hi"
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=1&v=1",
     "how": "film",
-    "secs": 9
+    "secs": 14
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=1",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=1&v=2",
     "how": "film",
-    "secs": 9
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
-    "how": "film",
-    "secs": 9
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=2",
-    "how": "film",
-    "secs": 9
+    "secs": 14
    }
   ]
  }

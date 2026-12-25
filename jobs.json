@@ -1,26 +1,14 @@
 [
  {
-  "name": "bbnormal2",
-  "device": "normal",
-  "ref": "339764dcc1f989e18daa374b152fb1315b9ab5b5",
-  "site": "site/chad-prewett/draft-site",
-  "modes": [
-   "backbtn"
-  ],
-  "pages": [
-   "speaking"
-  ]
- },
- {
-  "name": "bbsmall2",
+  "name": "onesmall",
   "device": "small",
-  "ref": "339764dcc1f989e18daa374b152fb1315b9ab5b5",
-  "site": "site/chad-prewett/draft-site",
+  "ref": "88cf119ecfd217a37d13a16e6c94746526ea539b",
+  "site": "site/chad-prewett/draft-hero-one",
   "modes": [
-   "backbtn"
+   "opening"
   ],
   "pages": [
-   "speaking"
+   "home"
   ]
  }
 ]
