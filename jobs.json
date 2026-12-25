@@ -1,23 +1,24 @@
 [
  {
-  "name": "cutsmall",
-  "device": "small",
-  "ref": "98081353482fbecff174192477f2fb6aac928a27",
-  "site": "site/chad-prewett/draft-hero-opening",
+  "name": "v29side",
+  "device": "normal",
+  "ref": "8ddc7b79b34d786350cf074545cd944fea76ee65",
+  "site": "site/chad-prewett",
   "modes": [
-   "cutshort"
+   "opening"
   ],
   "pages": [
    "home"
-  ]
+  ],
+  "side": true
  },
  {
-  "name": "cutnormal",
+  "name": "v29live",
   "device": "normal",
-  "ref": "98081353482fbecff174192477f2fb6aac928a27",
-  "site": "site/chad-prewett/draft-hero-opening",
+  "ref": "8ddc7b79b34d786350cf074545cd944fea76ee65",
+  "site": "site/chad-prewett",
   "modes": [
-   "cutshort"
+   "live"
   ],
   "pages": [
    "home"
