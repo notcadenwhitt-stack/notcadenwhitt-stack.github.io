@@ -23,7 +23,7 @@ for(const [K,ns] of [[CanvasRenderingContext2D,['drawImage','createPattern','get
         def log_message(s, *a): pass
     threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Q, directory='site')).serve_forever, daemon=True).start()
 sh('defaults write com.apple.dock autohide -bool true; killall Dock'); time.sleep(2)       # this throwaway Mac's Dock takes room the window needs
-if JOB.get('scr'): subprocess.run('swiftc -O scr.swift -o /tmp/scr', shell=True); R['screen'] = SC = subprocess.Popen(['/tmp/scr', str(JOB['scr'])], stdout=subprocess.PIPE, text=True).communicate()[0]; print(SC); time.sleep(3)
+if JOB.get('scr'): subprocess.run('swiftc -O scr.swift -o /tmp/scr', shell=True); R['screen'] = SC = subprocess.Popen(['/tmp/scr'] + str(JOB['scr']).split(), stdout=subprocess.PIPE, text=True).communicate()[0]; print(SC); time.sleep(3)
 W, H = JOB.get('w', 1145), JOB.get('h', 640)
 LOOK = """const c=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true}),e=c&&c.getExtension('WEBGL_debug_renderer_info');
 return{still:matchMedia('(prefers-reduced-motion:reduce)').matches,warn:window.__w,mirror:document.documentElement.dataset.mirror,title:document.title,cls:document.documentElement.className,y:scrollY,w:innerWidth,h:innerHeight,dpr:devicePixelRatio,gl:c?String(e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):c.getParameter(c.RENDERER)):null,skip:!!document.getElementById('mirror'),ua:navigator.userAgent}"""
