@@ -60,7 +60,7 @@ for n, p in enumerate(JOB['plays']):
                     elif k == 'to':
                         for _ in range(90):
                             m = mid(v if v != 'end' else 'footer.end')
-                            if (v == 'end' and m[3] >= m[4] - 2) or (v != 'end' and m[1] < m[2] * .6): break
+                            if (v == 'end' and m[3] >= m[4] - 2) or (v != 'end' and m[1] < m[2] - 60): break
                             act({'type': 'wheel', 'id': 'w', 'actions': [{'type': 'scroll', 'x': 600, 'y': 400, 'deltaX': 0, 'deltaY': 120, 'duration': 60}]})
                     elif k == 'hover': m = mid(v); act({'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': [{'type': 'pointerMove', 'duration': 400, 'x': m[0], 'y': m[1]}]})
                     elif k == 'rest': time.sleep(v)

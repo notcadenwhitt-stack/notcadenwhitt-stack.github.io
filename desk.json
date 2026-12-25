@@ -1,6 +1,6 @@
 [
  {
-  "name": "talksnew",
+  "name": "talksnew2",
   "on": "macos-latest",
   "browser": "chrome",
   "w": 1232,
@@ -14,7 +14,7 @@
    {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-talks/?intro=0&v=1",
     "how": "film",
-    "secs": 60,
+    "secs": 34,
     "after": 5,
     "walk": [
      [
@@ -23,11 +23,7 @@
      ],
      [
       "rest",
-      1.5
-     ],
-     [
-      "cap",
-      "talks"
+      1.2
      ],
      [
       "to",
@@ -35,7 +31,7 @@
      ],
      [
       "rest",
-      1.5
+      1
      ],
      [
       "hover",
@@ -43,23 +39,23 @@
      ],
      [
       "rest",
-      1
-     ],
-     [
-      "cap",
-      "levelup"
+      1.2
      ],
      [
       "to",
       ".uu-more .link"
      ],
      [
+      "rest",
+      0.6
+     ],
+     [
       "to",
       ".fb"
      ],
      [
       "rest",
-      0.8
+      0.6
      ],
      [
       "hover",
@@ -70,39 +66,19 @@
       1
      ],
      [
-      "cap",
-      "facebook"
-     ],
-     [
       "to",
       "end"
      ],
      [
-      "cap",
-      "end-0s"
-     ],
-     [
       "rest",
-      2
-     ],
-     [
-      "cap",
-      "end-2s"
-     ],
-     [
-      "rest",
-      4
-     ],
-     [
-      "cap",
-      "end-6s"
+      3
      ]
     ]
    }
   ]
  },
  {
-  "name": "talksmain",
+  "name": "talksmain2",
   "on": "macos-latest",
   "browser": "chrome",
   "w": 1232,
@@ -116,7 +92,7 @@
    {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
     "how": "film",
-    "secs": 60,
+    "secs": 34,
     "after": 5,
     "walk": [
      [
@@ -125,11 +101,7 @@
      ],
      [
       "rest",
-      1.5
-     ],
-     [
-      "cap",
-      "talks"
+      1.2
      ],
      [
       "to",
@@ -137,7 +109,7 @@
      ],
      [
       "rest",
-      1.5
+      1
      ],
      [
       "hover",
@@ -145,23 +117,23 @@
      ],
      [
       "rest",
-      1
-     ],
-     [
-      "cap",
-      "levelup"
+      1.2
      ],
      [
       "to",
       ".uu-more .link"
      ],
      [
+      "rest",
+      0.6
+     ],
+     [
       "to",
       ".fb"
      ],
      [
       "rest",
-      0.8
+      0.6
      ],
      [
       "hover",
@@ -172,32 +144,12 @@
       1
      ],
      [
-      "cap",
-      "facebook"
-     ],
-     [
       "to",
       "end"
      ],
      [
-      "cap",
-      "end-0s"
-     ],
-     [
       "rest",
-      2
-     ],
-     [
-      "cap",
-      "end-2s"
-     ],
-     [
-      "rest",
-      4
-     ],
-     [
-      "cap",
-      "end-6s"
+      3
      ]
     ]
    }
