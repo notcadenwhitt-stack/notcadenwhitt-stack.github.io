@@ -1,9 +1,33 @@
 [
  {
-  "name": "hbsmall",
+  "name": "bbnormal",
+  "device": "normal",
+  "ref": "8e319b57653502b9c423ee40e9184b1097f60cfb",
+  "site": "site/chad-prewett/draft-site",
+  "modes": [
+   "backbtn"
+  ],
+  "pages": [
+   "speaking"
+  ]
+ },
+ {
+  "name": "bbsmall",
   "device": "small",
-  "ref": "9b25e976eff8f5c6840e683216251fa67d5ad67c",
-  "site": "site/chad-prewett/draft-hero-opening",
+  "ref": "8e319b57653502b9c423ee40e9184b1097f60cfb",
+  "site": "site/chad-prewett/draft-site",
+  "modes": [
+   "backbtn"
+  ],
+  "pages": [
+   "speaking"
+  ]
+ },
+ {
+  "name": "hcsmall",
+  "device": "small",
+  "ref": "8e319b57653502b9c423ee40e9184b1097f60cfb",
+  "site": "site/chad-prewett/draft-hero-c",
   "modes": [
    "opening"
   ],

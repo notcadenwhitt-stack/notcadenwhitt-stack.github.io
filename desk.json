@@ -1,104 +1,68 @@
 [
  {
-  "name": "boxp3",
+  "name": "heroc",
   "on": "macos-latest",
   "browser": "chrome",
-  "w": 1232,
-  "h": 691,
+  "w": 1024,
+  "h": 640,
   "flags": [
    "--force-prefers-no-reduced-motion",
-   "--force-device-scale-factor=2",
-   "--force-color-profile=display-p3-d65"
+   "--app=data:text/html,hi"
   ],
   "plays": [
    {
-    "name": "main-open0",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
-    "how": "cap",
-    "wait": 5
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=1",
+    "how": "film",
+    "secs": 9
    },
    {
-    "name": "main-rest",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
-    "how": "cap",
-    "wait": 9,
-    "mouse": 1
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
+    "how": "film",
+    "secs": 9
    },
    {
-    "name": "main-mirror",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
-    "how": "cap",
-    "wait": 21
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
+    "how": "film",
+    "secs": 9
    },
    {
-    "name": "draft-open0",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
-    "how": "cap",
-    "wait": 5
-   },
-   {
-    "name": "draft-rest",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
-    "how": "cap",
-    "wait": 9,
-    "mouse": 1
-   },
-   {
-    "name": "draft-mirror",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
-    "how": "cap",
-    "wait": 21
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=2",
+    "how": "film",
+    "secs": 9
    }
   ]
  },
  {
-  "name": "boxplain",
+  "name": "click",
   "on": "macos-latest",
   "browser": "chrome",
-  "w": 1232,
-  "h": 691,
+  "w": 1024,
+  "h": 640,
   "flags": [
    "--force-prefers-no-reduced-motion",
-   "--force-device-scale-factor=2"
+   "--app=data:text/html,hi"
   ],
   "plays": [
    {
-    "name": "main-open0",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
-    "how": "cap",
-    "wait": 5
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-book-button/speaking/",
+    "how": "film",
+    "secs": 11,
+    "press": "header .btn.ball",
+    "after": 6
    },
    {
-    "name": "main-rest",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
-    "how": "cap",
-    "wait": 9,
-    "mouse": 1
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-book-button/level-up/",
+    "how": "film",
+    "secs": 11,
+    "press": "header .btn.ball",
+    "after": 6
    },
    {
-    "name": "main-mirror",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
-    "how": "cap",
-    "wait": 21
-   },
-   {
-    "name": "draft-open0",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
-    "how": "cap",
-    "wait": 5
-   },
-   {
-    "name": "draft-rest",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
-    "how": "cap",
-    "wait": 9,
-    "mouse": 1
-   },
-   {
-    "name": "draft-mirror",
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
-    "how": "cap",
-    "wait": 21
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-book-button/uniteus/",
+    "how": "film",
+    "secs": 11,
+    "press": "header .btn.ball",
+    "after": 6
    }
   ]
  }

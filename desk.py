@@ -47,7 +47,11 @@ for n, p in enumerate(JOB['plays']):
         elif p['how'] == 'film':
             box = f"{r['x']},{r['y']},{r['width']},{r['height']}"
             rec = subprocess.Popen(['screencapture', '-v', '-x', '-V', str(p.get('secs', 15)), '-R', box, f'{OUT}/{name}.mov'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); time.sleep(1.5)
-            js(go); d['rec'] = rec.communicate(timeout=90)[0][-300:]
+            js(go)
+            if p.get('press'):                                    # a real mouse press on one thing, a few seconds in
+                time.sleep(p.get('after', 5)); b = js("const r=document.querySelector(" + json.dumps(p['press']) + ").getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]"); d['press'] = b
+                call('POST', s + '/actions', {'actions': [{'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': [{'type': 'pointerMove', 'duration': 300, 'x': round(b[0]), 'y': round(b[1])}, {'type': 'pause', 'duration': 900}, {'type': 'pointerDown', 'button': 0}, {'type': 'pause', 'duration': 70}, {'type': 'pointerUp', 'button': 0}]}]})
+            d['rec'] = rec.communicate(timeout=90)[0][-300:]
         else:
             js(go); time.sleep(1.4); t0 = time.time(); d['at'] = []
             while time.time() - t0 < p.get('secs', 13):
