@@ -1,67 +1,69 @@
 [
  {
-  "name": "herocx",
+  "name": "line1x",
   "on": "macos-latest",
   "browser": "chrome",
-  "w": 1024,
-  "h": 640,
+  "w": 1232,
+  "h": 691,
+  "scr": 1,
   "flags": [
    "--force-prefers-no-reduced-motion",
    "--app=data:text/html,hi"
   ],
   "plays": [
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=0",
-    "how": "film",
-    "secs": 8
-   },
    {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=1",
     "how": "film",
-    "secs": 8
+    "secs": 9
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=2",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=1",
     "how": "film",
-    "secs": 8
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=3",
-    "how": "film",
-    "secs": 8
-   }
-  ]
- },
- {
-  "name": "herocy",
-  "on": "macos-latest",
-  "browser": "chrome",
-  "w": 1024,
-  "h": 640,
-  "flags": [
-   "--force-prefers-no-reduced-motion",
-   "--app=data:text/html,hi"
-  ],
-  "plays": [
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=0",
-    "how": "film",
-    "secs": 8
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
-    "how": "film",
-    "secs": 8
+    "secs": 9
    },
    {
     "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
     "how": "film",
-    "secs": 8
+    "secs": 9
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=3",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=2",
     "how": "film",
-    "secs": 8
+    "secs": 9
+   }
+  ]
+ },
+ {
+  "name": "line2x",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1232,
+  "h": 691,
+  "scr": 2,
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--app=data:text/html,hi"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=1",
+    "how": "film",
+    "secs": 9
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=1",
+    "how": "film",
+    "secs": 9
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
+    "how": "film",
+    "secs": 9
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-one/?intro=0&v=2",
+    "how": "film",
+    "secs": 9
    }
   ]
  }
