@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
-   The country as small dots, thick where people live, with the state lines. The events are the big white dots; they come on once, in the order the names are set. One is always held, by a gold bubble that stretches and bounces from dot to dot. */
-import {total,loose,dots,land,lines,events} from './data.js?v=23059a87';
+   The country with its state lines, and US colleges as small dots. The events are the big white dots; they come on once, in the order the names are set. One is always held, by a gold bubble that stretches and bounces from dot to dot. */
+import {total,loose,dots,land,lines,events} from './data.js?v=74235075';
 export {total,events};
 export const N=events.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,INK='#121417',CX=events.map(e=>e[3]),CY=events.map(e=>e[4]);
@@ -18,14 +18,14 @@ const SHADE=[...Array(6)].map((_,i)=>mix(DIM,SAND,i/5)),HOT=[...Array(10)].map((
 export function base(c,v,t){
   c.setTransform(v.dpr,0,0,v.dpr,0,0);c.globalAlpha=1;c.fillStyle=INK;c.fillRect(0,0,v.w+2,v.h+2);
   c.lineJoin='round';c.lineWidth=1;c.strokeStyle='#2B2D30';trace(c,v,lines);c.stroke();c.strokeStyle='#4A4B4A';trace(c,v,land,true);c.stroke();
-  const m=v.z<.45?loose:n,bin=SHADE.map(()=>[]);for(let i=0;i<m;i++)bin[Math.round(5*S[i])].push(i);
+  const m=v.z<.4?loose:n,bin=SHADE.map(()=>[]);for(let i=0;i<m;i++)bin[Math.round(5*S[i])].push(i);
   bin.forEach((b,j)=>{c.fillStyle=SHADE[j];c.beginPath();for(const i of b){const r=v.k*(.62+.5*S[i]),x=v.x+X[i]*v.z,y=v.y+Y[i]*v.z;c.moveTo(x+r,y);c.arc(x,y,r,0,TAU)}c.fill()});
   for(let k=0;k<N;k++){const a=(t-WHEN[k])/.5;if(a<=0)continue;const r=v.k*2.7*(a<1?1+.7*Math.sin(a*3.14):1);c.globalAlpha=smooth(a*2);disc(c,v.x+CX[k]*v.z,v.y+CY[k]*v.z,r+1.6,INK);disc(c,v.x+CX[k]*v.z,v.y+CY[k]*v.z,r,'#F2F2EE')}c.globalAlpha=1}
 const disc=(c,x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
 /* the bubble. b: a spring() body, plus i = the event it holds, a = how visible, lock = 0..1 clicked, hint = another event under the mouse, or -1 */
 export function bubble(c,v,b){
   if(b.a<=0)return;c.setTransform(v.dpr,0,0,v.dpr,0,0); // its own scale, like base(): sharp screens draw at 2 or 3 px to the point
-  const x=v.x+b.x*v.z,y=v.y+b.y*v.z,R=52,m=v.z<.45?loose:n,bin=HOT.map(()=>[]),px=v.x+CX[b.i]*v.z,py=v.y+CY[b.i]*v.z,L=b.lock;
+  const x=v.x+b.x*v.z,y=v.y+b.y*v.z,R=52,m=v.z<.4?loose:n,bin=HOT.map(()=>[]),px=v.x+CX[b.i]*v.z,py=v.y+CY[b.i]*v.z,L=b.lock;
   for(let i=0;i<m;i++){const dx=X[i]-b.x,dy=Y[i]-b.y;if(dx>R||dx<-R||dy>R||dy<-R)continue;const e=smooth(1-Math.hypot(dx,dy)/R)*b.a;if(e>.05)bin[Math.min(9,e*10|0)].push(i)}
   bin.forEach((q,j)=>{if(!q.length)return;c.fillStyle=HOT[j];c.beginPath();for(const i of q){const r=v.k*(.95+.95*(j+.5)/10),p=v.x+X[i]*v.z,o=v.y+Y[i]*v.z;c.moveTo(p+r,o);c.arc(p,o,r,0,TAU)}c.fill()});
   if(b.hint>=0){const hx=v.x+CX[b.hint]*v.z,hy=v.y+CY[b.hint]*v.z;c.strokeStyle='#F2F2EE';c.lineWidth=1.5;c.beginPath();c.arc(hx,hy,v.k*5.6,0,TAU);c.stroke();disc(c,hx,hy,v.k*3.3,'#fff')}
