@@ -879,11 +879,16 @@ def fasttime(p, d, n):
                 if r == 0: shot(n + nm + '-' + v)
                 M.pace['on'] = False; time.sleep(3); go('__blank'); time.sleep(.5)
     M.pace['on'] = False; M.SITE = FAST
+PORTS = {}
 def twins(p, d, n):
     """The same page of main and of the faster site at the same places, one after the other."""
     d['twin'] = []
     for k, site in (('main', MAIN), ('fast', FAST)):
-        M.SITE = site; again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 'w=' + k); time.sleep(3.5)
+        # a port each, or the faster site's kept files answer for main's pages too
+        if k not in PORTS:
+            import threading
+            M.PORT = 8200 + len(PORTS); PORTS[k] = M.PORT; q = M.Q(('127.0.0.1', M.PORT), M.H); q.daemon_threads = True; threading.Thread(target=q.serve_forever, daemon=True).start()
+        M.PORT = PORTS[k]; M.SITE = site; go(PATH[p] + ('&' if '?' in PATH[p] else '?') + 'w=' + k); time.sleep(3.5)
         H = js('return[document.scrollingElement.scrollHeight,innerHeight]'); y = 0; i = 0
         while y < H[0] and i < 14:
             js("scrollTo({top:arguments[0],behavior:'instant'})", y); time.sleep(1.6); shot(n + '%02d-%s' % (i, k)); y += int(H[1] * (1.5 if H[0] > 9000 else .9)); i += 1

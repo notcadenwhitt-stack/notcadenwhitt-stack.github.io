@@ -1,26 +1,126 @@
 [
  {
-  "name": "ktnormal",
+  "name": "g1n",
   "device": "normal",
-  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
   "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "keeptime"
+   "twins"
   ],
   "pages": [
-   "home"
+   "home",
+   "level-up",
+   "story",
+   "speaking",
+   "uniteus"
   ]
  },
  {
-  "name": "ktsmall",
-  "device": "small",
-  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "name": "g2n",
+  "device": "normal",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
   "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "keeptime"
+   "twins"
   ],
   "pages": [
-   "home"
+   "watch",
+   "book",
+   "privacy",
+   "terms",
+   "accessibility"
+  ]
+ },
+ {
+  "name": "gtn",
+  "device": "normal",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "taps"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "watch",
+   "level-up",
+   "uniteus"
+  ]
+ },
+ {
+  "name": "gkn",
+  "device": "normal",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "cold": true,
+  "modes": [
+   "thumb"
+  ],
+  "pages": [
+   "level-up"
+  ]
+ },
+ {
+  "name": "g1s",
+  "device": "small",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "twins"
+  ],
+  "pages": [
+   "home",
+   "level-up",
+   "story",
+   "speaking",
+   "uniteus"
+  ]
+ },
+ {
+  "name": "g2s",
+  "device": "small",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "twins"
+  ],
+  "pages": [
+   "watch",
+   "book",
+   "privacy",
+   "terms",
+   "accessibility"
+  ]
+ },
+ {
+  "name": "gts",
+  "device": "small",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "taps"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "watch",
+   "level-up",
+   "uniteus"
+  ]
+ },
+ {
+  "name": "gks",
+  "device": "small",
+  "ref": "dfb323b33b9c37b742ab75ee2c846c3cc1356e62",
+  "site": "site/chad-prewett/draft-fast",
+  "cold": true,
+  "modes": [
+   "thumb"
+  ],
+  "pages": [
+   "level-up"
   ]
  }
 ]
