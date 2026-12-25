@@ -1,0 +1,119 @@
+{
+ "job": {
+  "name": "chrop2",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1024,
+  "h": 691,
+  "flags": [
+   "--app=data:text/html,hi",
+   "--force-prefers-no-reduced-motion"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=2",
+    "how": "film",
+    "secs": 9
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=3",
+    "how": "film",
+    "secs": 9
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=2",
+    "how": "film",
+    "secs": 16
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=2",
+   "how": "film",
+   "window": {
+    "height": 737,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    705
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 705,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=3",
+   "how": "film",
+   "window": {
+    "height": 737,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    705
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 705,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=2",
+   "how": "film",
+   "window": {
+    "height": 737,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    705
+   ],
+   "rec": "",
+   "end": {
+    "cls": "has-intro js",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 705,
+    "mirror": "end",
+    "skip": false,
+    "still": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  }
+ ]
+}
