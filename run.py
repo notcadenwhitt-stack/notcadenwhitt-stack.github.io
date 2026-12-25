@@ -505,7 +505,56 @@ def mainpages(p, d, n):
         shot(n + q.strip('/') + '-end')
     M.openurl(LIVE + 'privacy/?before=1'); time.sleep(4)
     for q in ('', 'story/', 'book/'): M.openurl(LIVE + 'draft-colors-navy/' + q + '?old=1'); time.sleep(6 if q else 12); shot(n + 'old-' + (q.strip('/') or 'home'))
-MODES = dict(cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+VID = "()=>{const v=document.querySelector('.lu-film video'),b=document.querySelector('.lu-pause'),r=b.getBoundingClientRect();return{paused:v.paused,t:+v.currentTime.toFixed(2),src:v.currentSrc.split('/').pop(),size:[v.videoWidth,v.videoHeight],err:v.error&&v.error.code,muted:v.muted,cls:v.closest('.lu-film').className,label:b.getAttribute('aria-label'),btn:[r.left,r.top,r.right,r.bottom].map(Math.round),seen:getComputedStyle(v).opacity}}"
+DLG = "()=>{const n=document.querySelector('.sp-clip'),f=n.querySelector('iframe'),q=x=>{if(!x)return null;const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)};return{open:n.open,name:n.querySelector('p').textContent,cls:n.className,box:q(n),frame:q(f),x:q(n.querySelector('.sp-x')),link:n.querySelector('.link').textContent,linkR:q(n.querySelector('.link')),y:Math.round(scrollY),vw:innerWidth,vh:innerHeight,html:document.documentElement.className}}"
+CLIPS = (('reel', 'Watch%20Chad%20on%20stage'), ('walk', 'Watch%20him%20tell%20it'), ('year', 'Watch%20him%20explain%20it'))
+def lup(p, d, n):
+    """The longer Level Up page: the film by itself and its pause button, each clip open and shut, the 37x line, the date at the end."""
+    P = PATH['level-up']; again(P); time.sleep(3); v = lambda: js('return (' + VID + ')()'); d['film'] = [['on load', v()]]
+    js("const r=document.querySelector('.lu-film').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.9,behavior:'instant'})"); time.sleep(1)
+    with Film(n + 'film'):
+        for i in range(2): swipe(.42, ms=400, hold=200); time.sleep(1.2)
+        js("document.querySelector('.lu-film').scrollIntoView({block:'end',behavior:'instant'})"); time.sleep(2.5); d['film'].append(['in view', v()]); shot(n + 'film-0'); time.sleep(2); d['film'].append(['2 s later', v()]); shot(n + 'film-1')
+        for k in ('paused', 'again'): t = tap('.lu-pause', scroll=False); time.sleep(1.2); d['film'].append([k, v(), t]); time.sleep(1.5); d['film'].append([k + ' 1.5 s later', v()]); shot(n + 'film-' + k)
+    js("scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'})"); time.sleep(2); d['film'].append(['far below', v()])
+    [print('  ', x, flush=True) for x in d['film']]
+    d['clips'] = []
+    for i, (k, _) in enumerate(CLIPS):
+        a = js("const e=document.querySelectorAll('[data-clip],[data-reel]')[arguments[0]],r=e.getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight*.5,behavior:'instant'});return e.textContent.trim()", i); time.sleep(1.5); shot(n + k + '-0-before'); y = js('return Math.round(scrollY)'); t = tap('[data-clip],[data-reel]', i, scroll=False); time.sleep(9); o = js('return (' + DLG + ')()'); shot(n + k + '-1-open')
+        f = o['frame']
+        if f: M.press((f[0] + f[2]) / 2 + M.OFF[0], (f[1] + f[3]) / 2 + M.OFF[1]); time.sleep(6); shot(n + k + '-2-pressed')
+        x = tap('.sp-x', scroll=False); time.sleep(1.2); c = js('return (' + DLG + ')()'); shot(n + k + '-3-shut'); d['clips'].append([k, a, y, t, o, x, c]); print('  ', d['clips'][-1], flush=True)
+    js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight,behavior:'instant'})"); time.sleep(1.2); d['chart'] = []
+    with Film(n + 'chart'):
+        for i in range(16):
+            z = js("const s=document.querySelector('.lu-year'),q=x=>{const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)};return{y:Math.round(scrollY),n:s.querySelector('.lu-n').textContent,day:s.querySelector('.lu-now').textContent,chart:q(s.querySelector('.lu-chart')),dot:q(s.querySelector('.lu-dot')),x:q(s.querySelector('.lu-n')),sec:q(s),vw:innerWidth}"); d['chart'].append(z); shot(n + 'chart-%02d' % i)
+            if z['sec'][3] < 200: break
+            swipe(.24, ms=420, hold=250); time.sleep(.9)
+    print('   chart', [(z['y'], z['n'], z['day'], z['chart'][1]) for z in d['chart']], flush=True)
+    js("document.querySelector('.lu-next').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(1.5)
+    note(d, 'date', n, "()=>{const s=document.querySelector('.lu-next');return[...s.querySelectorAll('h2,p,a')].map(e=>{const q=document.createRange();q.selectNodeContents(e);const r=[...q.getClientRects()];return[e.textContent.slice(0,30),Math.round(Math.min(...r.map(a=>a.left))),Math.round(Math.max(...r.map(a=>a.right))),innerWidth]})}")
+    d['past'] = js("const w=document.documentElement.clientWidth,o=[];document.querySelectorAll('main *').forEach(e=>{if(e.closest('svg,dialog'))return;for(const c of e.childNodes)if(c.nodeType===3&&c.data.trim()){const q=document.createRange();q.selectNodeContents(c);for(const r of q.getClientRects())if(r.right>w+.5||r.left<-.5)o.push([c.data.trim().slice(0,40),Math.round(r.left),Math.round(r.right)])}});return{w,sw:document.scrollingElement.scrollWidth,o}"); print('   past the edge', d['past'], flush=True)
+    js('scrollTo({left:200,top:scrollY,behavior:"instant"})'); d['sideways'] = js('return scrollX')
+def luplive(p, d, n):
+    """The published draft itself: the film by itself, its pause button, and each clip, found by its words."""
+    P = 'draft-level-up/level-up/'; w, h = M.size()['width'], M.size()['height']
+    import subprocess
+    for q in ('level-up/', 'css/level-up.css', 'js/level-up.js', 'img/lu-knoxville-phone.mp4'):
+        b = subprocess.run(['curl', '-fsS', LIVE + 'draft-level-up/' + q + '?c=%d' % time.time()], capture_output=True).stdout; d.setdefault('same', []).append([q, len(b), b == open(M.SITE + '/' + q + ('index.html' if q.endswith('/') else ''), 'rb').read()])
+    print('   published = this copy:', d['same'], flush=True); d['at'] = {}
+    for k, t in CLIPS:
+        go(PATH['level-up'], t=90); time.sleep(3)
+        i = [c[0] for c in CLIPS].index(k); a = js("const e=document.querySelectorAll('[data-clip],[data-reel]')[arguments[0]];const s=e.querySelector('span span')||e.querySelector('span');s.scrollIntoView({block:'center',behavior:'instant'});return 1", i); time.sleep(1.5); a = js("const e=document.querySelectorAll('[data-clip],[data-reel]')[arguments[0]],s=e.querySelector('span span')||e.querySelector('span'),r=s.getBoundingClientRect(),b=document.querySelector('.lu-pause').getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,(b.left+b.right)/2,(b.top+b.bottom)/2]", i); tap('[data-clip],[data-reel]', i, scroll=False); time.sleep(3); o = js('return (' + DLG + ')()'); d['at'][k] = [a, o['frame'], o['x']]
+    print('   where', d['at'], flush=True)
+    for k, t in CLIPS:
+        a, f, x = d['at'][k]
+        with Film(n + k):
+            M.openurl(LIVE + P + '?l=' + k + '#:~:text=' + t); time.sleep(9); shot(n + k + '-0')
+            if k == 'reel': time.sleep(2); shot(n + k + '-0b'); M.press(a[2] + M.OFF[0], a[3] + M.OFF[1]); time.sleep(1); shot(n + k + '-0c-paused'); time.sleep(2); shot(n + k + '-0d-paused-2s')
+            M.press(a[0] + M.OFF[0], a[1] + M.OFF[1]); time.sleep(9); shot(n + k + '-1-open')
+            M.press((f[0] + f[2]) / 2 + M.OFF[0], (f[1] + f[3]) / 2 + M.OFF[1]); time.sleep(4); shot(n + k + '-2-pressed'); time.sleep(4); shot(n + k + '-2b-later')
+            M.press((x[0] + x[2]) / 2 + M.OFF[0], (x[1] + x[3]) / 2 + M.OFF[1]); time.sleep(1.5); shot(n + k + '-3-shut')
+MODES = dict(lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break

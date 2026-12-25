@@ -1,7 +1,7 @@
 """The phone, the site it opens, and a thumb. Pages come from this Mac with probe.js added, so they are the published files and they can tell us what they are doing."""
 import http.server, json, os, posixpath, queue, signal, subprocess, sys, threading, time, urllib.parse, urllib.request, urllib.error
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
-TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json'}
+TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
 FIX = {}; COLD = [False]; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
@@ -37,6 +37,9 @@ class H(http.server.BaseHTTPRequestHandler):
         if os.path.isdir(f): f += '/index.html'
         if not os.path.isfile(f): served.append([404, p]); return s.out(b'no', 'text/plain', 404)
         b = open(f, 'rb').read(); e = os.path.splitext(f)[1]
+        r = s.headers.get('Range')
+        if e == '.mp4' and r:                                  # Safari only plays a film it can ask for in pieces, as the published host allows
+            x, _, y = r.split('=')[1].partition('-'); x = int(x); y = min(int(y or len(b) - 1), len(b) - 1); s.send_response(206); s.send_header('Content-Type', 'video/mp4'); s.send_header('Accept-Ranges', 'bytes'); s.send_header('Content-Range', f'bytes {x}-{y}/{len(b)}'); s.send_header('Content-Length', str(y - x + 1)); s.end_headers(); s.wfile.write(b[x:y + 1]); return
         if e == '.html': b = b.replace(b'<head>', b'<head>' + (NOGL if 'nogl=1' in u.query else b'') + b'<script src="/__probe.js"></script>' + (b'<script src="/__dk.js"></script>' if 'dk=' in u.query else b''), 1)
         if TRY[0] and e == '.css' and os.path.isfile('try/' + os.path.basename(f)): b += b'\n' + open('try/' + os.path.basename(f), 'rb').read()
         for x, y in FIX.get(os.path.basename(f), []):

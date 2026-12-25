@@ -1,66 +1,52 @@
 [
  {
-  "name": "m33asmall",
+  "name": "luasmall",
   "device": "small",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "e73f4ac73feda649052e52fd167f6e4dbc6741d5",
+  "site": "site/chad-prewett/draft-level-up",
   "modes": [
-   "cold",
-   "mainhome"
+   "lup",
+   "walk"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  },
  {
-  "name": "m33bsmall",
+  "name": "lubsmall",
   "device": "small",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "e73f4ac73feda649052e52fd167f6e4dbc6741d5",
+  "site": "site/chad-prewett/draft-level-up",
   "modes": [
-   "mainpages"
+   "luplive"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  },
  {
-  "name": "m33anormal",
+  "name": "luanormal",
   "device": "normal",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "e73f4ac73feda649052e52fd167f6e4dbc6741d5",
+  "site": "site/chad-prewett/draft-level-up",
   "modes": [
-   "cold",
-   "mainhome"
+   "lup",
+   "walk"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  },
  {
-  "name": "m33bnormal",
+  "name": "lubnormal",
   "device": "normal",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "e73f4ac73feda649052e52fd167f6e4dbc6741d5",
+  "site": "site/chad-prewett/draft-level-up",
   "modes": [
-   "mainpages"
+   "luplive"
   ],
   "pages": [
-   "home"
-  ]
- },
- {
-  "name": "m33c",
-  "device": "normal",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
-  "modes": [
-   "bookfirst",
-   "walk",
-   "homeback"
-  ],
-  "pages": [
-   "home"
+   "level-up"
   ]
  }
 ]
