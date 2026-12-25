@@ -1,6 +1,6 @@
 [
  {
-  "name": "book30",
+  "name": "talksnew",
   "on": "macos-latest",
   "browser": "chrome",
   "w": 1232,
@@ -12,25 +12,194 @@
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/speaking/?v=30",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-talks/?intro=0&v=1",
     "how": "film",
-    "secs": 10,
-    "press": "header a[href*=\"book\"]",
-    "after": 5
-   },
+    "secs": 60,
+    "after": 5,
+    "walk": [
+     [
+      "jump",
+      "#talks"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "cap",
+      "talks"
+     ],
+     [
+      "to",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "hover",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "levelup"
+     ],
+     [
+      "to",
+      ".uu-more .link"
+     ],
+     [
+      "to",
+      ".fb"
+     ],
+     [
+      "rest",
+      0.8
+     ],
+     [
+      "hover",
+      ".fb"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "facebook"
+     ],
+     [
+      "to",
+      "end"
+     ],
+     [
+      "cap",
+      "end-0s"
+     ],
+     [
+      "rest",
+      2
+     ],
+     [
+      "cap",
+      "end-2s"
+     ],
+     [
+      "rest",
+      4
+     ],
+     [
+      "cap",
+      "end-6s"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "talksmain",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1232,
+  "h": 691,
+  "scr": "1",
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--app=data:text/html,hi"
+  ],
+  "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/level-up/?v=30",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
     "how": "film",
-    "secs": 10,
-    "press": "header a[href*=\"book\"]",
-    "after": 5
-   },
-   {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/uniteus/?v=30",
-    "how": "film",
-    "secs": 10,
-    "press": "header a[href*=\"book\"]",
-    "after": 5
+    "secs": 60,
+    "after": 5,
+    "walk": [
+     [
+      "jump",
+      "#talks"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "cap",
+      "talks"
+     ],
+     [
+      "to",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "hover",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "levelup"
+     ],
+     [
+      "to",
+      ".uu-more .link"
+     ],
+     [
+      "to",
+      ".fb"
+     ],
+     [
+      "rest",
+      0.8
+     ],
+     [
+      "hover",
+      ".fb"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "facebook"
+     ],
+     [
+      "to",
+      "end"
+     ],
+     [
+      "cap",
+      "end-0s"
+     ],
+     [
+      "rest",
+      2
+     ],
+     [
+      "cap",
+      "end-2s"
+     ],
+     [
+      "rest",
+      4
+     ],
+     [
+      "cap",
+      "end-6s"
+     ]
+    ]
    }
   ]
  }

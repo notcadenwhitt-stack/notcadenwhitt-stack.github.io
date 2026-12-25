@@ -52,6 +52,20 @@ for n, p in enumerate(JOB['plays']):
             if p.get('press'):                                    # a real mouse press on one thing, a few seconds in
                 time.sleep(p.get('after', 5)); b = js("const r=document.querySelector(" + json.dumps(p['press']) + ").getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]"); d['press'] = b
                 call('POST', s + '/actions', {'actions': [{'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': [{'type': 'pointerMove', 'duration': 300, 'x': round(b[0]), 'y': round(b[1])}, {'type': 'pause', 'duration': 900}, {'type': 'pointerDown', 'button': 0}, {'type': 'pause', 'duration': 70}, {'type': 'pointerUp', 'button': 0}]}]})
+            if p.get('walk'):                                     # a mouse going down the page: scroll to things, rest on them
+                act = lambda *x: call('POST', s + '/actions', {'actions': list(x)}); mid = lambda q: js("const e=document.querySelector(" + json.dumps(q) + "),r=e.getBoundingClientRect();return[Math.round(r.left+r.width/2),Math.round(r.top+r.height/2),innerHeight,Math.round(scrollY+innerHeight),document.scrollingElement.scrollHeight]")
+                time.sleep(p.get('after', 5)); t0 = time.time(); d['walk'] = []
+                for k, v in p['walk']:
+                    if k == 'jump': js("document.querySelector(" + json.dumps(v) + ").scrollIntoView({behavior:'instant'})")
+                    elif k == 'to':
+                        for _ in range(90):
+                            m = mid(v if v != 'end' else 'footer.end')
+                            if (v == 'end' and m[3] >= m[4] - 2) or (v != 'end' and m[1] < m[2] * .6): break
+                            act({'type': 'wheel', 'id': 'w', 'actions': [{'type': 'scroll', 'x': 600, 'y': 400, 'deltaX': 0, 'deltaY': 120, 'duration': 60}]})
+                    elif k == 'hover': m = mid(v); act({'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': [{'type': 'pointerMove', 'duration': 400, 'x': m[0], 'y': m[1]}]})
+                    elif k == 'rest': time.sleep(v)
+                    elif k == 'cap': sh(f"screencapture -x -R {box} {OUT}/cap-{name}-{v}.png")
+                    d['walk'].append([k, v, round(time.time() - t0, 1), js('return Math.round(scrollY)')])
             d['rec'] = rec.communicate(timeout=90)[0][-300:]
         else:
             js(go); time.sleep(1.4); t0 = time.time(); d['at'] = []
