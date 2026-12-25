@@ -285,6 +285,15 @@ def hero(p, d, n):
         with Film(n + k): go('?intro=0&h=' + k, None); time.sleep(4)
         d[k] = js("const c=document.querySelector('.h2-crowd canvas');return{canvas:c?c.className:null,warn:__warn,paint:performance.getEntriesByType('paint').map(e=>[e.name,Math.round(e.startTime)]),cls:document.documentElement.className}"); shot(n + k + '-end')
     print('   hero', d['one'], d['two'], flush=True); d.update(js('return __probe.all()'))
+def dark(p, d, n):
+    """Why the crowd goes dark after the mirror: as built, without the mirror's lose-context, and with an early first draw."""
+    for k, how in (('d', 'skip'), ('n', 'skip'), ('e', 'skip'), ('en', 'skip'), ('d2', 'play'), ('n2', 'play')):
+        go('__blank'); time.sleep(.8)
+        with Film(n + k):
+            go('?intro=1&dk=' + k, None)
+            if how == 'skip': time.sleep(1.8); tap('.mi-skip', scroll=False); time.sleep(4)
+            else: time.sleep(14)
+        shot(n + k + '-end'); d[k] = js('return [document.documentElement.dataset.mirror||null, window.__dk.slice(0,60)]'); print('   dark', k, json.dumps(d[k]), flush=True)
 def book3(p, d, n):
     """The three Book Chad buttons: each menu opened with a finger, filmed, then the button pressed."""
     go(PATH[p]); time.sleep(3); shot(n + 'top'); c = js("return document.querySelectorAll('button.menu').length"); d['menus'] = c; d['each'] = []

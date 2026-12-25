@@ -29,6 +29,7 @@ class H(http.server.BaseHTTPRequestHandler):
             s.out(b'{}')
             return
         if p == '/__probe.js': return s.out(open('probe.js', 'rb').read(), TYPES['.js'])
+        if p == '/__dk.js': return s.out(open('dk.js', 'rb').read(), TYPES['.js'])
         if p == '/__blank': return s.out(b'<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><script src=/__probe.js></script><body style="height:300vh">', TYPES['.html'])
         f = os.path.normpath(SITE + p); 
         if not f.startswith(SITE): return s.out(b'', 'text/plain', 404)
@@ -36,7 +37,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if os.path.isdir(f): f += '/index.html'
         if not os.path.isfile(f): served.append([404, p]); return s.out(b'no', 'text/plain', 404)
         b = open(f, 'rb').read(); e = os.path.splitext(f)[1]
-        if e == '.html': b = b.replace(b'<head>', b'<head>' + (NOGL if 'nogl=1' in u.query else b'') + b'<script src="/__probe.js"></script>', 1)
+        if e == '.html': b = b.replace(b'<head>', b'<head>' + (NOGL if 'nogl=1' in u.query else b'') + b'<script src="/__probe.js"></script>' + (b'<script src="/__dk.js"></script>' if 'dk=' in u.query else b''), 1)
         if TRY[0] and e == '.css' and os.path.isfile('try/' + os.path.basename(f)): b += b'\n' + open('try/' + os.path.basename(f), 'rb').read()
         for x, y in FIX.get(os.path.basename(f), []):
             if x.encode() not in b: raise SystemExit('fix does not match ' + f)

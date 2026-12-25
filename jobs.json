@@ -1,5 +1,27 @@
 [
  {
+  "name": "darksmall",
+  "device": "small",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "modes": [
+   "dark"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "darknormal",
+  "device": "normal",
+  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "modes": [
+   "dark"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
   "name": "eysmall",
   "device": "small",
   "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
