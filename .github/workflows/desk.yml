@@ -43,6 +43,7 @@ jobs:
       - if: always()
         run: |
           mkdir -p res/${{ matrix.job.name }} && find out -name '*.png' -exec sips -s format jpeg -s formatOptions 80 {} --out {}.jpg \; > /dev/null
+          find out -name 'cap-*.png' -exec cp {} res/${{ matrix.job.name }}/ \;
           find out -type f ! -name '*.png' -size -95M -exec cp {} res/${{ matrix.job.name }}/ \;
           cd res; git init -q -b out; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Mac Safari results"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results-${{ matrix.job.name }}

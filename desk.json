@@ -1,29 +1,104 @@
 [
  {
-  "name": "chrop2",
+  "name": "boxp3",
   "on": "macos-latest",
   "browser": "chrome",
-  "w": 1024,
+  "w": 1232,
   "h": 691,
   "flags": [
-   "--app=data:text/html,hi",
-   "--force-prefers-no-reduced-motion"
+   "--force-prefers-no-reduced-motion",
+   "--force-device-scale-factor=2",
+   "--force-color-profile=display-p3-d65"
   ],
   "plays": [
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=2",
-    "how": "film",
-    "secs": 9
+    "name": "main-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=3",
-    "how": "film",
-    "secs": 9
+    "name": "main-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
    },
    {
-    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=2",
-    "how": "film",
-    "secs": 16
+    "name": "main-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
+   },
+   {
+    "name": "draft-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
+   },
+   {
+    "name": "draft-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
+   },
+   {
+    "name": "draft-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
+   }
+  ]
+ },
+ {
+  "name": "boxplain",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1232,
+  "h": 691,
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--force-device-scale-factor=2"
+  ],
+  "plays": [
+   {
+    "name": "main-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
+   },
+   {
+    "name": "main-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
+   },
+   {
+    "name": "main-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
+   },
+   {
+    "name": "draft-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
+   },
+   {
+    "name": "draft-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
+   },
+   {
+    "name": "draft-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
    }
   ]
  }

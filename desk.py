@@ -36,7 +36,15 @@ for n, p in enumerate(JOB['plays']):
         sh('osascript -e \'tell application "' + ("Google Chrome" if CH else "Safari") + '" to activate\'')
         call('POST', s + '/timeouts', {'pageLoad': 60000})
         go = "setTimeout(()=>location.href=" + json.dumps(p['url']) + ",1200)"
-        if p['how'] == 'film':
+        if p['how'] == 'cap':                                     # what the screen itself shows, lossless, once the page rests
+            js(go); time.sleep(p.get('wait', 9))
+            if p.get('mouse'):
+                for x, y in ((700, 300), (820, 380), (900, 330), (760, 420)): call('POST', s + '/actions', {'actions': [{'type': 'pointer', 'id': 'm', 'parameters': {'pointerType': 'mouse'}, 'actions': [{'type': 'pointerMove', 'duration': 250, 'x': x, 'y': y}]}]}); time.sleep(.3)
+                time.sleep(2.5)
+            w = sh('swift win.swift Chrome').split()[-1]; f = f"{OUT}/cap-{JOB['name']}-{p['name']}"; d['win'] = w
+            d['cap'] = sh(f'screencapture -x -o -l{w} {f}-window.png'), sh(f"screencapture -x {f}-screen.png")
+            open(f + '-page.png', 'wb').write(base64.b64decode(call('GET', s + '/screenshot'))); d['sips'] = sh(f'sips -g pixelWidth -g pixelHeight -g profile {f}-window.png {f}-screen.png {f}-page.png')
+        elif p['how'] == 'film':
             box = f"{r['x']},{r['y']},{r['width']},{r['height']}"
             rec = subprocess.Popen(['screencapture', '-v', '-x', '-V', str(p.get('secs', 15)), '-R', box, f'{OUT}/{name}.mov'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); time.sleep(1.5)
             js(go); d['rec'] = rec.communicate(timeout=90)[0][-300:]
