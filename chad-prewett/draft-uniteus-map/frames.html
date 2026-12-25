@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Map frames</title><style>body{margin:0;background:#777;white-space:nowrap}iframe{border:0;margin:4px;background:#fff}</style><body><script>
-// frames.html?w=393&h=680&at=0,600,1600,2200 : the campus map in phone-size windows, each scrolled that many px into the section
-const q=new URLSearchParams(location.search),w=+q.get('w')||393,h=+q.get('h')||680;
-(q.get('at')||'0,600,1600,2200').split(',').forEach(p=>{const f=document.createElement('iframe');f.width=w;f.height=h;f.src='./?t='+Date.now();
-f.onload=()=>setTimeout(()=>{const d=f.contentDocument,W=f.contentWindow;d.documentElement.style.scrollBehavior='auto';const go=()=>W.scrollTo(0,d.querySelector('.um').getBoundingClientRect().top+W.scrollY-d.querySelector('.top').offsetHeight+ +p);go();setTimeout(go,1200);setTimeout(go,2500)},700);document.body.append(f)})</script>
