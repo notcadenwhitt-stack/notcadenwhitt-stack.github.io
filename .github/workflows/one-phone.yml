@@ -54,6 +54,8 @@ jobs:
       - name: Put it on the results branch
         run: |
           find all \( -name '*.sb-*' -o -size +95M \) -print -delete
+          put(){ (cd "$1"; git init -q -b out; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "iPhone check results"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/iphone-results-${{ fromJSON(inputs.job).name }}$2); }
+          cp -r all pics; find pics -name '*.mp4' -delete; put pics -pics        # the pictures first, the films when they are small enough
           cp -r all res
           ls -la all/*/*.mp4 2>/dev/null || true
           if [ -n "$(find all -name '*.mp4' -size +40M)" ]; then
