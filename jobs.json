@@ -1,40 +1,40 @@
 [
  {
-  "name": "endnew",
-  "device": "small",
+  "name": "stuckspk",
+  "device": "normal",
   "ref": "43a33399b72989434f02b9ebde9e0fab5da9a8fc",
-  "site": "site/chad-prewett/draft-talks",
+  "site": "site/chad-prewett",
   "modes": [
-   "ending"
+   "stuck"
   ],
   "pages": [
-   "home"
+   "speaking"
   ]
  },
  {
-  "name": "endmain",
+  "name": "stucklu",
   "device": "small",
   "ref": "43a33399b72989434f02b9ebde9e0fab5da9a8fc",
   "site": "site/chad-prewett",
   "modes": [
-   "ending"
+   "stuck"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  },
  {
-  "name": "dotnew",
+  "name": "dotnew2",
   "device": "small",
   "ref": "43a33399b72989434f02b9ebde9e0fab5da9a8fc",
   "site": "site/chad-prewett/draft-talks",
-  "map": "uniteus/",
-  "every": 12,
   "modes": [
    "evmap"
   ],
   "pages": [
    "uniteus"
-  ]
+  ],
+  "map": "uniteus/",
+  "every": 12
  }
 ]

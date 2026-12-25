@@ -366,6 +366,23 @@ def ending(p, d, n):
             for _ in range(4): swipe(.5); time.sleep(.35)
             shot(n + k + '-0'); time.sleep(5)
         note(d, k + '-lit', n, c)
+def stuck(p, d, n):
+    """After Back from Book: does the page scroll under a finger again? By the menu, and by a button on the page itself."""
+    see = lambda: js("const e=document.documentElement;return{y:Math.round(scrollY),max:e.scrollHeight-innerHeight,cls:e.className,of:getComputedStyle(e).overflow+' '+getComputedStyle(document.body).overflow,nav:document.querySelector('.top nav').className,touch:__probe.touch.length,kept:__probe.kept||0}")
+    for k in ('menu', 'page', 'top'):
+        go(PATH[p] if p != 'home' else '?intro=0&s=' + k); time.sleep(4); r = []
+        if k == 'page': js("document.querySelector('footer.end .btn').scrollIntoView({block:'end',behavior:'instant'})"); time.sleep(1.2); js("scrollBy({top:-60,behavior:'instant'})"); time.sleep(1); q = 'footer.end .btn'
+        else:
+            if k == 'menu':
+                for _ in range(2): swipe(.5); time.sleep(.5)
+                i = 0
+                while js("return document.querySelector('.menu').getBoundingClientRect().top") < 5 and i < 9: swipe(.22, False, 400, 150); time.sleep(.9); i += 1
+            tap('.menu', scroll=False); time.sleep(1.2); q = '#nav .ball'
+        r.append(['before', see()]); tap(q, scroll=False); time.sleep(3); tap('header.out a', scroll=False); time.sleep(2.5)
+        with Film(n + k):
+            r.append(['back', see()])
+            for i, up in enumerate((False, True, True, False)): swipe(.3, up); time.sleep(1.2); r.append(['down' if up else 'up', see()])
+        shot(n + k + '-after'); tap('.menu', scroll=False); time.sleep(1); r.append(['menu tap', see()]); d[k] = r; [print('  ', k, x, flush=True) for x in r]
 def ball(p, d, n):
     """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""
     d['each'] = []
@@ -421,7 +438,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
