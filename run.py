@@ -321,6 +321,12 @@ def opening(p, d, n):
             time.sleep(w or 4)
         note(d, k + '-end', n, st)
     d.update(js('return __probe.all()'))
+def cutshort(p, d, n):
+    """The opening held on its first picture, then a finger scrolls: it should finish at once and never hold the page."""
+    for k, q in (('held', 'intro=0&open=0'), ('half', 'intro=0&open=0.5')):
+        go('__blank'); time.sleep(.8); go('?' + q); time.sleep(3); shot(n + k + '-before'); d[k + '-was'] = js("return document.documentElement.className+' '+document.querySelector('.hero2').className")
+        with Film(n + k): swipe(.22, ms=300, hold=150); time.sleep(2.5)
+        note(d, k + '-after', n, "()=>({on:document.documentElement.className,hero:document.querySelector('.hero2').className,canvas:(document.querySelector('.h2-crowd canvas')||{}).className,moving:document.getAnimations().length})"); swipe(.3, False); time.sleep(1.5); shot(n + k + '-top')
 def ball(p, d, n):
     """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""
     d['each'] = []
@@ -376,7 +382,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
