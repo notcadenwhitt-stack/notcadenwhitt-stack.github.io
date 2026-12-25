@@ -3,7 +3,7 @@
    takes longer than WAIT or is gone, and the new one is kept for next time.
    To switch it off for good, publish this file with nothing in it but:  self.registration.unregister() */
 const STORE = 'pages and files ' + self.registration.scope,
-  WAIT = 500;
+  WAIT = 300;
 const stamped = (url) =>
   url.origin === location.origin && url.searchParams.has('v') && url.pathname.startsWith(new URL(self.registration.scope).pathname);
 const put = async (request, answer) => {
