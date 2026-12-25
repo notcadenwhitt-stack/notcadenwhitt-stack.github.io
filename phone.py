@@ -74,6 +74,11 @@ def js(code, *args, t=25):
             return a.get('v')
         if cur[0] != i: raise Silent('the page was replaced by ' + str(loads[-1][2]))
         time.sleep(.02)
+    try:                                                      # what is the phone's web page process doing? The Mac can look
+        for pid in subprocess.run("pgrep -f WebKit.WebContent", shell=True, capture_output=True, text=True).stdout.split()[:4] + subprocess.run("pgrep -f WebKit.GPU", shell=True, capture_output=True, text=True).stdout.split()[:1]:
+            subprocess.run(['sample', pid, '2', '-mayDie', '-file', OUT + 'busy-%d-%s.txt' % (n, pid)], capture_output=True, timeout=40)
+        open(OUT + 'busy-%d-top.txt' % n, 'w').write(subprocess.run('uptime; ps -Ao pcpu,pmem,comm -r | head -15', shell=True, capture_output=True, text=True).stdout)
+    except Exception as x: print('no sample:', x)
     raise Silent('the page did not answer for %d s' % t)
 def openurl(u): return sim('openurl', U, u)
 GO = [0]

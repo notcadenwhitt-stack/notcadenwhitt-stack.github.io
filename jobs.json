@@ -1,16 +1,44 @@
 [
  {
-  "name": "dotnew4",
-  "device": "small",
+  "name": "frmain",
+  "device": "normal",
+  "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
+  "site": "site/chad-prewett",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "speaking",
+   "home",
+   "level-up"
+  ]
+ },
+ {
+  "name": "frtalks",
+  "device": "normal",
   "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
   "site": "site/chad-prewett/draft-talks",
   "modes": [
-   "evmap"
+   "walk"
   ],
   "pages": [
-   "map"
+   "speaking",
+   "home",
+   "level-up"
+  ]
+ },
+ {
+  "name": "frnavy",
+  "device": "normal",
+  "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
+  "site": "site/chad-prewett/draft-colors-navy",
+  "modes": [
+   "walk"
   ],
-  "map": "uniteus/",
-  "every": 17
+  "pages": [
+   "speaking",
+   "home",
+   "level-up"
+  ]
  }
 ]
