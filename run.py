@@ -332,8 +332,8 @@ def backbtn(p, d, n):
     where = lambda: js("return{at:location.pathname,y:Math.round(scrollY),len:history.length,step:(document.querySelector('.bkp')||{dataset:{}}).dataset.at||null}")
     d['trip'] = []
     for k in ('straight', 'after-a-day-and-time'):
-        go(PATH['speaking']); time.sleep(3); swipe(.5); time.sleep(.6); swipe(.5); time.sleep(1.2); swipe(.12, False); time.sleep(1); a = where(); shot(n + k + '-0-speaking')
-        tap('.menu', scroll=False); time.sleep(1); tap('#nav .ball', scroll=False); time.sleep(3); b = where(); shot(n + k + '-1-book'); st = []
+        go(PATH['speaking']); time.sleep(3); swipe(.5); time.sleep(.6); swipe(.5); time.sleep(1.2); swipe(.35, False); time.sleep(1.2); js('return document.querySelector(".menu").getBoundingClientRect().top') < 5 and (swipe(.35, False), time.sleep(1.2)); a = where(); shot(n + k + '-0-speaking')
+        tap('.menu', scroll=False); time.sleep(1.5); shot(n + k + '-0b-menu'); tap('#nav .ball', scroll=False); time.sleep(3); b = where(); shot(n + k + '-1-book'); st = []
         if k != 'straight':
             tap('.bk-days button', 7); time.sleep(1.3); st.append(where()); shot(n + k + '-2-time'); tap('.bk-slots button', 1); time.sleep(1.5); st.append(where()); shot(n + k + '-3-form')
             st.append(js("const h=document.querySelector('header a');const r=h.getBoundingClientRect();return[r.top,r.height,getComputedStyle(h).visibility,getComputedStyle(h.parentNode).display]"))
