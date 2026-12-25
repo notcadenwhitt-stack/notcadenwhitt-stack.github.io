@@ -637,7 +637,27 @@ def climb(p, d, n):
         js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.9,behavior:'instant'})"); time.sleep(1.5); d['turned'] = []
         for i in range(8): z = js('return (' + q + ')()'); d['turned'].append(z); shot(n + 'side%d' % i); swipe(.4, ms=420, hold=250); time.sleep(.9)
         M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); M.SZ.clear()
-MODES = dict(v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def clips9(p, d, n):
+    """Level Up's clips with the faster player: opened and closed with a finger, in this copy and on the published draft. Does one really play?"""
+    ear = "window.__yt=[];addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;let m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}const i=m.info||{};const s=[m.event,i.playerState??(typeof i==='number'?i:null),i.currentTime??null];const l=__yt[__yt.length-1];if(!l||l[0]!==s[0]||l[1]!==s[1]||(s[2]!=null&&s[2]!==l[2]))__yt.push(s);if(__yt.length>400)__yt.splice(40,200)})"
+    dlg = "()=>{const n=document.querySelector('.sp-clip'),f=n.querySelector('iframe'),q=x=>{if(!x)return null;const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)};return{open:n.open,name:n.querySelector('p').textContent,box:q(n),frame:q(f),src:f&&f.src.slice(0,120),x:q(n.querySelector('.sp-x')),y:Math.round(scrollY),vw:innerWidth,vh:innerHeight,html:document.documentElement.className,yt:(window.__yt||[]).slice(-6),ytn:(window.__yt||[]).length}}"
+    go(PATH['level-up'], t=90); time.sleep(3); js(ear); N = js("return document.querySelectorAll('[data-clip]').length"); d['n'] = N; d['clips'] = []; at = []
+    for i in list(range(N)) + [0]:
+        with Film(n + 'c%d-%d' % (len(d['clips']), i)):
+            js("const s=document.querySelectorAll('[data-clip]')[arguments[0]],e=s.querySelector('span span')||s.querySelector('span');e.scrollIntoView({block:'center',behavior:'instant'})", i); time.sleep(2); y = js('return Math.round(scrollY)')
+            a = js("const s=document.querySelectorAll('[data-clip]')[arguments[0]],e=s.querySelector('span span')||s.querySelector('span'),r=e.getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,s.textContent.trim().slice(0,30)]", i); M.press(a[0] + M.OFF[0], a[1] + M.OFF[1]); time.sleep(3); o1 = js('return (' + dlg + ')()'); shot(n + 'c%d-3s' % len(d['clips'])); time.sleep(8); o2 = js('return (' + dlg + ')()'); shot(n + 'c%d-11s' % len(d['clips']))
+            f = o2['frame']
+            if f: M.press((f[0] + f[2]) / 2 + M.OFF[0], (f[1] + f[3]) / 2 + M.OFF[1]); time.sleep(6)
+            o3 = js('return (' + dlg + ')()'); shot(n + 'c%d-pressed' % len(d['clips'])); t = tap('.sp-x', scroll=False) if o3['open'] else None; time.sleep(1.5); o4 = js('return (' + dlg + ')()'); shot(n + 'c%d-shut' % len(d['clips']))
+        d['clips'].append([a, y, o1, o2, o3, t, o4]); at.append([a, o2['x'], f]); print('  ', d['clips'][-1], flush=True)
+    d['errors'] = js('return __probe.errors')
+    for i, t in enumerate(('Watch%20him%20explain%20it', 'Watch%20him%20tell%20it')[:N]):
+        k = next((j for j in range(N) if ('explain' in t) == ('explain' in at[j][0][2])), i); a, x, f = at[k]
+        M.openurl(LIVE + 'draft-level-up/level-up/?q=%d#:~:text=%s' % (i, t)); time.sleep(14); shot(n + 'live%d-0' % i)
+        M.press(a[0] + M.OFF[0], a[1] + M.OFF[1])
+        for j in range(4): time.sleep(3); shot(n + 'live%d-1-%d' % (i, j))
+        M.press((x[0] + x[2]) / 2 + M.OFF[0], (x[1] + x[3]) / 2 + M.OFF[1]); time.sleep(1.5); shot(n + 'live%d-2-shut' % i)
+MODES = dict(clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
