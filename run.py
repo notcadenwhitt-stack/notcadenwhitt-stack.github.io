@@ -796,7 +796,39 @@ def strip3(p, d, n):
             swipe(.17, ms=420, hold=250); time.sleep(.8)
         for i in range(6): swipe(.46); time.sleep(.9)
         shot(n + 'strip%d-end' % k)
-MODES = dict(thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+EAR = """window.__au=[];window.__pr=[];const A=window.Audio;window.Audio=function(...a){const x=new A(...a);__au.push(x);x.__log=[];for(const k of['loadstart','loadedmetadata','canplay','waiting','playing','pause','seeking','seeked','stalled','error','ended'])x.addEventListener(k,()=>x.__log.push([Math.round(performance.now()),k,+x.currentTime.toFixed(2)]));let on=0;x.addEventListener('timeupdate',()=>{if(!x.paused&&x.currentTime>x.__c0+.05&&!on){on=1;x.__log.push([Math.round(performance.now()),'moves',+x.currentTime.toFixed(2)])}if(x.paused)on=0});x.addEventListener('playing',()=>{x.__c0=x.currentTime});return x};addEventListener('touchend',()=>__pr.push(Math.round(performance.now())),true);document.querySelectorAll('.pods .pc').forEach((c,i)=>c.dataset.k=i);return document.querySelectorAll('.pods .pc').length"""
+PST = """()=>{const q=x=>{const e=document.querySelector(x);if(!e)return null;const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},m=document.querySelector('.pc.main');return{main:m&&+m.dataset.k,cls:m&&m.className,now:document.querySelector('.pc-now').textContent,len:document.querySelector('.pc-len').textContent,label:m&&m.querySelector('.pc-go').getAttribute('aria-label'),lost:!document.querySelector('.pc-lost').hidden,playing:__au.filter(a=>!a.paused).map(a=>[a.src.slice(8,30)+a.src.slice(-14),+a.currentTime.toFixed(1)]),n:__au.length,y:Math.round(scrollY),card:q('.pc.main'),map:q('.pc-map'),knob:q('.pc-knob'),bar:document.querySelector('.top').getBoundingClientRect().bottom,vh:innerHeight,sw:document.scrollingElement.scrollWidth,vw:innerWidth}}"""
+def pods(p, d, n):
+    """The one podcast player: every episode pressed, press to sound timed, switching, the skip buttons, the bar dragged and tapped, pause, then the phone locked while it plays."""
+    st = lambda: js('return (' + PST + ')()'); lat = lambda: js("const t=__pr[__pr.length-1];return __au.map(a=>a.__log.filter(e=>e[0]>=t-50).map(e=>[e[0]-t,e[1],e[2]])).filter(l=>l.some(e=>e[1]==='playing'||e[1]==='error'||e[1]==='waiting'))")
+    d['steps'] = []
+    def say(k, *x): d['steps'].append([k, *x]); print('  ', k, *x, flush=True)
+    def card(i): return "[data-k=\"%d\"] .pc-go" % i
+    # cold: straight to the podcasts and press at once
+    for i in range(4):
+        again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 'c=%d' % i); time.sleep(2); say('n', js(EAR)); js("document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})", card(i)); time.sleep(.35)
+        tap(card(i), scroll=False); time.sleep(5); say('cold%d' % i, lat(), st()); shot(n + 'cold%d' % i)
+    # one visit: all four, one after the other
+    again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 'c=all'); time.sleep(2); js(EAR); js("document.querySelector('.pods').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(4); shot(n + 'rest')
+    for i in (0, 2, 1, 3, 0):
+        js("const e=document.querySelector(arguments[0]),r=e.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-60)scrollBy({top:r.top-innerHeight*.5,behavior:'instant'})", card(i)); time.sleep(.8)
+        if i == 2:
+            with Film(n + 'switch'): tap(card(i), scroll=False); time.sleep(3.5)
+        else: tap(card(i), scroll=False); time.sleep(3.5)
+        say('press%d' % i, lat(), st()); shot(n + 'press%d-%d' % (i, len(d['steps'])))
+    tap('[data-skip="30"]', scroll=False); time.sleep(3); say('fwd30', lat(), st()); tap('[data-skip="-15"]', scroll=False); time.sleep(3); say('back15', lat(), st())
+    m = st()['map']; y = (m[1] + m[3]) / 2; M.drag(m[0] + 12 + M.OFF[0], y + M.OFF[1], m[0] + (m[2] - m[0]) * .6 + M.OFF[0], y + 14 + M.OFF[1], ms=1200, hold=300); time.sleep(.3); say('dragged, at once', st()); time.sleep(4); say('drag60', lat(), st()); shot(n + 'drag')
+    M.press(m[0] + (m[2] - m[0]) * .25 + M.OFF[0], y + M.OFF[1]); time.sleep(4); say('tap25', lat(), st())
+    tap('.pc.main .pc-go', scroll=False); time.sleep(1.5); say('paused', st()); shot(n + 'paused'); tap('.pc.main .pc-go', scroll=False); time.sleep(2.5); say('on again', lat(), st())
+    for k, a, b in (('locked', '/wda/lock', '/wda/unlock'), ('home screen', '/wda/homescreen', None)):
+        try:
+            t0 = js("return[performance.now(),(__au.find(a=>!a.paused)||{}).currentTime]"); M.wda('POST', (M.S[0] if k == 'locked' else '') + a, {}); time.sleep(6); shot(n + k.replace(' ', '-')); time.sleep(6)
+            if b: M.wda('POST', M.S[0] + b, {}); time.sleep(1.5); shot(n + 'unlocked')
+            else: M.wda('POST', M.S[0] + '/wda/apps/activate', {'bundleId': 'com.apple.mobilesafari'})
+            time.sleep(3); t1 = js("return[performance.now(),(__au.find(a=>!a.paused)||{}).currentTime]"); say(k, 'clock ran %.1f s in %.1f s' % ((t1[1] or 0) - (t0[1] or 0), (t1[0] - t0[0]) / 1000), t0, t1, st())
+        except Exception as e: say(k, 'could not try: ' + str(e)[:200])
+    d['errors'] = js('return __probe.errors')
+MODES = dict(pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break

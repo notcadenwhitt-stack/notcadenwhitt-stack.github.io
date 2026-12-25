@@ -1,54 +1,27 @@
 [
  {
-  "name": "thanormal",
+  "name": "pdnormal",
   "device": "normal",
+  "ref": "f850ea2260bdb6b52064b83888282f51572bb70c",
+  "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "thumb",
-   "strip3"
+   "pods"
   ],
-  "ref": "e88e060f40e3ee9cbb7a42d6cc73f97e3b05f65d",
-  "site": "site/chad-prewett/draft-level-up",
   "pages": [
-   "level-up"
+   "watch",
+   "home"
   ]
  },
  {
-  "name": "thasmall",
+  "name": "pdsmall",
   "device": "small",
+  "ref": "f850ea2260bdb6b52064b83888282f51572bb70c",
+  "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "thumb",
-   "strip3"
+   "pods"
   ],
-  "ref": "e88e060f40e3ee9cbb7a42d6cc73f97e3b05f65d",
-  "site": "site/chad-prewett/draft-level-up",
   "pages": [
-   "level-up"
-  ]
- },
- {
-  "name": "thbnormal",
-  "device": "normal",
-  "fixd": true,
-  "modes": [
-   "thumb"
-  ],
-  "ref": "e88e060f40e3ee9cbb7a42d6cc73f97e3b05f65d",
-  "site": "site/chad-prewett/draft-level-up",
-  "pages": [
-   "level-up"
-  ]
- },
- {
-  "name": "thbsmall",
-  "device": "small",
-  "fixd": true,
-  "modes": [
-   "thumb"
-  ],
-  "ref": "e88e060f40e3ee9cbb7a42d6cc73f97e3b05f65d",
-  "site": "site/chad-prewett/draft-level-up",
-  "pages": [
-   "level-up"
+   "watch"
   ]
  }
 ]
