@@ -1,103 +1,20 @@
-/* Three Book Chad buttons for the menu. All three: the button never changes size, so the menu never moves. The words stay real text.
-   book-button.js adds .go for a mouse, for keyboard focus, and once as the phone menu opens. */
-.bk {
+/* Book Chad in the menu: a close-up of a basketball that spins once and stops on its seams (book-button.js).
+   On a computer it's the size of Preston's: 168 wide, the full height of the bar, 19px words. It never changes size, so the menu never moves.
+   --seam is the only color it adds. Level Up and UniteUS keep their light button and set a grey one in their own files. */
+.ball {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   white-space: nowrap;
+  --seam: #5f150a;
+  /* half the room kept clear for the words: no seam is ever drawn behind them */
+  --clear-x: 3.375rem;
+  --clear-y: 0.8125rem;
 }
-.bk > span {
+.ball > span {
   position: relative;
 }
-
-/* 1 The mirror. The red goes to glass and Book Chad gets written on it, in the same hand and marker as the opening */
-.bk-mirror {
-  --mark: #b8341f;
-  --trim: #bd9f66;
-}
-.lu .bk-mirror {
-  --mark: #121214;
-  --trim: #f26b2a;
-}
-.un .bk-mirror {
-  --mark: #121417;
-  --trim: #c3a158;
-}
-.bk-mirror::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    linear-gradient(
-      112deg,
-      transparent 60%,
-      rgba(255, 255, 255, 0.75) 60.5% 71%,
-      transparent 71.5% 75%,
-      rgba(255, 255, 255, 0.55) 75.5% 79%,
-      transparent 79.5%
-    ),
-    linear-gradient(#f1f6f5, #dfe8e7);
-  box-shadow:
-    inset 0 0 0 2px var(--trim),
-    inset 0 0 0 3px rgba(18, 33, 31, 0.22);
-  opacity: 0;
-  transition: opacity 180ms;
-}
-.bk-mirror > span {
-  transition: opacity 140ms 60ms;
-}
-.bk-mirror svg {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5.75rem;
-  translate: -50% -50%;
-  fill: var(--mark);
-  opacity: 0;
-  transition: opacity 120ms;
-}
-.bk-mirror mask path {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 66;
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.02;
-}
-.bk-mirror.go::before {
-  opacity: 1;
-  transition-duration: 110ms;
-}
-.bk-mirror.go > span {
-  opacity: 0;
-  transition: opacity 90ms;
-}
-.bk-mirror.go svg {
-  opacity: 1;
-}
-.bk-mirror.go mask path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset var(--d) linear calc(80ms + var(--a));
-}
-.bk-mirror:active::before {
-  filter: brightness(0.93);
-}
-
-@media (max-width: 59.99rem) {
-  .bk-mirror svg {
-    width: 7.25rem;
-  }
-}
-
-/* 2 The ball. The button is a close-up of a basketball: it spins once and stops with the seams around the words (book-button.js) */
-.bk-ball {
-  overflow: hidden;
-  --seam: #5f150a;
-}
-.top:is(.lu, .un) .bk-ball {
-  --seam: #97979d;
-}
-.bk-ball svg {
+.ball svg {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -105,80 +22,65 @@
   height: 100%;
   fill: none;
   stroke: var(--seam);
-  stroke-width: 2.5;
-}
-.bk-ball.go,
-.bk-ball:hover {
-  background: var(--barn);
-}
-.top:is(.lu, .un) .bk-ball:active {
-  background: #d8d8dc;
-}
-
-/* 3 The backboard. The red pulls in to the square and a white line runs both ways round the edge until it meets */
-.bk-board {
-  background: none !important;
-}
-.bk-board::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--barn);
-  transition:
-    inset 200ms var(--ease),
-    border-radius 200ms var(--ease);
-}
-.lu .bk-board::before {
-  background: #e6e6ea;
-}
-.un .bk-board::before {
-  background: #f2f2ee;
-}
-.bk-board svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
+  stroke-width: 2.6;
   opacity: 0;
-  transition: opacity 180ms;
+  transition: opacity 220ms 260ms;
+  --gap-x: #000 calc(50% - var(--clear-x) - 5px), transparent calc(50% - var(--clear-x)) calc(50% + var(--clear-x)), #000 calc(50% + var(--clear-x) + 5px);
+  --gap-y: #000 calc(50% - var(--clear-y) - 5px), transparent calc(50% - var(--clear-y)) calc(50% + var(--clear-y)), #000 calc(50% + var(--clear-y) + 5px);
+  -webkit-mask-image: linear-gradient(90deg, var(--gap-x)), linear-gradient(var(--gap-y));
+  mask-image: linear-gradient(90deg, var(--gap-x)), linear-gradient(var(--gap-y));
 }
-/* two lines, from opposite corners, each half the way round */
-.bk-board rect {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  rx: 5px;
-  stroke-dasharray: 0.51 2;
-  stroke-dashoffset: 0.52;
-}
-.bk-board rect + rect {
-  transform-origin: center;
-  rotate: 180deg;
-}
-.bk-board.go::before {
-  inset: 5px;
-  border-radius: 3px;
-}
-.bk-board.go svg {
+.ball.go svg {
   opacity: 1;
-  transition-duration: 0s;
+  transition: opacity 90ms;
 }
-.bk-board.go rect {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 420ms cubic-bezier(0.45, 0.05, 0.2, 1) 40ms;
+@media (hover: hover) {
+  .top .ball:hover {
+    background: var(--barn);
+  }
 }
-.bk-board:active::before {
-  inset: 7px;
+.top .ball:active {
+  background: var(--barn-deep);
 }
-@media (prefers-reduced-motion: reduce) {
-  .bk::before {
-    transition: none !important;
+.top .ball:active {
+  transform: none;
+}
+@media (min-width: 60rem) {
+  .top nav {
+    align-self: stretch;
+    align-items: center;
+  }
+  .top .ball {
+    align-self: stretch;
+    width: 10.5rem;
+    padding: 0;
+    border-radius: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  /* the ring sits inside, in the color of the words, so it shows on red and on the light buttons */
+  .top .ball:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
+  }
+  /* home's opener keeps its menu in a small panel, so there it's an ordinary button */
+  .home .top:not(.on) nav {
+    align-self: auto;
+    align-items: stretch;
+  }
+  .home .top:not(.on) .ball {
+    align-self: auto;
+    width: auto;
+    min-height: 3.25rem;
+    margin-top: var(--s5);
+    border-radius: var(--r);
+  }
+}
+/* narrow windows: the words stay on one line beside the bigger button */
+@media (min-width: 60rem) and (max-width: 65rem) {
+  .top nav {
+    gap: var(--s4);
+    white-space: nowrap;
   }
 }
 
@@ -203,6 +105,9 @@
   height: 2px;
   background: var(--accent);
 }
+.top:is(.lu, .un) .ball {
+  --seam: #8a8a91;
+}
 .top.lu .btn {
   background: #e6e6ea;
   color: #121214;
@@ -212,6 +117,9 @@
   color: #121417;
 }
 @media (hover: hover) {
+  .top:is(.lu, .un) .btn:hover {
+    background: #fff;
+  }
   .top:is(.lu, .un) nav a:not(.btn):hover {
     text-decoration-color: var(--accent);
   }
@@ -219,13 +127,10 @@
 body {
   background: var(--paper);
 }
-.num {
-  margin: 0;
-  padding: var(--s5) var(--edge) var(--s3);
-  font: 700 1.5rem/1 var(--serif);
-}
-section:last-of-type {
-  padding-bottom: var(--s7);
+main {
+  display: grid;
+  gap: var(--s6);
+  padding-block: var(--s6);
 }
 @media (max-width: 59.99rem) {
   .top nav.open {

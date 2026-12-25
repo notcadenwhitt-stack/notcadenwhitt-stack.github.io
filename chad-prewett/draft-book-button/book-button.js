@@ -1,98 +1,85 @@
-// The Book Chad button in the menu. .go is the "on" state: a mouse over it, keyboard focus, or the phone menu opening.
-(() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+// The Book Chad button in the menu: a basketball. It spins once and stops the way everyone knows a ball: seams crossing, a curve each side.
+// It plays for a mouse, for keyboard focus, and once as the phone menu opens. With reduced motion the seams just appear.
+document.querySelectorAll('.top .ball').forEach((b) => {
+  const path = b.querySelector('path'),
+    nav = b.closest('nav'),
+    still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // 2, the ball: a basketball's curved seams on a real sphere, drawn flat, without the one that would run behind the words. It rests on a panel with no seam in view
-  const rad = Math.PI / 180;
-  const curves = [
+  // The four seams on a ball of radius 1: two straight round it, and a curve on each side
+  const seams = [
+    (t) => [0, Math.sin(t), Math.cos(t)],
     (t) => [Math.sin(t), 0, Math.cos(t)],
-    ...[1, -1].map((side) => (t) => {
-      const h = (52 + 14 * Math.cos(2 * t)) * rad;
-      return [side * Math.cos(h), Math.sin(h) * Math.sin(t), Math.sin(h) * Math.cos(t)];
-    }),
+    (t) => side(1, t),
+    (t) => side(-1, t),
   ];
-  const turn = ([x, y, z], u, v, a) => {
-    const c = Math.cos(a), s = Math.sin(a), k = 1 - c;
-    return [(c + u * u * k) * x + u * v * k * y + v * s * z, u * v * k * x + (c + v * v * k) * y - u * s * z, -v * s * x + u * s * y + c * z];
-  };
-  // how it stops: tipped back a little, so the two curved seams stand either side of the words
-  const stop = (p) => {
-    const [x, y, z] = turn(p, 1, 0, 28 * rad), c = Math.cos(3 * rad), s = -Math.sin(3 * rad);
-    return [c * x - s * y, s * x + c * y, z];
-  };
-  const REST = 265 * rad, U = Math.cos(65 * rad), V = Math.sin(65 * rad);
-  function ball(b) {
-    const path = b.querySelector('path');
-    const seams = curves.map((f) => Array.from({ length: 73 }, (_, i) => stop(f((i / 36) * Math.PI))));
-    let at = REST, raf = 0;
-    const draw = (a) => {
-      at = a;
-      const w = b.offsetWidth, h = b.offsetHeight, R = w * 0.9;
-      let d = '';
-      for (const seam of seams) {
-        let pen = 'M';
-        for (const p of seam) {
-          const [x, y, z] = turn(p, U, V, a);
-          if (z < 0.05) { pen = 'M'; continue; }
-          d += pen + (w / 2 + x * R).toFixed(1) + ' ' + (h / 2 - y * R).toFixed(1);
-          pen = 'L';
+  function side(s, t) {
+    const y = 0.87 * Math.sin(t), z = 1.73 * Math.cos(t), r = Math.hypot(1, y, z);
+    return [s / r, y / r, z / r];
+  }
+  const TILT = (-10 * Math.PI) / 180, C = Math.cos(TILT), S = Math.sin(TILT);
+  const dots = seams.map((f) => Array.from({ length: 97 }, (_, i) => f((i / 48) * Math.PI)).map(([x, y, z]) => [C * x - S * y, S * x + C * y, z]));
+
+  // Turn the ball by `a` round a slanted line and draw the half that faces us
+  const U = 0.5, V = Math.sqrt(3) / 2;
+  function draw(a) {
+    const w = b.offsetWidth, h = b.offsetHeight, R = w * 0.4 + 51, c = Math.cos(a), s = Math.sin(a), k = 1 - c;
+    let d = '';
+    for (const seam of dots) {
+      let pen = 'M';
+      for (const [x, y, z] of seam) {
+        if (-V * s * x + U * s * y + c * z < 0.03) {
+          pen = 'M';
+          continue;
         }
+        d += pen + (w / 2 + R * ((c + U * U * k) * x + U * V * k * y + V * s * z)).toFixed(1) + ' ' + (h / 2 - R * (U * V * k * x + (c + V * V * k) * y - U * s * z)).toFixed(1);
+        pen = 'L';
       }
-      path.setAttribute('d', d);
-    };
-    b.ballAt = draw;
-    return (on) => {
-      cancelAnimationFrame(raf);
-      const from = at, to = on ? 0 : REST;
-      if (still.matches) return draw(to);
-      const t0 = performance.now(), time = (on ? 900 : 650) * Math.max(0.35, Math.abs(to - from) / REST);
-      const step = (t) => {
-        const q = Math.min(1, Math.max(0, (t - t0) / time));
-        draw(from + (to - from) * (1 - (1 - q) ** 3));
-        if (q < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    };
-  }
-
-  for (const b of document.querySelectorAll('.bk')) {
-    const spin = b.classList.contains('bk-ball') && ball(b);
-    if (spin) b.ballAt(REST);
-    b.go = (on) => {
-      if (b.classList.contains('go') === on) return;
-      b.classList.toggle('go', on);
-      if (spin) spin(on);
-    };
-    const nav = b.closest('nav'), opened = () => nav.classList.contains('open');
-    b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && b.go(true));
-    b.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !b.matches(':focus-visible') && b.go(false));
-    b.addEventListener('focus', () => b.matches(':focus-visible') && b.go(true));
-    b.addEventListener('blur', () => !opened() && b.go(false));
-    // phone: the menu has just opened. One beat, then it plays once and stays
-    new MutationObserver(() => (opened() ? setTimeout(() => opened() && b.seen !== false && b.go(true), 260) : b.go(false))).observe(nav, { attributeFilter: ['class'] });
-  }
-
-  // this test page only: every Menu button works. On a phone the first menu under each number starts open, and its button plays each time it scrolls into view
-  const phone = matchMedia('(max-width: 59.99rem)');
-  const look = new IntersectionObserver((es) => {
-    for (const { target: b, isIntersecting: seen } of es) {
-      if (!phone.matches) return;
-      b.seen = seen;
-      if (!seen) b.go(false);
-      else if (b.closest('nav').classList.contains('open')) setTimeout(() => b.seen && b.go(true), 350);
     }
-  }, { threshold: 1 });
-  document.querySelectorAll('.bk').forEach((b) => { b.seen = !phone.matches; look.observe(b); });
-  for (const top of document.querySelectorAll('.top')) {
-    const menu = top.querySelector('.menu'), nav = top.querySelector('nav');
-    top.set = (o) => {
-      nav.classList.toggle('open', o);
-      menu.setAttribute('aria-expanded', o);
-      menu.setAttribute('aria-label', o ? 'Close the menu' : 'Menu');
-      menu.textContent = o ? 'Close' : 'Menu';
-    };
-    if (phone.matches && top.matches('.num + .top')) top.set(true);
-    menu.onclick = () => top.set(!nav.classList.contains('open'));
+    path.setAttribute('d', d);
   }
-  document.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && e.preventDefault());
-})();
+
+  const TURN = Math.PI * 2;
+  let raf = 0;
+  function spin(from, to, time) {
+    cancelAnimationFrame(raf);
+    if (still.matches) return draw(0);
+    let t0;
+    const step = (t) => {
+      const q = Math.min(1, (t - (t0 ??= t)) / time);
+      draw(from + (to - from) * (1 - (1 - q) ** 3));
+      if (q < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const on = () => {
+    b.classList.add('go');
+    spin(TURN, 0, 1000);
+  };
+  const off = () => {
+    if (!b.classList.contains('go')) return;
+    b.classList.remove('go');
+    spin(0, TURN / 4, 500);
+  };
+
+  const open = () => nav.classList.contains('open');
+  b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && on());
+  b.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !open() && !b.matches(':focus-visible') && off());
+  b.addEventListener('focus', () => b.matches(':focus-visible') && !b.classList.contains('go') && on());
+  b.addEventListener('blur', () => !open() && off());
+  new MutationObserver(() => (open() ? !b.classList.contains('go') && setTimeout(() => open() && on(), 250) : off())).observe(nav, { attributeFilter: ['class'] });
+  addEventListener('resize', () => b.classList.contains('go') && draw(0));
+});
+
+// this test page only: Menu opens in place, and on a phone the first one starts open
+document.querySelectorAll('.top').forEach((top, i) => {
+  const menu = top.querySelector('.menu'), nav = top.querySelector('nav');
+  const set = (o) => {
+    nav.classList.toggle('open', o);
+    menu.setAttribute('aria-expanded', o);
+    menu.setAttribute('aria-label', o ? 'Close the menu' : 'Menu');
+    menu.textContent = o ? 'Close' : 'Menu';
+  };
+  if (!i && matchMedia('(max-width: 59.99rem)').matches) set(true);
+  menu.onclick = () => set(!nav.classList.contains('open'));
+});
+document.addEventListener('click', (e) => e.target.closest('a[href^="#"]') && e.preventDefault());
