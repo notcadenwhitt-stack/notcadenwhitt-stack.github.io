@@ -762,7 +762,41 @@ def flick2(p, d, n):
         with Film(n + 'live%d' % k): flicks((.6, 70, 0)); time.sleep(4)
         shot(n + 'live%d-1' % k)
     sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true'); go(P + '?f=less'); time.sleep(3); d['less'] = js("return[matchMedia('(prefers-reduced-motion:reduce)').matches,document.querySelector('.lu-n').textContent,getComputedStyle(document.querySelector('.lu-hold')).position,document.querySelector('.lu-year').className]"); print(d['less'], flush=True)
-MODES = dict(flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+CATCH = [['t=t<1?1-(1-t)*(1-t):1}t=Math.min', 't=t<1?1-(1-t)*(1-t):1;if(y){const S=innerHeight*.5,P=w.offsetTop,Q=d.matches?(parseFloat(getComputedStyle(a).top)||0)+P+w.offsetHeight-a.offsetHeight-m+100:g-P+20;t=Math.max(t,(S-o)/(S-Q))}}t=Math.min']]
+def thumb(p, d, n):
+    """Level Up's 37x under thumbs of a known speed (points a millisecond), as it is or with the catch-up added. No film while measuring: it slows the phone."""
+    if JOB.get('fixd'): M.FIX['level-up.js'] = CATCH
+    P = PATH['level-up']; H = M.size()['height']
+    def at(k, u=80):
+        again(P + '?f=' + k); time.sleep(2.5); js("const r=document.querySelector('.lu-what').getBoundingClientRect();scrollTo({top:scrollY+r.top-arguments[0],behavior:'instant'})", u); time.sleep(1.5); js(LOG)
+    def fl(v, px=300): return (px / H, round(px / v), 0)
+    for k, v in (('v1.2', 1.2), ('v2', 2), ('v3', 3), ('v5', 5), ('v2b', 2), ('v3b', 3)):
+        at(k); flicks(fl(v)); time.sleep(3.5); d[k] = js('return __L.splice(0)'); shot(n + k); print('  ', k, d[k][0][:2], d[k][-1], flush=True)
+        if k in ('v2', 'v5'):
+            flicks((-300 / H, 100, 900)); time.sleep(1.5); shot(n + k + '-up'); d[k + '-up'] = js('return __L.splice(0)'); flicks(fl(2)); time.sleep(3); shot(n + k + '-down'); d[k + '-down'] = js('return __L.splice(0)')
+    at('quick'); flicks(*[(260 / H, 130, 220)] * 4); time.sleep(3.5); d['quick'] = js('return __L.splice(0)'); shot(n + 'quick')
+    at('slow')
+    for i in range(7): M.drag(230, H * .75, 230, H * .45, ms=1300, hold=300)
+    time.sleep(1.5); d['slow'] = js('return __L.splice(0)'); shot(n + 'slow')
+    at('film')
+    with Film(n + 'film-v3'): flicks(fl(3)); time.sleep(4)
+    at('film2')
+    with Film(n + 'film-v2'): flicks(fl(2)); time.sleep(4)
+    M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(3); M.SZ.clear()
+    js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.02,behavior:'instant'})"); time.sleep(1); again(P + '?f=side'); time.sleep(2.5)
+    js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.02,behavior:'instant'})"); time.sleep(1.2); js(LOG); swipe(.4, ms=200); time.sleep(3); d['side'] = js('return __L.splice(0)'); shot(n + 'side')
+    M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(2); M.SZ.clear()
+def strip3(p, d, n):
+    """The strip's color in slow steps with the button near the bottom, then the end, three times."""
+    for k in range(2):
+        again(PATH['level-up'] + '?s=%d' % k); time.sleep(3); js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.05+arguments[0],behavior:'instant'})", k * 45); time.sleep(1.5); d['strip%d' % k] = []
+        for i in range(18):
+            z = js('return (' + UPQ + ')()'); d['strip%d' % k].append([z['y'], z['n'], z['hold'][1], z['btn'][1], z['next'][1][1], z['vh']]); shot(n + f'strip{k}-{i:02d}')
+            if z['next'][1][1] < 110: break
+            swipe(.17, ms=420, hold=250); time.sleep(.8)
+        for i in range(6): swipe(.46); time.sleep(.9)
+        shot(n + 'strip%d-end' % k)
+MODES = dict(thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
