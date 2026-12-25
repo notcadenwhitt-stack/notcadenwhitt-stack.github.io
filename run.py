@@ -685,7 +685,30 @@ def upstrip(p, d, n):
             swipe(.42); time.sleep(1.1)
         time.sleep(1.5); shot(n + f'{k}-end'); d[k] = js("return[scrollY,document.scrollingElement.scrollHeight-innerHeight,getComputedStyle(document.querySelector('.lu-walk')).backgroundColor,getComputedStyle(document.querySelector('.lu-hold')).backgroundColor,getComputedStyle(document.querySelector('.lu-year .lu-play')).background]"); print('  ', k, d[k], flush=True)
     M.ADD.clear()
-MODES = dict(upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def last35(p, d, n):
+    """Version 35's Level Up: slow steps through the 37x and on to the end for the strip's color, then turned sideways and back, as it is and with both fixes. Then its clip button."""
+    X = 'innerWidth===w&&!t.matches||(w=innerWidth,E())'
+    CSS = '.lu-go .lu-hold{background:linear-gradient(#050506,#050506) #0a1628}.lu-go .lu-play,.lu-go .lu-play:hover{background:linear-gradient(#f4f4f7,#f4f4f7) #0a1628}'
+    for k in ('fixed', 'as-is'):
+        M.ADD.clear(); M.FIX.clear()
+        if k == 'fixed': M.ADD['level-up.css'] = CSS; M.FIX['level-up.js'] = [[X, X[:-1] + ',setTimeout(E,400))']]
+        go(PATH['level-up'] + '?z=' + k); time.sleep(3); js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.05,behavior:'instant'})"); time.sleep(1.5); d[k] = []
+        for i in range(20):
+            z = js('return (' + UPQ + ')()'); d[k].append([z['y'], z['n'], z['hold'][1], z['btn'][1], z['next'][1][1]]); shot(n + f'{k}-a{i:02d}')
+            if z['next'][1][1] < 110: break
+            swipe(.17, ms=420, hold=250); time.sleep(.9)
+        js("scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'})"); time.sleep(2); shot(n + k + '-b-end'); print('  ', k, d[k], flush=True)
+        for w, o in (('sideways', 'LANDSCAPE'), ('back', 'PORTRAIT')):
+            M.wda('POST', M.S[0] + '/orientation', {'orientation': o}); time.sleep(3)
+            js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.95,behavior:'instant'})"); time.sleep(1.2); L = d[k + '-' + w] = []
+            for i in range(24):
+                z = js('return (' + UPQ + ')()'); L.append([z['n'], z['hold'][1], z['num'][1], z['next'][1][1], js("return document.querySelector('.lu-year').style.getPropertyValue('--run')")])
+                if z['next'][1][1] < 100: break
+                js("scrollBy({top:arguments[0],behavior:'instant'})", 40 if w == 'sideways' else 70); time.sleep(.4)
+            print('  ', k, w, L, flush=True)
+    js("const b=document.querySelector('.lu-year .lu-play'),r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-60,behavior:'instant'})"); time.sleep(1.5)
+    d['tap'] = tap('.lu-year .lu-play', scroll=False); time.sleep(5); shot(n + 'clip-open'); d['open'] = js("return[document.querySelector('.sp-clip').open,document.querySelector('.sp-clip p').textContent]"); tap('.sp-x', scroll=False); time.sleep(1.5); d['shut'] = js("return document.querySelector('.sp-clip').open"); print(d['tap'], d['open'], d['shut'], flush=True)
+MODES = dict(last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
