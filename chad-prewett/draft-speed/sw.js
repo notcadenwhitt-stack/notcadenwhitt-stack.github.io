@@ -19,7 +19,8 @@ async function file(path){const c=await caches.open(KEEP);let r=await c.match(pa
     h.set('x-wire',''+((TEXT.test(path)?await gz(b):b.byteLength)+300));r=new Response(b,{headers:h});await c.put(path,r.clone())}
   return r}
 // one shared line: what blocks the page goes first, photos share what's left
-const FIRST={document:0,iframe:0,style:0,script:1,font:1};
+// every script here is defer or async, which browsers fetch late, like photos
+const FIRST={document:0,iframe:0,style:0,script:2,font:1};
 function pump(){timer=0;const now=performance.now();let room=net.kbps/8*(now-last);last=now;
   while(room>0&&queue.length){queue.sort((a,b)=>a.p-b.p||a.n-b.n);const top=queue.filter(q=>q.p===queue[0].p),share=Math.min(room/top.length,Math.min(...top.map(q=>q.left)));for(const q of top)q.left-=share;room-=share*top.length;
     for(const q of queue.filter(q=>q.left<=.5)){q.done()}queue=queue.filter(q=>q.left>.5)}
@@ -39,7 +40,7 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==l
   e.respondWith((async()=>{const r=await file(path);if(doc)marked(await r.clone().text());const b=+r.headers.get('x-wire'),s=+r.headers.get('x-status');
     log.push({u:u.pathname.slice(HERE.length),b,d:e.request.destination,s,t:Math.round(performance.now())});
     const had=seen.has(path),free=had&&!doc&&(mode==='next'||keeps),same=had&&mode==='repeat';seen.add(path);
-    const trips=doc?(mode==='next'?1:4)+(!same&&b>14300?1:0):1,sent=free?0:same?300:b;log.at(-1)&&(log.find(x=>x.u===u.pathname.slice(HERE.length)&&x.b===b).b=sent);
+    const trips=doc?(mode==='next'?1:4)+(!same&&b>14300?1:0):1,sent=free?0:same||e.request.method==='HEAD'?300:b;log.at(-1)&&(log.find(x=>x.u===u.pathname.slice(HERE.length)&&x.b===b).b=sent);
     const get=async()=>{if(free)return;await rest(net.ms*trips);await wire(sent,main.has(path.split('?')[0].split('/').pop())?1:FIRST[e.request.destination]??2)};
     await(doc&&same&&keeps?Promise.race([get(),rest(500)]):get());
     if(mine!==runs)return new Response('',{status:503});
