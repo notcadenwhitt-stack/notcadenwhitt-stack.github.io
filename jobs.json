@@ -1,23 +1,25 @@
 [
  {
-  "name": "cvnormal",
-  "device": "normal",
+  "name": "tnsmall",
+  "device": "small",
   "ref": "2a22550fb7bdca534c299c93f26b1fd9deff57f4",
   "site": "site/chad-prewett/draft-level-up",
+  "cold": true,
   "modes": [
-   "clips9"
+   "turn"
   ],
   "pages": [
    "level-up"
   ]
  },
  {
-  "name": "cvsmall",
-  "device": "small",
+  "name": "tnnormal",
+  "device": "normal",
   "ref": "2a22550fb7bdca534c299c93f26b1fd9deff57f4",
   "site": "site/chad-prewett/draft-level-up",
+  "cold": true,
   "modes": [
-   "clips9"
+   "turn"
   ],
   "pages": [
    "level-up"

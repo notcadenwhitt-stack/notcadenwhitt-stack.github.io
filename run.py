@@ -657,7 +657,24 @@ def clips9(p, d, n):
         M.press(a[0] + M.OFF[0], a[1] + M.OFF[1])
         for j in range(4): time.sleep(3); shot(n + 'live%d-1-%d' % (i, j))
         M.press((x[0] + x[2]) / 2 + M.OFF[0], (x[1] + x[3]) / 2 + M.OFF[1]); time.sleep(1.5); shot(n + 'live%d-2-shut' % i)
-MODES = dict(clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+UPQ = "()=>{const s=document.querySelector('.lu-year'),q=x=>{const r=x.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},i=s.querySelector('img'),nx=s.nextElementSibling,h=s.querySelector('h2'),R=e=>{const g=document.createRange();g.selectNodeContents(e);const r=[...g.getClientRects()];return[Math.min(...r.map(a=>a.left)),Math.min(...r.map(a=>a.top)),Math.max(...r.map(a=>a.right)),Math.max(...r.map(a=>a.bottom))].map(Math.round)};return{y:Math.round(scrollY),vh:innerHeight,vw:innerWidth,n:s.querySelector('.lu-n').textContent,w:s.querySelector('.lu-clip').getAttribute('width'),sec:q(s),hold:q(s.querySelector('.lu-hold')),pos:getComputedStyle(s.querySelector('.lu-hold')).position,chart:q(s.querySelector('.lu-chart')),dot:q(s.querySelector('.lu-dot')),num:R(s.querySelector('.lu-n')),h2:R(h),lead:R(s.querySelector('.lu-lead')),btn:q(s.querySelector('.lu-play')),img:[i.currentSrc.split('/').pop(),i.complete,i.naturalWidth],next:[nx.className,q(nx)],bar:(b=>Math.round(b.getBoundingClientRect().bottom))(document.querySelector('.top')),go:s.className}}"
+def turn(p, d, n):
+    """The 37x on a phone turned sideways with the page already open, as it is and with one listener added, and on a page opened sideways."""
+    X = 'addEventListener("resize",()=>{innerWidth===w&&!t.matches||(w=innerWidth,E())})'
+    def side(k):
+        js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*.95,behavior:'instant'})"); time.sleep(1.2); d[k] = []
+        for i in range(14):
+            z = js('return (' + UPQ + ')()'); z['run'] = js("return document.querySelector('.lu-year').style.getPropertyValue('--run')"); d[k].append([z['y'], z['n'], z['hold'][1], z['num'][1], z['bar'], z['run']]); shot(n + k + '-%02d' % i)
+            if z['hold'][3] < 80: break
+            js("scrollBy({top:36,behavior:'instant'})"); time.sleep(.5)
+        print('  ', k, d[k], flush=True)
+    for k in ('as-is', 'fixed'):
+        M.FIX.clear(); M.FIX.update({'level-up.js': [[X, X + ',u.addEventListener("change",E)']]} if k == 'fixed' else {})
+        go(PATH['level-up'] + '?k=' + k); time.sleep(2.5); M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LANDSCAPE'}); time.sleep(3); side(k)
+        if k == 'fixed': go(PATH['level-up'] + '?k=opened-sideways'); time.sleep(2.5); side('opened-sideways')
+        M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(3)
+        z = js('return (' + UPQ + ')()'); d[k + '-back'] = [js("return document.querySelector('.lu-year').style.getPropertyValue('--run')"), z['pos']]
+MODES = dict(turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
