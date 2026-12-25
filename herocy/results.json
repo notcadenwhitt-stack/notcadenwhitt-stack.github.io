@@ -1,0 +1,153 @@
+{
+ "job": {
+  "name": "herocy",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1024,
+  "h": 640,
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--app=data:text/html,hi"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=0",
+    "how": "film",
+    "secs": 8
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
+    "how": "film",
+    "secs": 8
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
+    "how": "film",
+    "secs": 8
+   },
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=3",
+    "how": "film",
+    "secs": 8
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=0",
+   "how": "film",
+   "window": {
+    "height": 705,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    673
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 673,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=1",
+   "how": "film",
+   "window": {
+    "height": 705,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    673
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 673,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=2",
+   "how": "film",
+   "window": {
+    "height": 705,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    673
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 673,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-c/?intro=0&v=3",
+   "how": "film",
+   "window": {
+    "height": 705,
+    "width": 1024,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1024,
+    673
+   ],
+   "rec": "",
+   "end": {
+    "cls": "js roll",
+    "dpr": 1,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 673,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1024,
+    "warn": null,
+    "y": 0
+   }
+  }
+ ]
+}
