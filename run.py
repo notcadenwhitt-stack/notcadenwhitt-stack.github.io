@@ -845,8 +845,10 @@ def poddrag(p, d, n):
     """The podcast bar dragged many ways, with every touch it gets written down."""
     st = lambda: js('return (' + PST + ')()'); d['steps'] = []; card = lambda i: "[data-k=\"%d\"] .pc-go" % i
     def say(k, *x): d['steps'].append([k, *x]); print('  ', k, *x, flush=True)
+    if JOB.get('fixd'): M.FIX['watch.js'] = [['l.onpointercancel=()=>{S=null,P()}', 'l.onpointercancel=l.onlostpointercapture=()=>{S&&(S=null,P())},l.addEventListener("touchmove",e=>S&&S.t!=null&&e.preventDefault(),{passive:!1})']]
     again(PATH[p]); time.sleep(2); js(EAR); js("const m=document.querySelector('.pc-map');window.__ev=[];for(const k of['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','touchstart','touchend','touchcancel'])m.addEventListener(k,e=>{const l=__ev[__ev.length-1];l&&l[1]===k&&k==='pointermove'?l[3]=(l[3]||1)+1:__ev.push([Math.round(performance.now()),k,Math.round(e.clientX||0)])});document.querySelector('.pods').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(3); tap(card(0), scroll=False); time.sleep(4)
     ways = [('straight', .05, .6, 0, 1200, 300), ('a little down', .05, .6, 14, 1200, 300), ('a little down again', .1, .8, 14, 1200, 300), ('from the knob', None, .7, 6, 700, 100), ('from the knob, back', None, .2, 10, 900, 0), ('fast', .3, .9, 8, 180, 0), ('drifting 60 px down', .2, .6, 60, 1000, 200), ('drifting 60 px up', .6, .3, -60, 1000, 200), ('mostly down, a scroll', .5, .55, -150, 500, 0), ('long hold', .3, .6, 4, 2500, 800)]
+    if JOB.get('fixd'): say('fix in', js("return fetch([...document.scripts].find(s=>/watch/.test(s.src)).src).then(r=>r.text()).then(t=>t.includes('onlostpointercapture'))"))
     for k, a, b, dy, ms, hold in ways:
         s = st(); m = s['map']; w = m[2] - m[0]; y = (m[1] + m[3]) / 2; x0 = (s['knob'][0] + s['knob'][2]) / 2 if a is None else m[0] + w * a
         js('__ev.length=0'); M.drag(x0 + M.OFF[0], y + M.OFF[1], m[0] + w * b + M.OFF[0], y + dy + M.OFF[1], ms=ms, hold=hold); time.sleep(.4); s1 = st(); time.sleep(3); s2 = st()

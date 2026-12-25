@@ -1,6 +1,6 @@
 [
  {
-  "name": "pgnormal",
+  "name": "phnormal",
   "device": "normal",
   "ref": "fc533d855f1886d30143a2059375571a234b014e",
   "site": "site/chad-prewett/draft-podcasts",
@@ -9,10 +9,11 @@
   ],
   "pages": [
    "watch"
-  ]
+  ],
+  "fixd": true
  },
  {
-  "name": "pgsmall",
+  "name": "phsmall",
   "device": "small",
   "ref": "fc533d855f1886d30143a2059375571a234b014e",
   "site": "site/chad-prewett/draft-podcasts",
@@ -21,6 +22,7 @@
   ],
   "pages": [
    "watch"
-  ]
+  ],
+  "fixd": true
  }
 ]
