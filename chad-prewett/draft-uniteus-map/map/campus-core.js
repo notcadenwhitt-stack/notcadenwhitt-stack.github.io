@@ -1,6 +1,6 @@
 /* The drawing, with no page around it, so the clips and the page use the same code.
    The country with its state lines, and US colleges as small dots. The events are the big white dots. One is always held, by a gold bubble that stretches and bounces from dot to dot. */
-import {total,loose,dots,land,lines,events} from './data.js?v=0aca4b6a';
+import {total,loose,dots,land,lines,events} from './data.js?v=096eb9d5';
 export {total,events};
 export const N=events.length,clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,smooth=t=>(t=clamp(t))*t*(3-2*t);
 const TAU=6.2832,INK='#121417',CX=events.map(e=>e[3]),CY=events.map(e=>e[4]);
