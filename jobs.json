@@ -1,28 +1,72 @@
 [
  {
-  "name": "phnormal",
+  "name": "qopen",
   "device": "normal",
-  "ref": "fc533d855f1886d30143a2059375571a234b014e",
-  "site": "site/chad-prewett/draft-podcasts",
+  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "poddrag"
+   "fastopen"
   ],
   "pages": [
-   "watch"
-  ],
-  "fixd": true
+   "home"
+  ]
  },
  {
-  "name": "phsmall",
-  "device": "small",
-  "ref": "fc533d855f1886d30143a2059375571a234b014e",
-  "site": "site/chad-prewett/draft-podcasts",
+  "name": "qtwin",
+  "device": "normal",
+  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "poddrag"
+   "twins"
+  ],
+  "pages": [
+   "home",
+   "level-up",
+   "story",
+   "speaking",
+   "uniteus",
+   "watch",
+   "book",
+   "privacy",
+   "terms",
+   "accessibility"
+  ]
+ },
+ {
+  "name": "qopens",
+  "device": "small",
+  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "fastopen"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "qtime",
+  "device": "normal",
+  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "fasttime"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "qvisit",
+  "device": "small",
+  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
+  "site": "site/chad-prewett/draft-fast",
+  "modes": [
+   "visits",
+   "player"
   ],
   "pages": [
    "watch"
-  ],
-  "fixd": true
+  ]
  }
 ]

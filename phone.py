@@ -1,7 +1,7 @@
 """The phone, the site it opens, and a thumb. Pages come from this Mac with probe.js added, so they are the published files and they can tell us what they are doing."""
 import http.server, json, os, posixpath, queue, signal, subprocess, sys, threading, time, urllib.parse, urllib.request, urllib.error
 SITE = 'site/chad-prewett/draft-site'; PORT = 8123; WDA = 'http://127.0.0.1:8100'; OUT = 'out/'; os.makedirs(OUT, exist_ok=True)
-TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4'}
+TYPES = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4'}
 NOGL = b"<script>HTMLCanvasElement.prototype.getContext=(g=>function(k,...a){return/webgl/.test(k)?null:g.call(this,k,...a)})(HTMLCanvasElement.prototype.getContext)</script>"
 FIX = {}; ADD = {}; COLD = [False]; TRY = [False]; loads, asks, answers, cur, pace = [], {}, {}, [None], dict(on=False, free=0.0, lock=threading.Lock()); served = []
 class H(http.server.BaseHTTPRequestHandler):
