@@ -16,7 +16,7 @@ document.querySelectorAll('.top .ball').forEach((b) => {
     const y = 0.87 * Math.sin(t), z = 1.73 * Math.cos(t), r = Math.hypot(1, y, z);
     return [s / r, y / r, z / r];
   }
-  const TILT = (-10 * Math.PI) / 180, C = Math.cos(TILT), S = Math.sin(TILT);
+  const TILT = (-7 * Math.PI) / 180, C = Math.cos(TILT), S = Math.sin(TILT);
   const dots = seams.map((f) => Array.from({ length: 97 }, (_, i) => f((i / 48) * Math.PI)).map(([x, y, z]) => [C * x - S * y, S * x + C * y, z]));
 
   // Turn the ball by `a` round a slanted line and draw the half that faces us
