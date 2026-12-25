@@ -116,14 +116,14 @@ body{background:#121417}
 .um-map{display:none}
 .um ol{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:5%}
 /* a line is 18.2em wide (WIDE in build-data.mjs), so the same 14 lines hold at every size */
-.um li{font-size:var(--fs);font-size:calc(100cqw/18.2);font-weight:750;line-height:1.5;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:color .6s}
+.um li{font-size:var(--fs);font-size:calc(100cqw/18.2);font-weight:750;line-height:1.5;letter-spacing:-.012em;word-spacing:.07em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
 .um small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .um li button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}.um li button:focus-visible{outline:2px solid var(--uu-gold);outline-offset:.12em;border-radius:2px}
 .um.live .um-map{display:block;position:relative;aspect-ratio:960/580;margin-top:1rem;border-radius:6px;outline:0}
 .um.live .um-map:focus-visible{outline:2px solid var(--uu-gold);outline-offset:6px}
-.um-map canvas{position:absolute;left:calc(-1*var(--b));top:calc(-1*var(--b));width:calc(100% + 2*var(--b));height:calc(100% + 2*var(--b));opacity:0;transition:opacity .6s;touch-action:pan-y pinch-zoom;cursor:pointer;-webkit-tap-highlight-color:transparent}.um.ready .um-map canvas{opacity:1}
+.um-map canvas{position:absolute;left:calc(-1*var(--b));top:calc(-1*var(--b));width:calc(100% + 2*var(--b));height:calc(100% + 2*var(--b));opacity:0;transition:opacity .35s;touch-action:pan-y pinch-zoom;cursor:pointer;-webkit-tap-highlight-color:transparent}.um.shown .um-map canvas{opacity:1}
 .um.live ol{margin-top:.75rem;transition:opacity .16s}
-.um.live li{color:#8B8C89}.um.live li[data-lit]{color:var(--uu-off)}.um.live li[data-on]{color:var(--uu-gold);transition-duration:.2s}
+.um.live li[data-on]{color:var(--uu-gold)}
 .um[data-open] ol{opacity:0;pointer-events:none}
 /* the photo, in the space of the names */
 .um-show{pointer-events:none;position:absolute;left:0;right:0;top:var(--top,0);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
