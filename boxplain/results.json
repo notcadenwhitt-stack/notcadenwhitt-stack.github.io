@@ -1,0 +1,259 @@
+{
+ "job": {
+  "name": "boxplain",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1232,
+  "h": 691,
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--force-device-scale-factor=2"
+  ],
+  "plays": [
+   {
+    "name": "main-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
+   },
+   {
+    "name": "main-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
+   },
+   {
+    "name": "main-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
+   },
+   {
+    "name": "draft-open0",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
+    "how": "cap",
+    "wait": 5
+   },
+   {
+    "name": "draft-rest",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
+    "how": "cap",
+    "wait": 9,
+    "mouse": 1
+   },
+   {
+    "name": "draft-mirror",
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
+    "how": "cap",
+    "wait": 21
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&open=0&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "30",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-open0-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-open0-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-open0-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "op js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=0&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "43",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-rest-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-rest-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-rest-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/?intro=1&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "55",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-mirror-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-mirror-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-main-mirror-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "has-intro js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": "end",
+    "skip": false,
+    "still": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&open=0&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "67",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-open0-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-open0-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-open0-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "op js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=0&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "79",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-rest-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-rest-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-rest-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": null,
+    "skip": true,
+    "still": false,
+    "title": "Chad Prewett",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  },
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-hero-opening/?intro=1&v=9",
+   "how": "cap",
+   "window": {
+    "height": 737,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    650
+   ],
+   "win": "91",
+   "cap": [
+    "",
+    ""
+   ],
+   "sips": "/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-mirror-window.png\n  pixelWidth: 1232\n  pixelHeight: 737\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-mirror-screen.png\n  pixelWidth: 1024\n  pixelHeight: 768\n  profile: Apple Virtual\n/Users/runner/work/notcadenwhitt-stack.github.io/notcadenwhitt-stack.github.io/out/cap-boxplain-draft-mirror-page.png\n  pixelWidth: 2464\n  pixelHeight: 1300\n  profile: <nil>",
+   "end": {
+    "cls": "has-intro js roll",
+    "dpr": 2,
+    "gl": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+    "h": 650,
+    "mirror": "end",
+    "skip": false,
+    "still": false,
+    "title": "Chad Prewett (opening: end)",
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "w": 1232,
+    "warn": null,
+    "y": 0
+   }
+  }
+ ]
+}
