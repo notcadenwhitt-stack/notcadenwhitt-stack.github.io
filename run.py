@@ -418,7 +418,7 @@ def bookfirst(p, d, n):
         with Film(n + k): go(PATH['book'], None); time.sleep(4)
         note(d, k, n, c)
     go(PATH['speaking']); time.sleep(4)
-    with Film(n + 'pressed'): tap('.sp-open .btn', scroll=False); time.sleep(5)
+    with Film(n + 'pressed'): tap('main a.btn[href*="book/"]', scroll=False); time.sleep(5)
     note(d, 'pressed', n, c)
 def ball(p, d, n):
     """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""

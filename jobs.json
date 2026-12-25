@@ -2,7 +2,7 @@
  {
   "name": "calnormal",
   "device": "normal",
-  "ref": "b27df2bd766815e714d73ff4ee800d31ea2abd70",
+  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
   "site": "site/chad-prewett",
   "modes": [
    "walk",
@@ -16,7 +16,7 @@
  {
   "name": "calsmall",
   "device": "small",
-  "ref": "b27df2bd766815e714d73ff4ee800d31ea2abd70",
+  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
   "site": "site/chad-prewett",
   "modes": [
    "walk",
@@ -25,6 +25,20 @@
   ],
   "pages": [
    "book"
+  ]
+ },
+ {
+  "name": "strip",
+  "device": "normal",
+  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
+  "site": "site/chad-prewett/draft-colors-navy",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "book",
+   "home",
+   "story"
   ]
  }
 ]
