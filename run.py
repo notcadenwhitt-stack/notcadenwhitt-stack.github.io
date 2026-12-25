@@ -674,7 +674,17 @@ def turn(p, d, n):
         if k == 'fixed': go(PATH['level-up'] + '?k=opened-sideways'); time.sleep(2.5); side('opened-sideways')
         M.wda('POST', M.S[0] + '/orientation', {'orientation': 'PORTRAIT'}); time.sleep(3)
         z = js('return (' + UPQ + ')()'); d[k + '-back'] = [js("return document.querySelector('.lu-year').style.getPropertyValue('--run')"), z['pos']]
-MODES = dict(turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def upstrip(p, d, n):
+    """What color Safari puts behind its bar down Level Up: as it is, and with navy as the color it reads under the light section."""
+    for k, c in (('walk', '.lu-go~.lu-walk{background:linear-gradient(#f2f2f3,#f2f2f3) #0a1628}'), ('all', '.lu-go,.lu-go .lu-hold{background:linear-gradient(#050506,#050506) #0a1628}.lu-go~.lu-walk{background:linear-gradient(#f2f2f3,#f2f2f3) #0a1628}'), ('as-is', '')):
+        M.ADD.clear(); M.ADD['level-up.css'] = c; go(PATH['level-up'] + '?s=' + k); time.sleep(3)
+        for i in range(14):
+            shot(n + f'{k}-{i:02d}'); y = js('return[scrollY,document.scrollingElement.scrollHeight-innerHeight]')
+            if y[1] - y[0] < 4: break
+            swipe(.42); time.sleep(1.1)
+        time.sleep(1.5); shot(n + f'{k}-end'); d[k] = js("return[scrollY,document.scrollingElement.scrollHeight-innerHeight,getComputedStyle(document.querySelector('.lu-walk')).backgroundColor,getComputedStyle(document.querySelector('.lu-hold')).backgroundColor]"); print('  ', k, d[k], flush=True)
+    M.ADD.clear()
+MODES = dict(upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
