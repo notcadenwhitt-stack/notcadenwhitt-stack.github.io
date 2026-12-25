@@ -1,44 +1,66 @@
 [
  {
-  "name": "calnormal",
-  "device": "normal",
-  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
-  "site": "site/chad-prewett",
-  "modes": [
-   "walk",
-   "bookfirst",
-   "taps"
-  ],
-  "pages": [
-   "book"
-  ]
- },
- {
-  "name": "calsmall",
+  "name": "m33asmall",
   "device": "small",
-  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
+  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
   "site": "site/chad-prewett",
   "modes": [
-   "walk",
-   "bookfirst",
-   "taps"
+   "cold",
+   "mainhome"
   ],
   "pages": [
-   "book"
+   "home"
   ]
  },
  {
-  "name": "strip",
-  "device": "normal",
-  "ref": "03b4fb37c4d0b0d3d0dc47def1b00fdecfa63cbc",
-  "site": "site/chad-prewett/draft-colors-navy",
+  "name": "m33bsmall",
+  "device": "small",
+  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
+  "site": "site/chad-prewett",
   "modes": [
-   "walk"
+   "mainpages"
   ],
   "pages": [
-   "book",
-   "home",
-   "story"
+   "home"
+  ]
+ },
+ {
+  "name": "m33anormal",
+  "device": "normal",
+  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
+  "site": "site/chad-prewett",
+  "modes": [
+   "cold",
+   "mainhome"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "m33bnormal",
+  "device": "normal",
+  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
+  "site": "site/chad-prewett",
+  "modes": [
+   "mainpages"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "m33c",
+  "device": "normal",
+  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
+  "site": "site/chad-prewett",
+  "modes": [
+   "bookfirst",
+   "walk",
+   "homeback"
+  ],
+  "pages": [
+   "home"
   ]
  }
 ]

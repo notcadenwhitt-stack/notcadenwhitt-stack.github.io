@@ -475,7 +475,37 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+LIVE = 'https://notcadenwhitt-stack.github.io/chad-prewett/'
+def same(d):
+    """Is the published site the very files this run also serves from its own copy?"""
+    import subprocess
+    d['same'] = []
+    for q in ('', 'story/', 'speaking/', 'level-up/', 'uniteus/', 'watch/', 'book/', 'css/site.css', 'js/site.js', 'js/home.js', 'draft-colors-navy/', 'draft-colors-navy/story/'):
+        b = subprocess.run(['curl', '-fsS', LIVE + q + '?c=%d' % time.time()], capture_output=True).stdout; f = M.SITE + '/' + q + ('index.html' if not q or q.endswith('/') else ''); d['same'].append([q, len(b), b == open(f, 'rb').read()])
+    print('   published = this copy:', d['same'], flush=True)
+def cold(p, d, n):
+    """The published Book, opened by a Safari that has just started, four times. On film."""
+    same(d)
+    for k in range(4):
+        sim('terminate', SIM['udid'], 'com.apple.mobilesafari'); time.sleep(1.5)
+        with Film(n + str(k)): M.openurl(LIVE + 'book/?f=%d' % k); time.sleep(8)
+        shot(n + '%d-end' % k)
+def mainhome(p, d, n):
+    """The published home: the opening on film, twice, then a thumb all the way to the end."""
+    for k in ('a', 'b'):
+        with Film(n + 'opening-' + k): M.openurl(LIVE + '?intro=1&n=' + k); time.sleep(16)
+        shot(n + 'opening-%s-end' % k)
+    for i in range(24): shot(n + '%02d' % i); swipe(.46); time.sleep(1.1)
+    shot(n + 'end')
+def mainpages(p, d, n):
+    """Every published page from top to end, a thumb at a time; then the old navy address, and Safari's back from there."""
+    for q, k in (('story/', 12), ('speaking/', 9), ('level-up/', 9), ('uniteus/', 9), ('watch/', 8), ('book/', 3), ('privacy/', 4), ('terms/', 4), ('accessibility/', 3), ('nothing-here/', 2)):
+        M.openurl(LIVE + q + '?m=1'); time.sleep(7)
+        for i in range(k): shot(n + q.strip('/') + '-%02d' % i); swipe(.46); time.sleep(1)
+        shot(n + q.strip('/') + '-end')
+    M.openurl(LIVE + 'privacy/?before=1'); time.sleep(4)
+    for q in ('', 'story/', 'book/'): M.openurl(LIVE + 'draft-colors-navy/' + q + '?old=1'); time.sleep(6 if q else 12); shot(n + 'old-' + (q.strip('/') or 'home'))
+MODES = dict(cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
