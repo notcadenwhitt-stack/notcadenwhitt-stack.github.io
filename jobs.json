@@ -1,21 +1,8 @@
 [
  {
-  "name": "hdmain",
+  "name": "lite1",
   "device": "normal",
-  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
-  "site": "site/chad-prewett",
-  "modes": [
-   "held"
-  ],
-  "pages": [
-   "book",
-   "home"
-  ]
- },
- {
-  "name": "hdnavy",
-  "device": "normal",
-  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "ref": "d72f0dccbf3b540b78936f3c069fa5ea32a25e4f",
   "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
    "held"
@@ -26,9 +13,9 @@
   ]
  },
  {
-  "name": "hdnavy0",
-  "device": "normal",
-  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "name": "lite2",
+  "device": "small",
+  "ref": "d72f0dccbf3b540b78936f3c069fa5ea32a25e4f",
   "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
    "held"
@@ -36,21 +23,19 @@
   "pages": [
    "book",
    "home"
-  ],
-  "nolight": 1
+  ]
  },
  {
-  "name": "hdmain0",
+  "name": "lite3",
   "device": "normal",
-  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
-  "site": "site/chad-prewett",
+  "ref": "d72f0dccbf3b540b78936f3c069fa5ea32a25e4f",
+  "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
-   "held"
+   "walk"
   ],
   "pages": [
    "book",
    "home"
-  ],
-  "nolight": 1
+  ]
  }
 ]
