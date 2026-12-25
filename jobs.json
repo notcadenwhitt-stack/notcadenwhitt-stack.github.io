@@ -1,6 +1,6 @@
 [
  {
-  "name": "usnormal",
+  "name": "utnormal",
   "device": "normal",
   "ref": "2a22550fb7bdca534c299c93f26b1fd9deff57f4",
   "site": "site/chad-prewett/draft-level-up",
@@ -10,10 +10,11 @@
   ],
   "pages": [
    "level-up"
-  ]
+  ],
+  "two": true
  },
  {
-  "name": "ussmall",
+  "name": "utsmall",
   "device": "small",
   "ref": "2a22550fb7bdca534c299c93f26b1fd9deff57f4",
   "site": "site/chad-prewett/draft-level-up",
@@ -23,6 +24,7 @@
   ],
   "pages": [
    "level-up"
-  ]
+  ],
+  "two": true
  }
 ]
