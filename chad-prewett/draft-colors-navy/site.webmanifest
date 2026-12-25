@@ -3,8 +3,8 @@
  "short_name": "Chad Prewett",
  "start_url": "./",
  "display": "browser",
- "background_color": "#10213c",
- "theme_color": "#10213c",
+ "background_color": "#10141c",
+ "theme_color": "#10141c",
  "icons": [
   {
    "src": "icon-192.png",
