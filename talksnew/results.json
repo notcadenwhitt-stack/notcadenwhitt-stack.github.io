@@ -1,0 +1,244 @@
+{
+ "job": {
+  "name": "talksnew",
+  "on": "macos-latest",
+  "browser": "chrome",
+  "w": 1232,
+  "h": 691,
+  "scr": "1",
+  "flags": [
+   "--force-prefers-no-reduced-motion",
+   "--app=data:text/html,hi"
+  ],
+  "plays": [
+   {
+    "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-talks/?intro=0&v=1",
+    "how": "film",
+    "secs": 60,
+    "after": 5,
+    "walk": [
+     [
+      "jump",
+      "#talks"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "cap",
+      "talks"
+     ],
+     [
+      "to",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1.5
+     ],
+     [
+      "hover",
+      ".lu-btn"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "levelup"
+     ],
+     [
+      "to",
+      ".uu-more .link"
+     ],
+     [
+      "to",
+      ".fb"
+     ],
+     [
+      "rest",
+      0.8
+     ],
+     [
+      "hover",
+      ".fb"
+     ],
+     [
+      "rest",
+      1
+     ],
+     [
+      "cap",
+      "facebook"
+     ],
+     [
+      "to",
+      "end"
+     ],
+     [
+      "cap",
+      "end-0s"
+     ],
+     [
+      "rest",
+      2
+     ],
+     [
+      "cap",
+      "end-2s"
+     ],
+     [
+      "rest",
+      4
+     ],
+     [
+      "cap",
+      "end-6s"
+     ]
+    ]
+   }
+  ]
+ },
+ "plays": [
+  {
+   "url": "https://notcadenwhitt-stack.github.io/chad-prewett/draft-talks/?intro=0&v=1",
+   "how": "film",
+   "window": {
+    "height": 723,
+    "width": 1232,
+    "x": 0,
+    "y": 31
+   },
+   "inner": [
+    1232,
+    691
+   ],
+   "walk": [
+    [
+     "jump",
+     "#talks",
+     0.1,
+     1238
+    ],
+    [
+     "rest",
+     1.5,
+     1.7,
+     1238
+    ],
+    [
+     "cap",
+     "talks",
+     2.2,
+     1238
+    ],
+    [
+     "to",
+     ".lu-btn",
+     9.1,
+     4598
+    ],
+    [
+     "rest",
+     1.5,
+     10.6,
+     4598
+    ],
+    [
+     "hover",
+     ".lu-btn",
+     11.1,
+     4598
+    ],
+    [
+     "rest",
+     1,
+     12.2,
+     4598
+    ],
+    [
+     "cap",
+     "levelup",
+     12.5,
+     4598
+    ],
+    [
+     "to",
+     ".uu-more .link",
+     13.0,
+     4838
+    ],
+    [
+     "to",
+     ".fb",
+     14.8,
+     5798
+    ],
+    [
+     "rest",
+     0.8,
+     15.6,
+     5798
+    ],
+    [
+     "hover",
+     ".fb",
+     16.1,
+     5798
+    ],
+    [
+     "rest",
+     1,
+     17.1,
+     5798
+    ],
+    [
+     "cap",
+     "facebook",
+     17.3,
+     5798
+    ],
+    [
+     "to",
+     "end",
+     18.0,
+     6177
+    ],
+    [
+     "cap",
+     "end-0s",
+     18.4,
+     6177
+    ],
+    [
+     "rest",
+     2,
+     20.5,
+     6177
+    ],
+    [
+     "cap",
+     "end-2s",
+     20.7,
+     6177
+    ],
+    [
+     "rest",
+     4,
+     24.7,
+     6177
+    ],
+    [
+     "cap",
+     "end-6s",
+     24.9,
+     6177
+    ]
+   ],
+   "error": "Command '['screencapture', '-v', '-x', '-V', '60', '-R', '0,31,1232,723', 'out/talksnew-1-film.mov']' timed out after 90 seconds"
+  }
+ ],
+ "screen": "modes [\"1024x576@1 60Hz\", \"1024x768@1 60Hz\", \"1280x720@1 60Hz\", \"1280x960@1 60Hz\", \"1344x1008@1 60Hz\", \"1344x756@1 60Hz\", \"1600x1200@1 60Hz\", \"1600x900@1 60Hz\", \"1920x1080@1 60Hz\", \"640x480@1 60Hz\", \"800x600@1 60Hz\", \"960x540@1 60Hz\"]\nset 1280 960 1280 0\nnow (0.0, 0.0, 1280.0, 960.0) 1280\n"
+}
