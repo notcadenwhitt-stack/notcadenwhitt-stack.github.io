@@ -1,30 +1,76 @@
 [
  {
-  "name": "darksmall",
+  "name": "mrsmall",
   "device": "small",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "modes": [
-   "dark"
+   "intro",
+   "hero"
   ],
   "pages": [
    "home"
   ]
  },
  {
-  "name": "darknormal",
+  "name": "mrnormal",
   "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "modes": [
-   "dark"
+   "intro",
+   "hero"
   ],
   "pages": [
    "home"
   ]
  },
  {
-  "name": "eysmall",
+  "name": "mrside",
+  "device": "normal",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
+  "modes": [
+   "intro"
+  ],
+  "pages": [
+   "home"
+  ],
+  "side": true
+ },
+ {
+  "name": "blsmall",
   "device": "small",
-  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
+  "modes": [
+   "blank"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
+ },
+ {
+  "name": "blnormal",
+  "device": "normal",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
+  "modes": [
+   "blank"
+  ],
+  "pages": [
+   "home",
+   "story",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
+ },
+ {
+  "name": "ezsmall",
+  "device": "small",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "site": "site/chad-prewett",
   "modes": [
    "evmap",
@@ -37,9 +83,9 @@
   "every": 2
  },
  {
-  "name": "eynormal",
+  "name": "eznormal",
   "device": "normal",
-  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "site": "site/chad-prewett",
   "modes": [
    "evmap",
@@ -52,9 +98,9 @@
   "every": 2
  },
  {
-  "name": "eylarge",
+  "name": "ezlarge",
   "device": "large",
-  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "site": "site/chad-prewett",
   "modes": [
    "evmap"
@@ -65,9 +111,9 @@
   "every": 5
  },
  {
-  "name": "eysmallside",
+  "name": "ezsmallside",
   "device": "small",
-  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "site": "site/chad-prewett",
   "modes": [
    "evmap"
@@ -75,7 +121,7 @@
   "pages": [
    "map"
   ],
-  "side": true,
-  "every": 4
+  "every": 4,
+  "side": true
  }
 ]

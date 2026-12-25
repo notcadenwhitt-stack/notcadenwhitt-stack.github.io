@@ -266,17 +266,19 @@ def evmap(p, d, n):
             time.sleep(3); js("const s=document.querySelector('.um');scrollTo({top:scrollY+s.getBoundingClientRect().top-60,behavior:'instant'})"); time.sleep(1); note(d, k, n, EV)
     d.update(js('return __probe.all()'))
 INV = "return[...document.images].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>30&&r.height>30&&r.bottom>60&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&c.visibility!=='hidden'&&!e.closest('[hidden]')}).map(e=>[(e.currentSrc||e.src).split('/').slice(-1)[0].split('?')[0],e.complete&&e.naturalWidth>0,Math.round(e.getBoundingClientRect().top)])"
+def fling():
+    r = size(); x = r['width'] * .62; drag(x, r['height'] * .78, x, r['height'] * .1, 110, 0)
 def blank(p, d, n):
     """Are the photos there when you get to them? Ordinary swipes, then hard flings, looking the moment the finger lifts."""
     d['slow'] = []; d['fast'] = []
     for k, f, ms, w in (('slow', .5, 420, .25), ('fast', .8, 110, .12)):
         go(PATH[p]); time.sleep(1.2); y = -9
         for i in range(26):
-            swipe(f, ms=ms); time.sleep(w); a = js(INV); time.sleep(.9); b = js(INV); s = js('return __probe.now()')
+            (swipe(f, ms=ms) if k == 'slow' else fling()); time.sleep(w); a = js(INV); time.sleep(.9); b = js(INV); s = js('return __probe.now()')
             if [x for x in a if not x[1]] or [x for x in b if not x[1]]: d[k].append([i, s['y'], [x for x in a if not x[1]], [x for x in b if not x[1]]]); shot(n + f'{k}-late-{i:02d}')
             if s['y'] <= y + 2 or s['doc'] - s['ih'] - s['y'] < 4: break
             y = s['y']
-        print('  ', k, i, 'swipes, photos not there on arrival:', d[k], flush=True)
+        d[k + '-reached'] = [i, s['y'], s['doc'] - s['ih']]; print('  ', k, i, d[k + '-reached'], 'swipes, photos not there on arrival:', d[k], flush=True)
     d.update(js('return __probe.all()'))
 def hero(p, d, n):
     """Home without the mirror: how the first screen comes in."""
