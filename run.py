@@ -204,7 +204,7 @@ def cmap(p, d, n):
     print('   names wrong', [q for q in d['names'] if q[0] != q[2]], flush=True)
     d['lights'] = []; js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge()
     for i in (0, 5, 12, 20, 29):
-        q = js("return import('/draft-uniteus-map/map/campus-core.js').then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
+        q = js("return import(window.__core||(window.__core=URL.createObjectURL(new Blob([a[1]],{type:'text/javascript'})))).then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
         M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); g = cst()['pick']; d['lights'].append([i, q, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", g) if g >= 0 else None]); shot(n + 'light%02d' % i)
     print('   lights', d['lights'], flush=True)
     # a finger sliding across the map moves the photo and not the page; one going up moves the page
@@ -245,9 +245,9 @@ def evmap(p, d, n):
         if w['open']: js("document.querySelector('.um-shut').click()")
     print('   wrong', [(q[1], q[2]['name'], q[2]['open'], q[4]) for q in d['names'] if q[1][0] != q[2]['name'] or not q[2]['open'] or q[4]['open']], flush=True)
     js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge(); d['dots'] = []
-    PT = "return import('/draft-uniteus-map/map/campus-core.js').then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
+    PT = "return import(window.__core||(window.__core=URL.createObjectURL(new Blob([a[1]],{type:'text/javascript'})))).then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
     for i in (0, 7, 14, 21, 28, 33):
-        q = js(PT, i); M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(1); x = ev(); shot(n + 'dot%02d' % i); d['dots'].append([q[2], x['name'], x['open'], x['kept']])
+        q = js(PT, i, open('campus-core.js').read()); M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(1); x = ev(); shot(n + 'dot%02d' % i); d['dots'].append([q[2], x['name'], x['open'], x['kept']])
     M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.8); d['again'] = ev()['open']
     if d['again']: js("document.querySelector('.um-shut').click()")
     print('   dots', d['dots'], 'same dot again leaves it open:', d['again'], flush=True)

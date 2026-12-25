@@ -1,14 +1,16 @@
 [
  {
-  "name": "rawback",
-  "device": "normal",
+  "name": "dotnew4",
+  "device": "small",
   "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
-  "site": "site/chad-prewett",
+  "site": "site/chad-prewett/draft-talks",
   "modes": [
-   "rawback"
+   "evmap"
   ],
   "pages": [
-   "speaking"
-  ]
+   "map"
+  ],
+  "map": "uniteus/",
+  "every": 17
  }
 ]
