@@ -204,7 +204,7 @@ def cmap(p, d, n):
     print('   names wrong', [q for q in d['names'] if q[0] != q[2]], flush=True)
     d['lights'] = []; js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge()
     for i in (0, 5, 12, 20, 29):
-        q = js("const q0='?v='+[...document.scripts].map(x=>x.src).find(x=>x.includes('uniteus-page.js')).split('v=')[1];return import(location.pathname+'map/campus-core.js'+q0).then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
+        q = js("return import('/draft-uniteus-map/map/campus-core.js').then(M=>{const r=document.querySelector('.um canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.colleges[a[0]];return[r.left+F.x+c[2]*F.z,r.top+F.y+c[3]*F.z,c[0]]})", i)
         M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.5); g = cst()['pick']; d['lights'].append([i, q, js("return document.querySelectorAll('.um ol>li')[arguments[0]].textContent", g) if g >= 0 else None]); shot(n + 'light%02d' % i)
     print('   lights', d['lights'], flush=True)
     # a finger sliding across the map moves the photo and not the page; one going up moves the page
@@ -360,7 +360,7 @@ def live(p, d, n):
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
 MODES = dict(ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
-M.SITE = JOB.get('site', M.SITE); t0 = time.time(); M.start()
+M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
     except M.Silent as e: print(e, flush=True); shot(D + '-safari-late')
