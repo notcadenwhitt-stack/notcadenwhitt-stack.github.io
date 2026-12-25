@@ -1,127 +1,26 @@
 [
  {
-  "name": "mrsmall",
+  "name": "clipsmall",
   "device": "small",
   "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "modes": [
-   "intro",
-   "hero"
+   "ends",
+   "taps"
   ],
   "pages": [
-   "home"
+   "story"
   ]
  },
  {
-  "name": "mrnormal",
+  "name": "clipnormal",
   "device": "normal",
   "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
   "modes": [
-   "intro",
-   "hero"
+   "ends",
+   "taps"
   ],
   "pages": [
-   "home"
+   "story"
   ]
- },
- {
-  "name": "mrside",
-  "device": "normal",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "modes": [
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ],
-  "side": true
- },
- {
-  "name": "blsmall",
-  "device": "small",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "modes": [
-   "blank"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch"
-  ]
- },
- {
-  "name": "blnormal",
-  "device": "normal",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "modes": [
-   "blank"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch"
-  ]
- },
- {
-  "name": "ezsmall",
-  "device": "small",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "site": "site/chad-prewett",
-  "modes": [
-   "evmap",
-   "book3"
-  ],
-  "pages": [
-   "map",
-   "bk"
-  ],
-  "every": 2
- },
- {
-  "name": "eznormal",
-  "device": "normal",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "site": "site/chad-prewett",
-  "modes": [
-   "evmap",
-   "book3"
-  ],
-  "pages": [
-   "map",
-   "bk"
-  ],
-  "every": 2
- },
- {
-  "name": "ezlarge",
-  "device": "large",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "site": "site/chad-prewett",
-  "modes": [
-   "evmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "every": 5
- },
- {
-  "name": "ezsmallside",
-  "device": "small",
-  "ref": "ba7cba64daabde3965c1a2ee390b89af9d7f0b02",
-  "site": "site/chad-prewett",
-  "modes": [
-   "evmap"
-  ],
-  "pages": [
-   "map"
-  ],
-  "every": 4,
-  "side": true
  }
 ]
