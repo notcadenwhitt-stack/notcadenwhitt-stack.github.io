@@ -1,44 +1,78 @@
 [
  {
-  "name": "frmain",
+  "name": "n6hn",
   "device": "normal",
-  "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
-  "site": "site/chad-prewett",
+  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
-   "walk"
+   "walk",
+   "homeback"
   ],
   "pages": [
-   "speaking",
-   "home",
-   "level-up"
+   "book",
+   "home"
   ]
  },
  {
-  "name": "frtalks",
-  "device": "normal",
-  "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
-  "site": "site/chad-prewett/draft-talks",
+  "name": "n6hs",
+  "device": "small",
+  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
-   "walk"
+   "walk",
+   "homeback"
   ],
   "pages": [
-   "speaking",
-   "home",
-   "level-up"
+   "book",
+   "home"
   ]
  },
  {
-  "name": "frnavy",
+  "name": "n6pn",
   "device": "normal",
-  "ref": "fb9f88a2d11faba9e8b84a853e1dfb8189393bc2",
+  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
   "site": "site/chad-prewett/draft-colors-navy",
   "modes": [
    "walk"
   ],
   "pages": [
+   "book",
+   "story",
+   "uniteus",
+   "level-up",
    "speaking",
-   "home",
-   "level-up"
+   "watch"
   ]
+ },
+ {
+  "name": "n6ps",
+  "device": "small",
+  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "site": "site/chad-prewett/draft-colors-navy",
+  "modes": [
+   "walk"
+  ],
+  "pages": [
+   "book",
+   "story",
+   "uniteus",
+   "level-up",
+   "speaking",
+   "watch"
+  ]
+ },
+ {
+  "name": "n6map",
+  "device": "small",
+  "ref": "139d8c6bd0ee5e4469d408024a76ab3138048a57",
+  "site": "site/chad-prewett/draft-colors-navy",
+  "modes": [
+   "evmap"
+  ],
+  "pages": [
+   "map"
+  ],
+  "map": "uniteus/",
+  "every": 5
  }
 ]

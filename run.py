@@ -350,6 +350,7 @@ def backbtn(p, d, n):
     go(PATH['book']); time.sleep(3); tap('header.out a', scroll=False); time.sleep(2.5); d['landed-on-book'] = where(); shot(n + 'landed-back'); print('   landed on Book, then Back:', d['landed-on-book'], flush=True)
 def homeback(p, d, n):
     """The live way through: mirror, opening, menu, Book Chad, Back. Does home come back ready, without the mirror again?"""
+    if p != 'home': return
     where = lambda: js("return{at:location.pathname,q:location.search,y:Math.round(scrollY),cls:document.documentElement.className,mirror:!!document.querySelector('.intro:not([hidden])')}")
     d['trip'] = []
     go('?intro=1'); time.sleep(14); d['trip'].append(where()); shot(n + '0-home-after')
