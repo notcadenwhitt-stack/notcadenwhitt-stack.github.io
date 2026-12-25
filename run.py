@@ -328,17 +328,25 @@ def cutshort(p, d, n):
         with Film(n + k): swipe(.22, ms=300, hold=150); time.sleep(2.5)
         note(d, k + '-after', n, "()=>({on:document.documentElement.className,hero:document.querySelector('.hero2').className,canvas:(document.querySelector('.h2-crowd canvas')||{}).className,moving:document.getAnimations().length})"); swipe(.3, False); time.sleep(1.5); shot(n + k + '-top')
 def backbtn(p, d, n):
-    """Book's one Back button: from the middle of Speaking through the menu, straight back, then again after a day and a time. Nothing is ever sent."""
+    """Book's one Back button: from down on Speaking, by the menu, then by the button at the page's end after a day and a time. Nothing is ever sent."""
     where = lambda: js("return{at:location.pathname,y:Math.round(scrollY),len:history.length,step:(document.querySelector('.bkp')||{dataset:{}}).dataset.at||null}")
+    top = lambda q: js("const r=document.querySelector(arguments[0]).getBoundingClientRect();return Math.round(r.top)", q)
     d['trip'] = []
-    for k in ('straight', 'after-a-day-and-time'):
-        go(PATH['speaking']); time.sleep(3); swipe(.5); time.sleep(.6); swipe(.5); time.sleep(1.2); swipe(.35, False); time.sleep(1.2); js('return document.querySelector(".menu").getBoundingClientRect().top') < 5 and (swipe(.35, False), time.sleep(1.2)); a = where(); shot(n + k + '-0-speaking')
-        tap('.menu', scroll=False); time.sleep(1.5); shot(n + k + '-0b-menu'); tap('#nav .ball', scroll=False); time.sleep(3); b = where(); shot(n + k + '-1-book'); st = []
-        if k != 'straight':
-            tap('.bk-days button', 7); time.sleep(1.3); st.append(where()); shot(n + k + '-2-time'); tap('.bk-slots button', 1); time.sleep(1.5); st.append(where()); shot(n + k + '-3-form')
-            st.append(js("const h=document.querySelector('header a');const r=h.getBoundingClientRect();return[r.top,r.height,getComputedStyle(h).visibility,getComputedStyle(h.parentNode).display]"))
-        js("scrollTo({top:0,behavior:'instant'})"); time.sleep(.5); t = tap('header.out a', scroll=False); time.sleep(2.5); c = where(); shot(n + k + '-4-back')
-        d['trip'].append([k, a, b, st, t, c]); print('  ', d['trip'][-1], flush=True)
+    for k in ('menu', 'page-end'):
+        go(PATH['speaking']); time.sleep(3)
+        for _ in range(3): swipe(.5); time.sleep(.5)
+        time.sleep(1); i = 0
+        if k == 'menu':
+            while top('.menu') < 5 and i < 9: swipe(.22, False, 400, 150); time.sleep(.9); i += 1
+            a = where(); shot(n + k + '-0-speaking'); tap('.menu', scroll=False); time.sleep(1.5); shot(n + k + '-1-open'); q = '#nav .ball'
+        else:
+            js("document.querySelector('footer .btn,footer a[href*=book]').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(1.2); a = where(); shot(n + k + '-0-speaking'); q = 'footer .btn,footer a[href*=book]'
+        tap(q, scroll=False); time.sleep(3); b = where(); shot(n + k + '-2-book'); st = []
+        if k != 'menu' and b['step']:
+            tap('.bk-days button', 7); time.sleep(1.3); st.append(where()); shot(n + k + '-3-time'); tap('.bk-slots button', 1); time.sleep(1.5); st.append(where()); shot(n + k + '-4-form')
+            js("scrollTo({top:0,behavior:'instant'})"); time.sleep(.6)
+        t = tap('header.out a', scroll=False) if b['step'] else None; time.sleep(2.5); c = where(); shot(n + k + '-5-back')
+        d['trip'].append([k, i, a, b, st, t, c]); print('  ', d['trip'][-1], flush=True)
     go(PATH['book']); time.sleep(3); tap('header.out a', scroll=False); time.sleep(2.5); d['landed-on-book'] = where(); shot(n + 'landed-back'); print('   landed on Book, then Back:', d['landed-on-book'], flush=True)
 def homeback(p, d, n):
     """The live way through: mirror, opening, menu, Book Chad, Back. Does home come back ready, without the mirror again?"""
