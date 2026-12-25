@@ -1,7 +1,7 @@
 /* The events section. The names are real text; each goes from grey to white as its dot comes on. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=c77cda46';
+import * as M from './campus-core.js?v=23059a87';
 const {N,DONE,lit,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='80e3e4',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
