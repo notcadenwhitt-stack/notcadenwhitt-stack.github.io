@@ -245,7 +245,7 @@ def evmap(p, d, n):
         if w['open']: js("document.querySelector('.um-shut').click()")
     print('   wrong', [(q[1], q[2]['name'], q[2]['open'], q[4]) for q in d['names'] if q[1][0] != q[2]['name'] or not q[2]['open'] or q[4]['open']], flush=True)
     js("const s=document.querySelector('.um-map');scrollTo({top:scrollY+s.getBoundingClientRect().top-(innerHeight>500?150:70),behavior:'instant'})"); time.sleep(1.2); edge(); d['dots'] = []
-    PT = "const q0='?v='+[...document.scripts].map(x=>x.src).find(x=>x.includes('uniteus-page.js')).split('v=')[1];return import(location.pathname+'map/campus-core.js'+q0).then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
+    PT = "return import('/draft-uniteus-map/map/campus-core.js').then(M=>{const r=document.querySelector('.um-map canvas').getBoundingClientRect(),F=M.frame(r.width,r.height,28),c=M.events[a[0]];return[r.left+F.x+c[3]*F.z,r.top+F.y+c[4]*F.z,c[0]]})"
     for i in (0, 7, 14, 21, 28, 33):
         q = js(PT, i); M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(1); x = ev(); shot(n + 'dot%02d' % i); d['dots'].append([q[2], x['name'], x['open'], x['kept']])
     M.press(q[0] + M.OFF[0], q[1] + M.OFF[1]); time.sleep(.8); d['again'] = ev()['open']

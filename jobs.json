@@ -1,51 +1,47 @@
 [
  {
-  "name": "hosmall",
+  "name": "v26mapsmall",
   "device": "small",
   "ref": "674fbfc69e92abd6d4925670cc30e33bf315b7eb",
-  "site": "site/chad-prewett/draft-hero-opening",
+  "site": "site/chad-prewett",
+  "map": "uniteus/",
   "modes": [
-   "opening"
+   "evin",
+   "evmap"
   ],
   "pages": [
-   "home"
-  ]
+   "map"
+  ],
+  "every": 3
  },
  {
-  "name": "honormal",
-  "device": "normal",
-  "ref": "674fbfc69e92abd6d4925670cc30e33bf315b7eb",
-  "site": "site/chad-prewett/draft-hero-opening",
-  "modes": [
-   "opening"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "hoside",
-  "device": "normal",
-  "ref": "674fbfc69e92abd6d4925670cc30e33bf315b7eb",
-  "site": "site/chad-prewett/draft-hero-opening",
-  "modes": [
-   "opening"
-  ],
-  "pages": [
-   "home"
-  ],
-  "side": true
- },
- {
-  "name": "v26home",
+  "name": "v26mapnormal",
   "device": "normal",
   "ref": "674fbfc69e92abd6d4925670cc30e33bf315b7eb",
   "site": "site/chad-prewett",
+  "map": "uniteus/",
   "modes": [
-   "tour"
+   "evin",
+   "evmap"
   ],
   "pages": [
-   "home"
-  ]
+   "map"
+  ],
+  "every": 3
+ },
+ {
+  "name": "v26mapside",
+  "device": "small",
+  "ref": "674fbfc69e92abd6d4925670cc30e33bf315b7eb",
+  "site": "site/chad-prewett",
+  "map": "uniteus/",
+  "modes": [
+   "evmap"
+  ],
+  "pages": [
+   "map"
+  ],
+  "every": 6,
+  "side": true
  }
 ]
