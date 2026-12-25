@@ -1,1 +1,0 @@
-(()=>{const e=document.querySelector(".un-say");!e||!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches||(e.classList.add("wait"),new IntersectionObserver((s,r)=>s.forEach(t=>{t.isIntersecting&&(r.disconnect(),e.classList.remove("wait"))}),{threshold:.3}).observe(e))})();
