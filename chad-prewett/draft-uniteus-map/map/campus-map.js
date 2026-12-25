@@ -1,7 +1,7 @@
 /* The events section. The names are real text. The map, the college dots and the event dots are one picture and show up at once. The map holds the dot closest to the mouse or the finger, and its photo, name, place and date take the space of the names.
    Hover shows one. A click or a tap keeps it. The arrow keys go from dot to dot. The same dot again, the X or Escape brings the names back.
    Loaded by uniteus-page.js when the section is near. Photos load only when they're needed, the closest few ahead of time. */
-import * as M from './campus-core.js?v=eaac7979';
+import * as M from './campus-core.js?v=0aca4b6a';
 const {N,events}=M,still=matchMedia('(prefers-reduced-motion:reduce)'),V='80e3e4',GAP=28; // GAP: room around the map, same as --b in the css
 const KEYS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
 export function start(sec){
@@ -64,7 +64,7 @@ export function start(sec){
 
   // drawing
   function size(){const w=cv.offsetWidth,h=cv.offsetHeight;if(!w)return;const dpr=Math.min(devicePixelRatio||1,3);cv.width=back.width=Math.round(w*dpr);cv.height=back.height=Math.round(h*dpr);v={w,h,dpr,...M.frame(w,h,GAP)};fresh=false;if(open){place();if(pic.hasAttribute('data-none'))closeup(b.i)}cancelAnimationFrame(raf);paint(performance.now())}
-  function paint(now){raf=0;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;let busy=false;
+  function paint(now){raf=0;const dt=Math.min(.12,last?(now-last)/1000:.016);last=now;let busy=false;
     if(!fresh){M.base(bc,v);fresh=true}c.setTransform(1,0,0,1,0,0);c.drawImage(back,0,0);const L=kept?1:0;
     if(still.matches){M.rest(b);b.lock=L}else{if(M.spring(b,dt))busy=true;if(b.lock!==L){b.lock=M.clamp(b.lock+(L?dt:-dt)*6);busy=true}}
     M.bubble(c,v,b);c.setTransform(v.dpr,0,0,v.dpr,0,0);if(busy)go();else last=0}
