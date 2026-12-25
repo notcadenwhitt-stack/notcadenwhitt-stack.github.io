@@ -687,11 +687,11 @@ def upstrip(p, d, n):
     M.ADD.clear()
 def last35(p, d, n):
     """Version 35's Level Up: slow steps through the 37x and on to the end for the strip's color, then turned sideways and back, as it is and with both fixes. Then its clip button."""
-    X = 'innerWidth===w&&!t.matches||(w=innerWidth,E())'
+    X = 'innerWidth===x&&!t.matches||(x=innerWidth,T())'
     CSS = '.lu-go .lu-hold{background:linear-gradient(#050506,#050506) #0a1628}.lu-go .lu-play,.lu-go .lu-play:hover{background:linear-gradient(#f4f4f7,#f4f4f7) #0a1628}'
     for k in ('fixed', 'as-is'):
         M.ADD.clear(); M.FIX.clear()
-        if k == 'fixed': M.ADD['level-up.css'] = CSS; M.FIX['level-up.js'] = [[X, X[:-1] + ',setTimeout(E,400))']]
+        if k == 'fixed': M.ADD['level-up.css'] = CSS; M.FIX['level-up.js'] = [[X, X[:-1] + ',setTimeout(T,400))']]
         go(PATH['level-up'] + '?z=' + k); time.sleep(3); js("const r=document.querySelector('.lu-year').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.05,behavior:'instant'})"); time.sleep(1.5); d[k] = []
         for i in range(20):
             z = js('return (' + UPQ + ')()'); d[k].append([z['y'], z['n'], z['hold'][1], z['btn'][1], z['next'][1][1]]); shot(n + f'{k}-a{i:02d}')

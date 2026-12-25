@@ -1,6 +1,6 @@
 [
  {
-  "name": "l5normal",
+  "name": "l6normal",
   "device": "normal",
   "ref": "12efe85e3a253e8b0a0c3616ae22d6a1bc2155c0",
   "site": "site/chad-prewett",
@@ -13,7 +13,7 @@
   ]
  },
  {
-  "name": "l5small",
+  "name": "l6small",
   "device": "small",
   "ref": "12efe85e3a253e8b0a0c3616ae22d6a1bc2155c0",
   "site": "site/chad-prewett",
