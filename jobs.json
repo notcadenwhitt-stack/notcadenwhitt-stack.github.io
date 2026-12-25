@@ -1,40 +1,113 @@
 [
  {
-  "name": "fzsmall",
+  "name": "gosmall",
   "device": "small",
-  "ref": "4b96be5c4a5c55e89267c4eff8a6b55335788bc2",
-  "site": "site/chad-prewett",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
   "modes": [
-   "evin",
-   "evmap",
-   "book3"
+   "intro",
+   "ball"
   ],
   "pages": [
-   "map",
-   "bk"
-  ],
-  "every": 3
+   "home"
+  ]
  },
  {
-  "name": "fznormal",
+  "name": "gonormal",
   "device": "normal",
-  "ref": "4b96be5c4a5c55e89267c4eff8a6b55335788bc2",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "modes": [
+   "intro",
+   "ball"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "goside",
+  "device": "normal",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "modes": [
+   "intro"
+  ],
+  "pages": [
+   "home"
+  ],
+  "side": true
+ },
+ {
+  "name": "wknew",
+  "device": "normal",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "modes": [
+   "tour",
+   "blank"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "wkmain",
+  "device": "normal",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "site": "site/chad-prewett",
+  "modes": [
+   "tour"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "wksmall",
+  "device": "small",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "modes": [
+   "clip",
+   "blank"
+  ],
+  "pages": [
+   "story",
+   "home",
+   "speaking",
+   "level-up",
+   "uniteus",
+   "watch"
+  ]
+ },
+ {
+  "name": "gzsmall",
+  "device": "small",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
   "site": "site/chad-prewett",
   "modes": [
    "evin",
-   "evmap",
-   "book3"
+   "evmap"
   ],
   "pages": [
-   "map",
-   "bk"
+   "map"
   ],
   "every": 3
  },
  {
-  "name": "fzsmallside",
+  "name": "gznormal",
+  "device": "normal",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
+  "site": "site/chad-prewett",
+  "modes": [
+   "evin",
+   "evmap"
+  ],
+  "pages": [
+   "map"
+  ],
+  "every": 3
+ },
+ {
+  "name": "gzsmallside",
   "device": "small",
-  "ref": "4b96be5c4a5c55e89267c4eff8a6b55335788bc2",
+  "ref": "99c503cc8db5d5572012f0725bef365bfd902332",
   "site": "site/chad-prewett",
   "modes": [
    "evin",

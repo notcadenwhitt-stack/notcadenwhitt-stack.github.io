@@ -275,7 +275,7 @@ def evin(p, d, n):
     shot(n + 'reload-end'); d['after'] = ev(); print('   in', d['at']['y'], d['after']['y'], flush=True)
 INV = "return[...document.images].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>30&&r.height>30&&r.bottom>60&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&c.visibility!=='hidden'&&!e.closest('[hidden]')}).map(e=>[(e.currentSrc||e.src).split('/').slice(-1)[0].split('?')[0],e.complete&&e.naturalWidth>0,Math.round(e.getBoundingClientRect().top)])"
 def fling():
-    r = size(); x = r['width'] * .62; drag(x, r['height'] * .78, x, r['height'] * .1, 110, 0)
+    r = M.size(); x = r['width'] * .62; M.drag(x, r['height'] * .78, x, r['height'] * .1, 110, 0)
 def blank(p, d, n):
     """Are the photos there when you get to them? Ordinary swipes, then hard flings, looking the moment the finger lifts."""
     d['slow'] = []; d['fast'] = []
@@ -304,6 +304,21 @@ def dark(p, d, n):
             if how == 'skip': time.sleep(1.8); tap('.mi-skip', scroll=False); time.sleep(4)
             else: time.sleep(14)
         shot(n + k + '-end'); d[k] = js('return [document.documentElement.dataset.mirror||null, window.__dk.slice(0,60)]'); print('   dark', k, json.dumps(d[k]), flush=True)
+def ball(p, d, n):
+    """The basketball Book Chad button in the phone menu, on a green, a grey and a UniteUS page; then pressed."""
+    d['each'] = []
+    for q in ('home', 'level-up', 'uniteus'):
+        go(PATH[q]); time.sleep(3)
+        with Film(n + q):
+            tap('.menu', scroll=False)
+            for k in range(3): shot(n + q + '-%d' % k)
+            time.sleep(1.5)
+        shot(n + q + '-rest'); x = js("const b=document.querySelector('#nav .ball'),r=b.getBoundingClientRect(),t=document.createRange();t.selectNodeContents(b.querySelector('span'));const w=t.getClientRects();return{box:[r.left,r.top,r.right,r.bottom].map(Math.round),lines:w.length,ih:innerHeight,cls:b.className}")
+        x['tap'] = tap('#nav .ball', scroll=False); time.sleep(2.5); shot(n + q + '-pressed')
+        try: x['at'] = js('return location.pathname')
+        except Exception as e: x['at'] = str(e)
+        d['each'].append([q, x]); print('  ', q, x, flush=True)
+def clip(p, d, n): go(PATH['story']); time.sleep(3); t_story(d, n); d.update(js('return __probe.all()'))
 def book3(p, d, n):
     """The three Book Chad buttons: each menu opened with a finger, filmed, then the button pressed."""
     go(PATH[p]); time.sleep(3); shot(n + 'top'); c = js("return document.querySelectorAll('button.menu').length"); d['menus'] = c; d['each'] = []
@@ -344,7 +359,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -357,7 +372,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        if (mode in ('cmap', 'evmap', 'evin')) != (p.partition(':')[0] == 'map') or (mode == 'book3') != (p == 'bk'): continue
+        if (mode in ('cmap', 'evmap', 'evin')) != (p.partition(':')[0] == 'map') or (mode == 'book3') != (p == 'bk') or (mode in ('ball', 'clip', 'intro') and p != JOB['pages'][0]): continue
         if mode == 'mirrors' and not p.startswith('home'): continue
         t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side', 'walk') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)
