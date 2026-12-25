@@ -1,72 +1,26 @@
 [
  {
-  "name": "qopen",
+  "name": "ktnormal",
   "device": "normal",
   "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
   "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "fastopen"
+   "keeptime"
   ],
   "pages": [
    "home"
   ]
  },
  {
-  "name": "qtwin",
-  "device": "normal",
-  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
-  "site": "site/chad-prewett/draft-fast",
-  "modes": [
-   "twins"
-  ],
-  "pages": [
-   "home",
-   "level-up",
-   "story",
-   "speaking",
-   "uniteus",
-   "watch",
-   "book",
-   "privacy",
-   "terms",
-   "accessibility"
-  ]
- },
- {
-  "name": "qopens",
+  "name": "ktsmall",
   "device": "small",
   "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
   "site": "site/chad-prewett/draft-fast",
   "modes": [
-   "fastopen"
+   "keeptime"
   ],
   "pages": [
    "home"
-  ]
- },
- {
-  "name": "qtime",
-  "device": "normal",
-  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
-  "site": "site/chad-prewett/draft-fast",
-  "modes": [
-   "fasttime"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "qvisit",
-  "device": "small",
-  "ref": "029dbb8059e78d1fda5cf97fbc966046429eb960",
-  "site": "site/chad-prewett/draft-fast",
-  "modes": [
-   "visits",
-   "player"
-  ],
-  "pages": [
-   "watch"
   ]
  }
 ]

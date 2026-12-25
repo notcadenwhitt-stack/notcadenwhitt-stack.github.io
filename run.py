@@ -904,7 +904,31 @@ def visits(p, d, n):
     for k in ('story/', '?intro=0', 'level-up/'): go(k); time.sleep(5); say('again ' + (k.strip('/?').split('=')[0]))
     for i, k in enumerate(('back', 'back', 'forward')): js('setTimeout(()=>history.%s(),50);return 1' % k); time.sleep(4); say('%s %d' % (k, i))
     js('setTimeout(()=>location.reload(),50);return 1'); time.sleep(5); say('reload'); M.H.do_GET = orig
-MODES = dict(fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def keeptime(p, d, n):
+    """Do the kept files help a second visit? The faster site with keep.js, the same without it, and main. Safari quit between visits, then page to page in one tab, and back."""
+    import threading
+    d['runs'] = []; GO = [1000]
+    X = "const n=performance.getEntriesByType('navigation')[0];return{fcp:(performance.getEntriesByType('paint').find(e=>/contentful/.test(e.name))||{}).startTime|0,worker:Math.round(n.workerStart),asked:Math.round(n.requestStart),html:Math.round(n.responseStart),done:Math.round(n.loadEventEnd),type:n.type,pic:performance.getEntriesByType('resource').filter(e=>/hero-chad|st-|lu-/.test(e.name)&&/img/.test(e.name)).slice(0,1).map(e=>Math.round(e.responseEnd))[0],sw:!!navigator.serviceWorker.controller,y:Math.round(scrollY),errors:__probe.errors.length}"
+    def inpage(path):
+        GO[0] += 1; k = 'in=%d' % GO[0]; js("setTimeout(()=>{location.href=arguments[0]},60);return 1".replace('arguments[0]', json.dumps(path + ('&' if '?' in path else '?') + k))); e = time.time() + 40
+        while not (M.loads and M.loads[-1][2].endswith(k)):
+            if time.time() > e: raise M.Silent('never went to ' + path)
+            time.sleep(.05)
+        M.cur[0] = M.loads[-1][1]; time.sleep(3)
+    for nm, site, off in (('keep', FAST, 0), ('nokeep', FAST, 1), ('main', MAIN, 0)):
+        M.FIX.clear()
+        if off: M.FIX['site.js'] = [['keep.js', 'none.js']]
+        M.SITE = site; M.PORT += 1; q = M.Q(('127.0.0.1', M.PORT), M.H); q.daemon_threads = True; threading.Thread(target=q.serve_forever, daemon=True).start(); base = 'http://127.0.0.1:%d/' % M.PORT; M.pace['on'] = True
+        def say(k):
+            x = js(X); d['runs'].append([nm, k, x]); print('  ', nm, k, x, flush=True)
+        go('?intro=0'); time.sleep(9); say('first'); inpage(base + 'story/'); time.sleep(6); say('story first'); print('   kept', js("return caches.keys().then(async k=>{let t=0;for(const q of k)t+=(await(await caches.open(q)).keys()).length;return t})"), flush=True)
+        for i in range(5):
+            sim('terminate', SIM['udid'], 'com.apple.mobilesafari'); time.sleep(2.5); go('?intro=0'); time.sleep(3.5); say('home after quitting Safari'); inpage(base + 'story/'); say('home to story')
+            if i == 0:
+                swipe(.5); swipe(.5); time.sleep(1); y = js('return Math.round(scrollY)'); js('setTimeout(()=>history.back(),50);return 1'); time.sleep(3); M.cur[0] = M.loads[-1][1]; d['runs'].append([nm, 'back', js("return[location.pathname,Math.round(scrollY),document.elementFromPoint(innerWidth/2,innerHeight/2).className]")]); shot(n + nm + '-back')
+                js('setTimeout(()=>history.forward(),50);return 1'); time.sleep(3); d['runs'].append([nm, 'forward', y, js("return[location.pathname,Math.round(scrollY)]")]); shot(n + nm + '-forward'); print('  ', d['runs'][-2:], flush=True)
+    M.pace['on'] = False; M.FIX.clear(); M.SITE = FAST
+MODES = dict(keeptime=keeptime, fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
