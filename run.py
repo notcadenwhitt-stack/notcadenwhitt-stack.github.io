@@ -2,7 +2,7 @@ import json, sys, time, traceback
 import phone as M
 from phone import js, go, shot, swipe, tap, Film, sim, SIM
 JOB = json.loads(sys.argv[1]); R = dict(job=JOB, sim=SIM, pages={}); D = JOB['name']; M.TRY[0] = bool(JOB.get('try')); M.COLD[0] = bool(JOB.get('cold')); M.FIX.update(json.load(open('try/fix.json')).get(JOB.get('fix', ''), {}))
-PATH = dict(map='draft-uniteus-map/', home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
+PATH = dict(bk='draft-book-button/', map='draft-uniteus-map/', home='?intro=0', homenogl='?intro=0&nogl=1', book='book/', story='story/', speaking='speaking/', **{'level-up': 'level-up/'}, uniteus='uniteus/', watch='watch/', privacy='privacy/', terms='terms/', accessibility='accessibility/')
 def note(d, k, n, code='()=>null'):
     shot(n + k); d[k] = js('const o=__probe.now();o.extra=(' + code + ')();return o'); print('  ', k, json.dumps(d[k]['extra']), 'zoom', d[k]['scale'], flush=True)
 def again(path):
@@ -285,6 +285,19 @@ def hero(p, d, n):
         with Film(n + k): go('?intro=0&h=' + k, None); time.sleep(4)
         d[k] = js("const c=document.querySelector('.h2-crowd canvas');return{canvas:c?c.className:null,warn:__warn,paint:performance.getEntriesByType('paint').map(e=>[e.name,Math.round(e.startTime)]),cls:document.documentElement.className}"); shot(n + k + '-end')
     print('   hero', d['one'], d['two'], flush=True); d.update(js('return __probe.all()'))
+def book3(p, d, n):
+    """The three Book Chad buttons: each menu opened with a finger, filmed, then the button pressed."""
+    go(PATH[p]); time.sleep(3); shot(n + 'top'); c = js("return document.querySelectorAll('button.menu').length"); d['menus'] = c; d['each'] = []
+    for i in range(c):
+        js("const r=document.querySelectorAll('button.menu')[arguments[0]].getBoundingClientRect();scrollTo({top:scrollY+r.top-90,behavior:'instant'})", i); time.sleep(.8)
+        with Film(n + 'm%d' % i):
+            a = tap('button.menu', i, scroll=False)
+            for k in range(3): shot(n + 'm%d-%d' % (i, k))
+            time.sleep(1.4)
+        shot(n + 'm%d-rest' % i); x = js("const m=document.querySelectorAll('button.menu')[arguments[0]],b=document.getElementById(m.getAttribute('aria-controls')).querySelector('.bk'),r=b.getBoundingClientRect();return{cls:b.className,box:[r.left,r.top,r.right,r.bottom].map(Math.round),ih:innerHeight,exp:m.getAttribute('aria-expanded'),index:[...document.querySelectorAll('.bk')].indexOf(b),hash:location.hash}", i)
+        y = tap('.bk', x['index'], scroll=False); time.sleep(.6); x['press'] = y; x['after'] = js("return[location.hash,__probe.click.slice(-1)]"); d['each'].append(x); print('  ', x, flush=True)
+        if js("return document.querySelectorAll('button.menu')[arguments[0]].getAttribute('aria-expanded')", i) == 'true': tap('button.menu', i, scroll=False); time.sleep(.5)
+    d.update(js('return __probe.all()'))
 def sect(p, d, n):
     """Level Up's one-line section: into view, a thumb-length at a time."""
     go(PATH[p]); time.sleep(3); js("const x=document.querySelector('.lu-what');scrollTo({top:scrollY+x.getBoundingClientRect().top-innerHeight*.95,behavior:'instant'})"); time.sleep(1)
@@ -312,7 +325,7 @@ def live(p, d, n):
         with Film(n + k): M.openurl(u); time.sleep(15)
         shot(n + k + '-end')
     for q in ('level-up/', 'uniteus/', 'speaking/', 'story/', 'watch/', 'book/'): M.openurl(L + q); time.sleep(6); shot(n + q.strip('/'))
-MODES = dict(blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+MODES = dict(book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
@@ -325,7 +338,7 @@ for k in range(3):
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
-        if (mode in ('cmap', 'evmap')) != (p.partition(':')[0] == 'map'): continue
+        if (mode in ('cmap', 'evmap')) != (p.partition(':')[0] == 'map') or (mode == 'book3') != (p == 'bk'): continue
         if mode == 'mirrors' and not p.startswith('home'): continue
         t = time.time(); p, _, v = p.partition(':'); d = R['pages'].setdefault(f'{p}{v}-{mode}', {}); n = f'{D}-{p}{v}-' + ('' if mode in ('tour', 'side', 'walk') else mode + '-'); k = len(M.loads)
         try: MODES[mode](p, d, n); print(mode, p, 'ok', round(time.time() - t), 's', flush=True)

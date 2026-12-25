@@ -1,123 +1,59 @@
 [
  {
-  "name": "rcnormalB",
-  "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
-  "modes": [
-   "hero",
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "rcsmallB",
+  "name": "eysmall",
   "device": "small",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
-  "modes": [
-   "hero",
-   "intro"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "heroold",
-  "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
   "site": "site/chad-prewett",
   "modes": [
-   "hero"
+   "evmap",
+   "book3"
   ],
   "pages": [
-   "home"
-  ]
+   "map",
+   "bk"
+  ],
+  "every": 2
  },
  {
-  "name": "rcnormalA",
+  "name": "eynormal",
   "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "site": "site/chad-prewett",
   "modes": [
-   "walk",
-   "blank"
+   "evmap",
+   "book3"
   ],
   "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch"
-  ]
+   "map",
+   "bk"
+  ],
+  "every": 2
  },
  {
-  "name": "rcnormalC",
-  "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "name": "eylarge",
+  "device": "large",
+  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "site": "site/chad-prewett",
   "modes": [
-   "player",
-   "taps"
+   "evmap"
   ],
   "pages": [
-   "home",
-   "watch"
-  ]
+   "map"
+  ],
+  "every": 5
  },
  {
-  "name": "rcnormalD",
-  "device": "normal",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
+  "name": "eysmallside",
+  "device": "small",
+  "ref": "87a349e03b3380db0aabb2efc4e60717b063e6c7",
+  "site": "site/chad-prewett",
   "modes": [
-   "taps",
-   "count"
+   "evmap"
   ],
   "pages": [
-   "story"
-  ]
- },
- {
-  "name": "rcnormalside",
-  "device": "normal",
+   "map"
+  ],
   "side": true,
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
-  "modes": [
-   "walk",
-   "hero"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "rcsmallA",
-  "device": "small",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
-  "modes": [
-   "walk",
-   "blank"
-  ],
-  "pages": [
-   "home",
-   "story",
-   "speaking",
-   "level-up",
-   "uniteus",
-   "watch"
-  ]
- },
- {
-  "name": "rcsmallC",
-  "device": "small",
-  "ref": "7864c5f445fa1d1c75d1c79f6cf21d9a463aa0e5",
-  "modes": [
-   "player",
-   "taps"
-  ],
-  "pages": [
-   "home",
-   "watch"
-  ]
+  "every": 4
  }
 ]
