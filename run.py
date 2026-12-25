@@ -565,7 +565,25 @@ def tryfix(p, d, n):
         M.ADD.clear(); M.ADD['home.css'] = c; go('?intro=0&v=' + k); time.sleep(3)
         for i in range(12): shot(n + f'home-{k}-{i:02d}'); swipe(.46); time.sleep(1)
         time.sleep(1.5); shot(n + f'home-{k}-end'); d['home-' + k] = js("return[scrollY,document.scrollingElement.scrollHeight-innerHeight,getComputedStyle(document.querySelector('.lift')).backgroundColor]"); print('  ', k, d['home-' + k], flush=True)
-MODES = dict(tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+def lup3(p, d, n):
+    """The published draft again: pause, then the Facebook clip pressed twice. Then the same clip's Close button with a fix for the small phone."""
+    P = 'draft-level-up/level-up/'
+    k = 'reel'; go(PATH['level-up'], t=90); time.sleep(3)
+    js("document.querySelector('[data-reel] span').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(1.5); a = js("const s=document.querySelector('[data-reel] span'),r=s.getBoundingClientRect(),b=document.querySelector('.lu-pause').getBoundingClientRect();return[(r.left+r.right)/2,(r.top+r.bottom)/2,(b.left+b.right)/2,(b.top+b.bottom)/2]"); tap('[data-reel]', scroll=False); time.sleep(3); o = js('return (' + DLG + ')()'); f, x = o['frame'], o['x']; d['at'] = [a, o]
+    M.openurl(LIVE + P + '?l=0'); time.sleep(20)
+    with Film(n + 'live'):
+        M.openurl(LIVE + P + '?l=1#:~:text=' + CLIPS[0][1]); time.sleep(12)
+        for i in range(2): shot(n + '0-film-%d' % i); time.sleep(1)
+        M.press(a[2] + M.OFF[0], a[3] + M.OFF[1]); time.sleep(1.5); shot(n + '1-paused'); time.sleep(2); shot(n + '1-paused-2s'); M.press(a[2] + M.OFF[0], a[3] + M.OFF[1]); time.sleep(2); shot(n + '2-again')
+        M.press(a[0] + M.OFF[0], a[1] + M.OFF[1]); time.sleep(8); shot(n + '3-open')
+        for i in range(2):
+            M.press((f[0] + f[2]) / 2 + M.OFF[0], (f[1] + f[3]) / 2 + M.OFF[1])
+            for j in range(4): time.sleep(2); shot(n + '4-press%d-%d' % (i, j))
+        M.press((x[0] + x[2]) / 2 + M.OFF[0], (x[1] + x[3]) / 2 + M.OFF[1]); time.sleep(1.5); shot(n + '5-shut')
+    for k, c in (('as-is', ''), ('fixed', '.sp-clip.tall .sp-clip-top{gap:var(--s3)}.sp-clip.tall .sp-clip-top p{font-size:1.125rem}')):
+        M.ADD.clear(); M.ADD['level-up.css'] = c; go(PATH['level-up'] + '?v=' + k, t=90); time.sleep(2); tap('[data-reel]'); time.sleep(4); d['close-' + k] = js('return (' + DLG + ')()'); shot(n + 'close-' + k); print('  ', k, d['close-' + k], flush=True); tap('.sp-x', scroll=False); time.sleep(1)
+    M.ADD.clear()
+MODES = dict(lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break

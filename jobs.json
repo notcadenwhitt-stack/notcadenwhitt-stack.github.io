@@ -1,28 +1,32 @@
 [
  {
-  "name": "fxnormal",
+  "name": "lvnormal",
   "device": "normal",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "6cba8ab6e14e700367401c91e559ad7dd5d6a843",
+  "site": "site/chad-prewett/draft-level-up",
   "cold": true,
   "modes": [
-   "tryfix"
+   "lup3",
+   "walk",
+   "lup"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  },
  {
-  "name": "fxsmall",
+  "name": "lvsmall",
   "device": "small",
-  "ref": "0c6aca7f6940356b4a8077e7f8373d2822586a6b",
-  "site": "site/chad-prewett",
+  "ref": "6cba8ab6e14e700367401c91e559ad7dd5d6a843",
+  "site": "site/chad-prewett/draft-level-up",
   "cold": true,
   "modes": [
-   "tryfix"
+   "lup3",
+   "walk",
+   "lup"
   ],
   "pages": [
-   "home"
+   "level-up"
   ]
  }
 ]
