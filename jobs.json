@@ -1,42 +1,49 @@
 [
  {
-  "name": "ovsl",
+  "name": "scsw",
   "device": "small",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "overlap"
+   "podscroll"
   ],
   "pages": [
-   "watch",
-   "home"
-  ],
-  "side": true
+   "watch"
+  ]
  },
  {
-  "name": "ovnl",
+  "name": "scsh",
+  "device": "small",
+  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
+  "site": "site/chad-prewett/draft-podcasts",
+  "modes": [
+   "podscroll"
+  ],
+  "pages": [
+   "home"
+  ]
+ },
+ {
+  "name": "scnw",
   "device": "normal",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "overlap"
+   "podscroll"
   ],
   "pages": [
-   "watch",
-   "home"
-  ],
-  "side": true
+   "watch"
+  ]
  },
  {
-  "name": "ovsu",
-  "device": "small",
+  "name": "scnh",
+  "device": "normal",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "overlap"
+   "podscroll"
   ],
   "pages": [
-   "watch",
    "home"
   ]
  }
