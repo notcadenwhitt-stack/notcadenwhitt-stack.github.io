@@ -968,7 +968,63 @@ def opens(p, d, n):
             M.PORT = PT[k]; M.SITE = site; go('?intro=1&o=%d' % r, t=90); time.sleep(13)
             x = js("const o=performance.timeOrigin;return{gaps:__probe.gaps.map(g=>[Math.round(g[0]-o),g[1]]).filter(g=>g[1]>250),errors:__probe.errors,warn:window.__warn||[],mirror:!!document.querySelector('.has-intro'),crowd:[...document.querySelectorAll('canvas')].map(c=>c.className),y:scrollY}"); d['o'].append([r, k, x]); print('  ', r, k, x, flush=True); shot(n + '%d-%s' % (r, k))
     M.SITE = FAST
-MODES = dict(opens=opens, oldkeep=oldkeep, keeptime=keeptime, fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
+TRACK = (b'podtrac', b'pscrb', b'mgln', b'clrtpod', b'prfx.byspotify', b'libsyn', b'anchor.fm', b'flightcast')
+class Wire:
+    """What this Mac asks the network for: every host name that shows in a name lookup or a new secure line."""
+    def __init__(s):
+        import subprocess
+        s.f = M.OUT + '../wire.pcap'; subprocess.run(['sudo', 'rm', '-f', s.f]); s.p = subprocess.Popen(['sudo', 'tcpdump', '-i', 'any', '-U', '-s', '0', '-w', s.f, 'port 53 or (tcp port 443 and tcp[tcpflags] & tcp-push != 0)'], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE); time.sleep(3)
+    def hosts(s):
+        import subprocess, re
+        time.sleep(1); b = subprocess.run(['sudo', 'cat', s.f], capture_output=True).stdout
+        return dict(bytes=len(b), seen={k.decode(): len(re.findall(re.escape(k.split(b'.')[0]), b)) for k in TRACK})
+    def stop(s):
+        import subprocess
+        subprocess.run(['sudo', 'pkill', 'tcpdump'])
+def pod8(p, d, n):
+    """Eight episodes: nothing asked of the ad counters before a press, each new one pressed cold and timed, then one visit with switching, skips, the bar and pause."""
+    st = lambda: js('return (' + PST + ')()'); card = lambda i: "[data-k=\"%d\"] .pc-go" % i; d['steps'] = []
+    lat = lambda: js("const t=__pr[__pr.length-1];return __au.map(a=>a.__log.filter(e=>e[0]>=t-50).map(e=>[e[0]-t,e[1],e[2]])).filter(l=>l.length)")
+    def say(k, *x): d['steps'].append([k, *x]); print('  ', k, *x, flush=True)
+    U0 = PATH[p] + ('&' if '?' in PATH[p] else '?')
+    try: W = Wire()
+    except Exception as e: W = None; say('no wire', str(e))
+    def show(i):
+        js("const e=document.querySelector(arguments[0]),r=e.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-70)scrollBy({top:r.top-innerHeight*.5,behavior:'instant'})", card(i)); time.sleep(.6)
+    again(U0 + 'v=look'); time.sleep(2); N = js(EAR); say('cards', N, js("return JSON.parse(document.querySelector('.pc-data').textContent).map(e=>[e.title,e.show])"))
+    for i in range(N): show(i)
+    time.sleep(5); say('all cards seen, nothing pressed', js("return __au.map(a=>a.src.slice(8,34))"), W and W.hosts()); shot(n + 'rest')
+    NEW = [1, 4, 5, 7] if N == 8 else [1]
+    for j, i in enumerate(NEW + ([7, 7] if N == 8 else [1])):
+        again(U0 + 'c=%d' % j); time.sleep(2); js(EAR); show(i); time.sleep(1.5); tap(card(i), scroll=False); time.sleep(5)
+        if not js('return __pr.length'): say('press lost by the test phone', i); tap(card(i), scroll=False); time.sleep(5)
+        say('cold %d' % i, lat(), st()); shot(n + 'cold%d-%d' % (i, j))
+        if i == 7 and j < 4: say('after Stay True', W and W.hosts())
+    again(U0 + 'c=one'); time.sleep(2); js(EAR); show(0); time.sleep(3)
+    for i in ([1, 4, 5, 0, 7] if N == 8 else [0, 2, 3, 1]):
+        show(i); tap(card(i), scroll=False); time.sleep(4.5); say('switch to %d' % i, lat(), st()); shot(n + 'switch%d' % i)
+    def bring(): js("const r=document.querySelector('.pc.main').getBoundingClientRect(),t=document.querySelector('.top').getBoundingClientRect().bottom;if(r.top<t||r.bottom>innerHeight-70)scrollBy({top:r.top-t-10,behavior:'instant'})"); time.sleep(.8)
+    bring(); tap('[data-skip="30"]', scroll=False); time.sleep(3); say('fwd30', lat(), st()); tap('[data-skip="-15"]', scroll=False); time.sleep(3); say('back15', lat(), st())
+    m = st()['map']; y = (m[1] + m[3]) / 2; w = m[2] - m[0]; M.drag(m[0] + w * .1 + M.OFF[0], y + M.OFF[1], m[0] + w * .6 + M.OFF[0], y + 40 + M.OFF[1], ms=1200, hold=300); time.sleep(.4); say('drag to 60%, thumb slipping 40 down', st()); time.sleep(4); say('4 s later', lat(), st()); shot(n + 'drag')
+    M.press(m[0] + w * .25 + M.OFF[0], y + M.OFF[1]); time.sleep(4); say('tap at 25%', lat(), st())
+    tap('.pc.main .pc-go', scroll=False); time.sleep(1.5); say('paused', st()); shot(n + 'paused'); tap('.pc.main .pc-go', scroll=False); time.sleep(3); say('on again', lat(), st())
+    js("__au.find(a=>!a.paused)?.pause()"); time.sleep(1); say('stopped from outside', st()); tap('.pc.main .pc-go', scroll=False); time.sleep(3); say('one press', lat(), st())
+    if W: say('at the end', W.hosts()); W.stop()
+    d['errors'] = js('return __probe.errors')
+def podscroll(p, d, n):
+    """Thumb scrolls through the podcasts, down and up, on main and on the draft by turns, still and with one playing: how long the page is ever held."""
+    import threading
+    d['scroll'] = []; DR = M.SITE; PT = {}
+    for r in range(3):
+        for k, site in (('main', MAIN), ('draft', DR)):
+            if k not in PT: M.PORT = 8400 + len(PT); PT[k] = M.PORT; q = M.Q(('127.0.0.1', M.PORT), M.H); q.daemon_threads = True; threading.Thread(target=q.serve_forever, daemon=True).start()
+            M.PORT = PT[k]; M.SITE = site; again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 's=%d' % r); time.sleep(3)
+            js("const r=document.querySelector('#podcasts').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.1,behavior:'instant'});return 1"); time.sleep(2.5); js("__probe.gaps.length=0;window.__fr=[];let l=0;const f=t=>{if(l&&window.__y!==scrollY)__fr.push(Math.round(t-l));l=t;window.__y=scrollY;requestAnimationFrame(f)};requestAnimationFrame(f);return 1")
+            y0 = js('return Math.round(scrollY)')
+            for up in (True, True, True, True, False, False, False): swipe(.4, up, ms=220); time.sleep(.9)
+            x = js("const a=__fr.slice().sort((x,y)=>x-y);return{frames:a.length,middle:a[a.length>>1],slow:a.filter(x=>x>100),worst:a[a.length-1],y:Math.round(scrollY),blank:[...document.querySelectorAll('#podcasts img')].filter(i=>!i.naturalWidth).length,errors:__probe.errors.length}"); d['scroll'].append([r, k, y0, x]); print('  ', r, k, y0, x, flush=True)
+    M.SITE = DR
+MODES = dict(pod8=pod8, podscroll=podscroll, opens=opens, oldkeep=oldkeep, keeptime=keeptime, fastopen=fastopen, fasttime=fasttime, twins=twins, visits=visits, poddrag=poddrag, podint=podint, pods=pods, thumb=thumb, strip3=strip3, flick=flick, flick2=flick2, last35=last35, upstrip=upstrip, turn=turn, clips9=clips9, v34=v34, climb=climb, closefix=closefix, strip2=strip2, lup3=lup3, tryfix=tryfix, lup=lup, luplive=luplive, cold=cold, mainhome=mainhome, mainpages=mainpages, bookfirst=bookfirst, held=held, rawback=rawback, stuck=stuck, ending=ending, homeback=homeback, backbtn=backbtn, cutshort=cutshort, opening=opening, ball=ball, clip=clip, evin=evin, book3=book3, blank=blank, hero=hero, evmap=evmap, mapshot=mapshot, livestory=livestory, sect=sect, cmap=cmap, live=live, count=count, spotonly=spotonly, menus=menus, player=player, opener=opener, tour=tour, film=film, intro=intro, mirrors=mirrors, arena=arena, walk=walk, again=again_tab, still=still, slow=slow, real=real, taps=taps, side=tour, ends=ends)
 M.SITE = JOB.get('site', M.SITE); PATH['map'] = JOB.get('map', PATH['map']); t0 = time.time(); M.start()
 for k in range(3):
     try: go('__blank', t=100); break
