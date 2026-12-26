@@ -1053,6 +1053,9 @@ if JOB.get('side'): M.wda('POST', M.S[0] + '/orientation', {'orientation': 'LAND
 for k in range(3):
     try: M.calibrate(); break
     except Exception as e: print('again:', e, flush=True); time.sleep(5)
+if JOB.get('side') and M.OFF[1] < 10:                                # the touch never told where it landed: work the place out from the screen instead
+    try: M.SZ.clear(); go('watch/'); time.sleep(3); M.OFF[:] = js(OFFJ, M.size()['width'], M.size()['height']); print('worked out', M.OFF, js('return[innerWidth,innerHeight]'), M.size(), flush=True)
+    except Exception as e: print('could not work it out', e, flush=True)
 for mode in JOB['modes']:
     if mode == 'still': sim('spawn', SIM['udid'], 'defaults', 'write', 'com.apple.Accessibility', 'ReduceMotionEnabled', '-bool', 'true')
     for p in JOB['pages']:
