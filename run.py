@@ -1036,8 +1036,8 @@ def overlap(p, d, n):
 def hold(p, d, n):
     """A thumb that rests on a play button a moment too long: 0.1, 0.4, 0.7 and 1 second, as it is and with Safari's link preview switched off for it."""
     d['h'] = []
-    for k, css in (('as is', ''), ('fixed', '<style>.pc-go{-webkit-touch-callout:none}@media (min-width:40rem) and (max-width:48rem){.pc:not(.main) .pc-s span{display:none}}</style>')):
-        for ms in (100, 400, 700, 1000):
+    for k, css in (('css', '<style>.pc-go{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}</style>'), ('no link', '<script>addEventListener("load",()=>document.querySelectorAll(".pc-go").forEach(b=>{b.removeAttribute("href");b.tabIndex=0}))</script><style>.pc-go{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}</style>')):
+        for ms in (400, 700, 1000):
             M.ADD.clear(); M.ADD.update({'index.html': css}); again(PATH[p] + '?h=%d%s' % (ms, k[0])); time.sleep(2.5); js(EAR); js("document.querySelector('[data-k=\"1\"]').scrollIntoView({block:'center',behavior:'instant'})"); time.sleep(1.5)
             b = js("const r=document.querySelector('[data-k=\"1\"] .pc-go').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]")
             M.touch({'type': 'pointerMove', 'duration': 0, 'x': b[0] + M.OFF[0], 'y': b[1] + M.OFF[1]}, {'type': 'pointerDown', 'button': 0}, {'type': 'pause', 'duration': ms}, {'type': 'pointerUp', 'button': 0}); time.sleep(2.5); shot(n + k.replace(' ', '') + '-%d' % ms)
