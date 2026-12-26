@@ -1,106 +1,43 @@
 [
  {
-  "name": "esuw",
+  "name": "ovsl",
   "device": "small",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "pod8",
-   "podscroll"
+   "overlap"
   ],
   "pages": [
-   "watch"
-  ]
- },
- {
-  "name": "esuh",
-  "device": "small",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8",
-   "podscroll"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "eslw",
-  "device": "small",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8"
-  ],
-  "pages": [
-   "watch"
-  ],
-  "side": true
- },
- {
-  "name": "eslh",
-  "device": "small",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8"
-  ],
-  "pages": [
+   "watch",
    "home"
   ],
   "side": true
  },
  {
-  "name": "enuw",
+  "name": "ovnl",
   "device": "normal",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "pod8",
-   "podscroll"
+   "overlap"
   ],
   "pages": [
-   "watch"
-  ]
- },
- {
-  "name": "enuh",
-  "device": "normal",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8",
-   "podscroll"
-  ],
-  "pages": [
-   "home"
-  ]
- },
- {
-  "name": "enlw",
-  "device": "normal",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8"
-  ],
-  "pages": [
-   "watch"
-  ],
-  "side": true
- },
- {
-  "name": "enlh",
-  "device": "normal",
-  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
-  "site": "site/chad-prewett/draft-podcasts",
-  "modes": [
-   "pod8"
-  ],
-  "pages": [
+   "watch",
    "home"
   ],
   "side": true
+ },
+ {
+  "name": "ovsu",
+  "device": "small",
+  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
+  "site": "site/chad-prewett/draft-podcasts",
+  "modes": [
+   "overlap"
+  ],
+  "pages": [
+   "watch",
+   "home"
+  ]
  }
 ]
