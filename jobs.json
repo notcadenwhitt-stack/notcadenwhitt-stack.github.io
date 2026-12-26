@@ -1,15 +1,26 @@
 [
  {
-  "name": "enlw2",
+  "name": "sws",
+  "device": "small",
+  "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
+  "site": "site/chad-prewett/draft-podcasts",
+  "modes": [
+   "podscroll"
+  ],
+  "pages": [
+   "watch"
+  ]
+ },
+ {
+  "name": "swn",
   "device": "normal",
   "ref": "21e98ffade52ab2f969c2ad42c2917129c36cdec",
   "site": "site/chad-prewett/draft-podcasts",
   "modes": [
-   "pod8"
+   "podscroll"
   ],
   "pages": [
    "watch"
-  ],
-  "side": true
+  ]
  }
 ]

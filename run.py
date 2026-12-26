@@ -1021,7 +1021,7 @@ def podscroll(p, d, n):
             M.PORT = PT[k]; M.SITE = site; again(PATH[p] + ('&' if '?' in PATH[p] else '?') + 's=%d' % r); time.sleep(3)
             js("const r=document.querySelector('#podcasts').getBoundingClientRect();scrollTo({top:scrollY+r.top-innerHeight*1.1,behavior:'instant'});return 1"); time.sleep(2.5); js("__probe.gaps.length=0;window.__fr=[];let l=0;const f=t=>{if(l&&window.__y!==scrollY)__fr.push(Math.round(t-l));l=t;window.__y=scrollY;requestAnimationFrame(f)};requestAnimationFrame(f);return 1")
             y0 = js('return Math.round(scrollY)')
-            for up in (True, True, True, True, False, False, False): swipe(.4, up, ms=220); time.sleep(.9)
+            for up in ((True, True, False, True, True, False) if p == 'watch' else (True, True, True, True, False, False, False)): swipe(.4, up, ms=220); time.sleep(.9)
             x = js("const fr=__fr.slice().sort((x,y)=>x-y);return{frames:fr.length,middle:fr[fr.length>>1],slow:fr.filter(x=>x>100),worst:fr[fr.length-1],y:Math.round(scrollY),blank:[...document.querySelectorAll('#podcasts img')].filter(i=>!i.naturalWidth).length,errors:__probe.errors.length}"); d['scroll'].append([r, k, y0, x]); print('  ', r, k, y0, x, flush=True)
     M.SITE = DR
 STACK = '\n@media (min-width:40rem) and (max-width:48rem){.pc-s span{display:block;margin-left:0}}'
