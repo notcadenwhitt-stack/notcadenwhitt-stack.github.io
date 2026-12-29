@@ -1,0 +1,1 @@
+var e=document.querySelector(`[data-hero-video]`),t=document.querySelector(`[data-hero-toggle]`);if(e&&t){let n=()=>t.textContent=e.paused?`Play video`:`Pause video`;t.addEventListener(`click`,()=>e.paused?void e.play():e.pause()),e.addEventListener(`play`,n),e.addEventListener(`pause`,n),matchMedia(`(prefers-reduced-motion: reduce)`).matches&&(e.autoplay=!1,e.pause()),n()}

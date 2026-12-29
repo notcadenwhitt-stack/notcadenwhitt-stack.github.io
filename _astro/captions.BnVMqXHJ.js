@@ -1,0 +1,1 @@
+function e(e,t){let n=/\/([^/#?]+)\.mp4/.exec(t)?.[1];if(!n)return;let r=document.createElement(`track`);r.kind=`captions`,r.srclang=`en`,r.label=`English`,r.src=`/assets/captions/${n}.vtt`,e.append(r)}export{e as t};
